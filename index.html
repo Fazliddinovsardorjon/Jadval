@@ -26,7 +26,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 20px 16px 32px;
+      padding: 18px 16px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -35,7 +35,7 @@
     .screen {
       display: none;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       animation: fadeIn 0.18s ease-in-out;
     }
 
@@ -66,11 +66,12 @@
       background-color: var(--btn-bg);
       color: var(--btn-text);
       border: none;
-      padding: 16px;
+      padding: 15px;
       font-size: 16px;
       border-radius: 14px;
       cursor: pointer;
       font-weight: 600;
+      width: 100%;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
     }
 
@@ -79,30 +80,45 @@
       transform: scale(0.99);
     }
 
-    /* Yuqori sarlavha va Orqaga tugmasi */
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+
     .top-bar {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .back-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .top-bar h2 {
-      font-size: 20px;
+      font-size: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Test bo'limlari kartochkalari */
+    /* Bo'limlar ro'yxati */
     .category-list {
       display: flex;
       flex-direction: column;
@@ -123,13 +139,11 @@
 
     .cat-card:active {
       border-color: var(--btn-bg);
-      transform: scale(0.99);
     }
 
     .cat-title {
       font-size: 16px;
       font-weight: 700;
-      color: var(--text);
       margin-bottom: 4px;
     }
 
@@ -157,20 +171,134 @@
       color: #ea580c;
     }
 
-    /* Bo'lim ichidagi ma'lumot oynasi */
+    /* Test yechish oynasi */
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--hint);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--btn-bg);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .opt-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.35;
+      transition: all 0.15s ease;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: rgba(22, 163, 74, 0.16);
+      border-color: #16a34a;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: #dc2626;
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    /* Natija va xabar kartochkasi */
     .info-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 18px;
       text-align: center;
+    }
+
+    .score-circle {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--btn-bg);
+      margin: 10px 0;
     }
 
     .info-box p {
       color: var(--hint);
       font-size: 14px;
       line-height: 1.5;
-      margin: 12px 0 20px;
+      margin: 10px 0 20px;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
   </style>
 </head>
@@ -195,20 +323,53 @@
     <div class="category-list" id="categoryList"></div>
   </div>
 
-  <!-- 3-EKRAN: TANLANGAN BO'LIM OYNASI -->
-  <div id="screen-detail" class="screen">
+  <!-- 3-EKRAN: INTERAKTIV TEST YECHISH -->
+  <div id="screen-quiz" class="screen">
     <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
-      <h2 id="detailTitle">Bo'lim</h2>
+      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Chiqish</button>
+      <h2 id="quizTitle">Test</h2>
     </div>
-    <div class="info-box">
-      <h3 id="detailHeader">Tanlandi</h3>
-      <p id="detailText"></p>
-      <button class="main-btn" style="width: 100%;" id="detailActionBtn" onclick="openScreen('screen-tests')">Tushunarli</button>
+
+    <div id="quizPlayArea">
+      <div class="progress-info">
+        <span id="questionCounter">Savol 1 / 5</span>
+        <span id="liveScore">To'g'ri: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-card" id="questionText">Savol...</div>
+      <div class="options-list" id="optionsList"></div>
+
+      <button class="main-btn" id="nextBtn" style="display: none;" onclick="nextQuestion()">Keyingi savol ➡️</button>
+    </div>
+
+    <div id="quizResultArea" class="info-box" style="display: none;">
+      <h3 id="resultHeadline">Test yakunlandi!</h3>
+      <div class="score-circle" id="resultPercent">0%</div>
+      <p id="resultSummary"></p>
+      <div class="btn-stack">
+        <button class="main-btn" onclick="restartQuiz()">🔄 Qayta yechish</button>
+        <button class="secondary-btn" onclick="openScreen('screen-tests')">📚 Boshqa bo'limlar</button>
+      </div>
     </div>
   </div>
 
-  <!-- TO'LOVLAR VA AI UCHUN VAQTINCHALIK EKRANLAR -->
+  <!-- 4-EKRAN: PULLIK BO'LIM OGOHLANTIRISHI -->
+  <div id="screen-locked" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
+      <h2 id="lockedTitle">Pullik bo'lim</h2>
+    </div>
+    <div class="info-box">
+      <h3>🔒 Bu test to'plami yopiq</h3>
+      <p id="lockedText"></p>
+      <button class="main-btn" onclick="openScreen('screen-tolov')">💳 To'lovlar bo'limiga o'tish</button>
+    </div>
+  </div>
+
+  <!-- TO'LOVLAR VA AI EKRANLARI -->
   <div id="screen-tolov" class="screen">
     <div class="top-bar">
       <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
@@ -239,86 +400,235 @@
     }
 
     // ==========================================
-    // TEST BO'LIMLARINI SHU YERDAN O'ZGARTIRASIZ:
+    // 1. TEST BO'LIMLARI RO'YXATI
     // ==========================================
     const TEST_BOLIMLARI = [
       {
         id: "ona-tili",
         nomi: "📚 Ona tili va adabiyot",
-        tavsif: "20 ta savol • Boshlang'ich daraja",
         pullik: false
       },
       {
         id: "tarix",
         nomi: "🏛 O'zbekiston tarixi",
-        tavsif: "15 ta savol • Umumiy bilim",
         pullik: false
       },
       {
         id: "ingliz-tili",
         nomi: "🇬🇧 Ingliz tili",
-        tavsif: "25 ta savol • Grammatika",
         pullik: false
       },
       {
         id: "blok-test",
         nomi: "🏆 Majburiy fanlar bloki",
-        tavsif: "30 ta savol • Maxsus to'plam",
         pullik: true
       },
       {
         id: "attestatsiya",
         nomi: "🎓 Malaka toifasi (Attestatsiya)",
-        tavsif: "50 ta savol • Ekspert daraja",
         pullik: true
       }
     ];
 
-    // Bo'limlarni ekranga chiqarish
-    function renderCategories() {
-      const list = document.getElementById("categoryList");
-      list.innerHTML = TEST_BOLIMLARI.map((item, index) => `
-        <div class="cat-card" onclick="selectCategory(${index})">
-          <div>
-            <div class="cat-title">${item.nomi}</div>
-            <div class="cat-desc">${item.tavsif}</div>
-          </div>
-          <span class="badge ${item.pullik ? 'badge-paid' : 'badge-free'}">
-            ${item.pullik ? '🔒 Pullik' : 'Bepul'}
-          </span>
-        </div>
-      `).join("");
-    }
+    // ==========================================
+    // 2. SAVOLLAR BAZASI (togri: 0=A, 1=B, 2=C, 3=D)
+    // ==========================================
+    const SAVOLLAR_BAZASI = {
+      "ona-tili": [
+        {
+          savol: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?",
+          variantlar: ["3 ta", "5 ta", "7 ta", "4 ta"],
+          togri: 1
+        },
+        {
+          savol: "Qaysi qatorda faqat jarangsiz undosh tovushlar berilgan?",
+          variantlar: ["b, d, g, z", "m, n, l, r", "p, f, k, t, s", "v, j, y, g'"],
+          togri: 2
+        },
+        {
+          savol: "Abdulla Qahhorning «Dahshat» hikoyasidagi bosh qahramon kim?",
+          variantlar: ["Unsin", "Saida", "Kumush", "Zaynab"],
+          togri: 0
+        },
+        {
+          savol: "«O‘tkan kunlar» romanining muallifi kim?",
+          variantlar: ["Cho‘lpon", "Oybek", "G‘afur G‘ulom", "Abdulla Qodiriy"],
+          togri: 3
+        },
+        {
+          savol: "So‘z tarkibidagi eng kichik ma’noli qism nima deyiladi?",
+          variantlar: ["Fonema", "Morfema", "Leksema", "Bo‘g‘in"],
+          togri: 1
+        }
+      ],
+      "tarix": [
+        {
+          savol: "Amir Temur qachon Movarounnahr taxtiga o‘tirgan?",
+          variantlar: ["1370-yilda", "1336-yilda", "1405-yilda", "1395-yilda"],
+          togri: 0
+        },
+        {
+          savol: "Mirzo Ulug‘bek rasadxonasi qaysi shaharda bunyod etilgan?",
+          variantlar: ["Buxoroda", "Samarqandda", "Shahrisabzda", "Xivada"],
+          togri: 1
+        },
+        {
+          savol: "O‘zbekiston Respublikasining Davlat bayrog‘i qachon qabul qilingan?",
+          variantlar: ["1991-yil 1-sentabr", "1992-yil 8-dekabr", "1991-yil 18-noyabr", "1992-yil 2-iyul"],
+          togri: 2
+        }
+      ],
+      "ingliz-tili": [
+        {
+          savol: "«She ___ to university every day.» gapiga mos fe'lni tanlang.",
+          variantlar: ["go", "goes", "going", "gone"],
+          togri: 1
+        },
+        {
+          savol: "«Knowledge» so‘zining o‘zbekcha tarjimasi nima?",
+          variantlar: ["Bilim", "Kutubxona", "Tajriba", "Fan"],
+          togri: 0
+        },
+        {
+          savol: "Qaysi so‘z «kutubxona» ma’nosini bildiradi?",
+          variantlar: ["Bookshop", "Notebook", "Library", "Dictionary"],
+          togri: 2
+        }
+      ]
+    };
 
-    // Sahifalar (ekranlar) o'rtasida o'tish
+    const LETTERS = ["A", "B", "C", "D"];
+    let activeCategory = null;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
     function openScreen(screenId) {
       document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
       document.getElementById(screenId).classList.add("active");
       window.scrollTo(0, 0);
     }
 
-    // Test bo'limi tanlanganda
-    function selectCategory(index) {
-      const bolim = TEST_BOLIMLARI[index];
-      document.getElementById("detailTitle").innerText = bolim.nomi;
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      list.innerHTML = TEST_BOLIMLARI.map((item, idx) => {
+        const count = (SAVOLLAR_BAZASI[item.id] || []).length;
+        const desc = item.pullik ? "Maxsus pullik to'plam" : `${count} ta savol • Boshlash uchun bosing`;
+        return `
+          <div class="cat-card" onclick="selectCategory(${idx})">
+            <div>
+              <div class="cat-title">${item.nomi}</div>
+              <div class="cat-desc">${desc}</div>
+            </div>
+            <span class="badge ${item.pullik ? 'badge-paid' : 'badge-free'}">
+              ${item.pullik ? '🔒 Pullik' : 'Bepul'}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(idx) {
+      const bolim = TEST_BOLIMLARI[idx];
+      activeCategory = bolim;
 
       if (bolim.pullik) {
-        document.getElementById("detailHeader").innerText = "🔒 Bu bo'lim pullik";
-        document.getElementById("detailText").innerText =
-          `"${bolim.nomi}" testlarini yechish uchun avval hisobingizni to'ldirishingiz kerak.`;
-        const btn = document.getElementById("detailActionBtn");
-        btn.innerText = "💳 To'lovlar bo'limiga o'tish";
-        btn.onclick = () => openScreen("screen-tolov");
-      } else {
-        document.getElementById("detailHeader").innerText = "✅ Bo'lim tayyor";
-        document.getElementById("detailText").innerText =
-          `"${bolim.nomi}" bo'limi ochildi. Keyingi bosqichda bu yerga haqiqiy test savollarini qo'shamiz.`;
-        const btn = document.getElementById("detailActionBtn");
-        btn.innerText = "⬅️ Bo'limlarga qaytish";
-        btn.onclick = () => openScreen("screen-tests");
+        document.getElementById("lockedTitle").innerText = bolim.nomi;
+        document.getElementById("lockedText").innerText =
+          `"${bolim.nomi}" bo'limidagi testlarni ochish uchun avval hisobingizni to'ldirishingiz kerak.`;
+        openScreen("screen-locked");
+        return;
       }
 
-      openScreen("screen-detail");
+      startQuiz(bolim);
+    }
+
+    function startQuiz(bolim) {
+      currentQuestions = SAVOLLAR_BAZASI[bolim.id] || [];
+      if (currentQuestions.length === 0) {
+        alert("Bu bo'limga hali savollar kiritilmagan.");
+        return;
+      }
+
+      currentIndex = 0;
+      score = 0;
+      document.getElementById("quizTitle").innerText = bolim.nomi;
+      document.getElementById("quizPlayArea").style.display = "block";
+      document.getElementById("quizResultArea").style.display = "none";
+
+      openScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("questionCounter").innerText = `Savol ${currentIndex + 1} / ${total}`;
+      document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
+      document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById("questionText").innerText = `${currentIndex + 1}. ${q.savol}`;
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.style.display = "none";
+      nextBtn.innerText = currentIndex === total - 1 ? "Natijani ko'rish 🏁" : "Keyingi savol ➡️";
+
+      const optionsEl = document.getElementById("optionsList");
+      optionsEl.innerHTML = q.variantlar.map((variant, i) => `
+        <button class="opt-btn" id="opt-${i}" onclick="checkAnswer(${i})">
+          <span class="opt-letter">${LETTERS[i]}</span>
+          <span>${variant}</span>
+        </button>
+      `).join("");
+    }
+
+    function checkAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const correctIndex = currentQuestions[currentIndex].togri;
+      const selectedBtn = document.getElementById(`opt-${selectedIndex}`);
+      const correctBtn = document.getElementById(`opt-${correctIndex}`);
+
+      if (selectedIndex === correctIndex) {
+        score++;
+        selectedBtn.classList.add("correct");
+        document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
+      } else {
+        selectedBtn.classList.add("wrong");
+        correctBtn.classList.add("correct");
+      }
+
+      document.getElementById("nextBtn").style.display = "block";
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quizPlayArea").style.display = "none";
+      document.getElementById("quizResultArea").style.display = "block";
+
+      const total = currentQuestions.length;
+      const percent = Math.round((score / total) * 100);
+
+      document.getElementById("resultPercent").innerText = `${percent}%`;
+      document.getElementById("resultHeadline").innerText =
+        percent >= 80 ? "A'lo natija! 🎉" : percent >= 50 ? "Yaxshi natija! 👍" : "Yana urinib ko'ring! 💪";
+      document.getElementById("resultSummary").innerText =
+        `Siz ${total} ta savoldan ${score} tasiga to'g'ri javob berdingiz.`;
+    }
+
+    function restartQuiz() {
+      if (activeCategory) startQuiz(activeCategory);
     }
 
     renderCategories();
