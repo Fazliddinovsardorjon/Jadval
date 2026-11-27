@@ -30,14 +30,13 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             min-height: 100vh;
-            padding-bottom: calc(80px + env(safe-area-inset-bottom));
+            padding-bottom: calc(82px + env(safe-area-inset-bottom));
         }
 
-        /* Asosiy kontent oynasi */
         .app-container {
             max-width: 600px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 14px;
         }
 
         .page {
@@ -58,13 +57,13 @@
         .page-title {
             font-size: 22px;
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .card {
             background-color: var(--secondary-bg);
             border-radius: var(--radius);
-            padding: 16px;
+            padding: 14px 16px;
             margin-bottom: 12px;
             border: 1px solid var(--border-color);
         }
@@ -99,42 +98,233 @@
             border: 1.5px solid var(--accent-color);
         }
 
-        /* 1. ASOSIY BO'LIMI */
-        .welcome-banner {
-            background: linear-gradient(135deg, var(--accent-color), #58a6ff);
-            color: #fff;
-            border: none;
-        }
-
-        .welcome-banner h2 {
-            font-size: 20px;
-            margin-bottom: 6px;
-        }
-
-        .welcome-banner p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        /* 1. ASOSIY OYNA: YUQORI PANEL (SANA/VAQT + OB-HAVO) */
+        .top-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .stat-box {
             background-color: var(--secondary-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            padding: 14px;
-            text-align: center;
+            padding: 12px 14px;
+            margin-bottom: 12px;
         }
 
-        .stat-value {
-            font-size: 22px;
+        .clock-box .clock-time {
+            font-size: 20px;
             font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .clock-box .clock-date {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-top: 3px;
+        }
+
+        .weather-box {
+            text-align: right;
+        }
+
+        .weather-main {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .weather-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-top: 3px;
+        }
+
+        .city-select {
+            border: none;
+            background: transparent;
+            color: var(--hint-color);
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .gps-btn {
+            border: none;
+            background: rgba(36, 129, 204, 0.12);
             color: var(--accent-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .compact-welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--accent-color), #58a6ff);
+            color: #fff;
+            border: none;
+            padding: 14px 16px;
+        }
+
+        .compact-stats {
+            display: flex;
+            gap: 14px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .compact-stats strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0 10px;
+        }
+
+        .section-head h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-action {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .chip-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            white-space: nowrap;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+        }
+
+        /* Yangiliklar */
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .news-item:first-child { padding-top: 0; }
+        .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .news-title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .news-meta {
+            font-size: 11px;
+            color: var(--hint-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Natijalar portallari */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .portal-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .portal-card:active {
+            transform: scale(0.98);
+        }
+
+        .portal-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .portal-card h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        /* Huquqiy savodxonlik */
+        .lex-search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .law-card {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .law-card:first-child { padding-top: 0; }
+        .law-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .law-card h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .law-link {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
         }
 
         /* 2. TESTLAR BO'LIMI */
@@ -228,7 +418,7 @@
 
         .chat-input {
             flex: 1;
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-radius: 12px;
             border: 1px solid var(--border-color);
             background-color: var(--secondary-bg);
@@ -239,7 +429,7 @@
 
         .chat-send {
             width: auto;
-            padding: 0 18px;
+            padding: 0 16px;
         }
 
         /* 4. REYTING BO'LIMI */
@@ -359,233 +549,6 @@
             color: var(--accent-color);
             font-weight: 700;
         }
-         /* === ASOSIY OYNA YANGI DIZAYNI BOSHI === */
-        .top-status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background-color: var(--secondary-bg);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 12px 14px;
-            margin-bottom: 12px;
-        }
-
-        .clock-box .clock-time {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            line-height: 1.2;
-        }
-
-        .clock-box .clock-date {
-            font-size: 12px;
-            color: var(--hint-color);
-            margin-top: 2px;
-        }
-
-        .weather-box {
-            text-align: right;
-        }
-
-        .weather-main {
-            font-size: 18px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-        }
-
-        .weather-controls {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-            margin-top: 3px;
-        }
-
-        .city-select {
-            border: none;
-            background: transparent;
-            color: var(--hint-color);
-            font-size: 12px;
-            outline: none;
-            cursor: pointer;
-            text-align: right;
-        }
-
-        .gps-btn {
-            border: none;
-            background: rgba(36, 129, 204, 0.12);
-            color: var(--accent-color);
-            border-radius: 6px;
-            padding: 2px 6px;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .compact-welcome {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(135deg, var(--accent-color), #58a6ff);
-            color: #fff;
-            border: none;
-            padding: 14px 16px;
-        }
-
-        .compact-stats {
-            display: flex;
-            gap: 12px;
-            text-align: center;
-            font-size: 12px;
-        }
-
-        .compact-stats strong {
-            display: block;
-            font-size: 16px;
-        }
-
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 18px 0 10px;
-        }
-
-        .section-head h2 {
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .section-action {
-            background: none;
-            border: none;
-            color: var(--accent-color);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .chip-row {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
-            scrollbar-width: none;
-        }
-
-        .chip-row::-webkit-scrollbar {
-            display: none;
-        }
-
-        .chip {
-            white-space: nowrap;
-            padding: 6px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background-color: var(--secondary-bg);
-            color: var(--text-color);
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .chip.active {
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            border-color: var(--accent-color);
-        }
-
-        .news-item {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-            cursor: pointer;
-        }
-
-        .news-item:first-child { padding-top: 0; }
-        .news-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-        .news-title {
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 4px;
-        }
-
-        .news-meta {
-            font-size: 11px;
-            color: var(--hint-color);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .portal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .portal-card {
-            background-color: var(--secondary-bg);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 12px;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        .portal-card:active {
-            transform: scale(0.98);
-        }
-
-        .portal-tag {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--accent-color);
-            margin-bottom: 4px;
-        }
-
-        .portal-card h4 {
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .lex-search-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .law-card {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .law-card:first-child { padding-top: 0; }
-        .law-card:last-child { border-bottom: none; padding-bottom: 0; }
-
-        .law-card h4 {
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .law-link {
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--accent-color);
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-        }
-        /* === ASOSIY OYNA YANGI DIZAYNI OXIRI === */
-
     </style>
 </head>
 <body>
@@ -593,8 +556,6 @@
     <div class="app-container">
 
         <!-- 1. ASOSIY OYNASI -->
-
-        <!-- === 1. ASOSIY OYNA BOSHI === -->
         <section id="page-home" class="page active">
 
             <!-- ENG YUQORI PANEL: Chapda Sana/Vaqt, O'ngda Ob-havo -->
@@ -630,7 +591,7 @@
                 </div>
             </div>
 
-            <!-- Ixcham salomlashish va statistika -->
+            <!-- Salomlashish va qisqa statistika -->
             <div class="card compact-welcome">
                 <div>
                     <div style="font-size: 15px; font-weight: 700;">Salom, <span id="home-user-name">Foydalanuvchi</span>!</div>
@@ -696,7 +657,7 @@
             </div>
 
             <div class="lex-search-row">
-                <input type="text" id="lex-search-input" class="chat-input" placeholder="Qonun, qaror yoki modda izlash (Lex.uz)..." onkeypress="if(event.key==='Enter') searchLexUz()">
+                <input type="text" id="lex-search-input" class="chat-input" placeholder="Qonun, qaror yoki modda izlash..." onkeypress="if(event.key==='Enter') searchLexUz()">
                 <button class="btn chat-send" onclick="searchLexUz()">Izlash</button>
             </div>
 
@@ -711,7 +672,6 @@
             <div class="card" id="laws-container"></div>
 
         </section>
-        <!-- === 1. ASOSIY OYNA OXIRI === -->
 
         <!-- 2. TESTLAR OYNASI -->
         <section id="page-tests" class="page">
@@ -743,7 +703,6 @@
                 </div>
             </div>
 
-            <!-- Test yechish oynasi (yashirin turadi) -->
             <div id="quiz-box" class="card" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                     <span class="badge" id="quiz-progress">1 / 3</span>
@@ -800,7 +759,7 @@
                     </div>
                     <div class="rank-score">360 ball</div>
                 </div>
-                <div class="rank-row" style="background-color: rgba(36, 129, 204, 0.08); margin: 8px -16px -16px; padding: 12px 16px; border-radius: 0 0 16px 16px;">
+                <div class="rank-row" style="background-color: rgba(36, 129, 204, 0.08); margin: 8px -16px -14px; padding: 12px 16px; border-radius: 0 0 16px 16px;">
                     <div class="rank-left">
                         <span class="rank-num">—</span>
                         <div>
@@ -878,11 +837,18 @@
             tg.expand();
         }
 
-        // Foydalanuvchi holati (xotirada saqlanadi)
+        function openExternalLink(url) {
+            if (tg && tg.openLink) {
+                tg.openLink(url);
+            } else {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Foydalanuvchi holati
         let userScore = parseInt(localStorage.getItem('app_score') || '0', 10);
         let solvedTests = parseInt(localStorage.getItem('app_tests') || '0', 10);
 
-        // Telegram profil ma'lumotlarini o'qish
         function loadUserProfile() {
             let fullName = "Foydalanuvchi";
             let username = "@mehmon";
@@ -925,13 +891,268 @@
 
             document.getElementById('page-' + pageId).classList.add('active');
             document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (tg && tg.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
             }
         }
 
-        // NAMUNA TESTLAR BAZASI
+        // === 1. ANIQ SANA VA VAQT (Toshkent vaqti) ===
+        const uzMonths = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+        const uzDaysMap = {
+            Sun: 'Yakshanba', Mon: 'Dushanba', Tue: 'Seshanba',
+            Wed: 'Chorshanba', Thu: 'Payshanba', Fri: 'Juma', Sat: 'Shanba'
+        };
+
+        function updateClock() {
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Tashkent',
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric',
+                weekday: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(now);
+
+            const get = type => (parts.find(p => p.type === type) || {}).value || '';
+            const monthIdx = parseInt(get('month'), 10) - 1;
+            const hh = get('hour') === '24' ? '00' : get('hour');
+
+            document.getElementById('live-time').textContent = `${hh}:${get('minute')}:${get('second')}`;
+            document.getElementById('live-date').textContent =
+                `${parseInt(get('day'), 10)}-${uzMonths[monthIdx]}, ${get('year')} • ${uzDaysMap[get('weekday')] || ''}`;
+        }
+
+        // === 2. AVTOMATIK OB-HAVO (Open-Meteo API) ===
+        const uzCities = {
+            toshkent:  { lat: 41.2995, lon: 69.2401 },
+            samarqand: { lat: 39.6542, lon: 66.9597 },
+            andijon:   { lat: 40.7821, lon: 72.3442 },
+            fargona:   { lat: 40.3842, lon: 71.7843 },
+            namangan:  { lat: 40.9983, lon: 71.6726 },
+            buxoro:    { lat: 39.7747, lon: 64.4286 },
+            qarshi:    { lat: 38.8606, lon: 65.7891 },
+            termiz:    { lat: 37.2242, lon: 67.2783 },
+            urganch:   { lat: 41.5500, lon: 60.6333 },
+            nukus:     { lat: 42.4531, lon: 59.6103 },
+            jizzax:    { lat: 40.1158, lon: 67.8422 },
+            navoiy:    { lat: 40.0844, lon: 65.3792 },
+            guliston:  { lat: 40.4897, lon: 68.7842 }
+        };
+
+        function decodeWeather(code) {
+            if (code === 0) return { icon: '☀️', text: 'Ochiq havo' };
+            if ([1, 2, 3].includes(code)) return { icon: '⛅', text: 'Bulutli' };
+            if ([45, 48].includes(code)) return { icon: '🌫️', text: 'Tuman' };
+            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: '🌧️', text: 'Yomg‘ir' };
+            if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: 'Qor' };
+            if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: 'Momaqaldiroq' };
+            return { icon: '🌤️', text: 'O‘zgaruvchan' };
+        }
+
+        async function fetchWeather(lat, lon) {
+            const tempEl = document.getElementById('weather-temp');
+            const iconEl = document.getElementById('weather-icon');
+            const descEl = document.getElementById('weather-desc');
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Asia%2FTashkent`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const temp = Math.round(data.current.temperature_2m);
+                const info = decodeWeather(data.current.weather_code);
+                tempEl.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
+                iconEl.textContent = info.icon;
+                descEl.textContent = info.text;
+            } catch (e) {
+                descEl.textContent = 'Internet xatosi';
+            }
+        }
+
+        function changeCity(cityKey) {
+            localStorage.setItem('app_city', cityKey);
+            const c = uzCities[cityKey] || uzCities.toshkent;
+            fetchWeather(c.lat, c.lon);
+        }
+
+        function detectWeatherByGPS() {
+            if (!navigator.geolocation) {
+                alert("Qurilmangizda GPS qo‘llab-quvvatlanmaydi.");
+                return;
+            }
+            document.getElementById('weather-desc').textContent = 'GPS aniqlanmoqda...';
+            navigator.geolocation.getCurrentPosition(
+                pos => fetchWeather(pos.coords.latitude, pos.coords.longitude),
+                () => {
+                    document.getElementById('weather-desc').textContent = 'GPS ruxsati yo‘q';
+                    changeCity(document.getElementById('city-select').value);
+                }
+            );
+        }
+
+        // === 3. YANGILIKLAR INTEGRATSIYASI (RSS orqali jonli) ===
+        async function loadEducationNews(force = false) {
+            const container = document.getElementById('news-container');
+            if (force) container.innerHTML = '<div class="muted">Yangilanmoqda...</div>';
+
+            const currentYear = new Date().getFullYear();
+            const gNewsRss = encodeURIComponent("https://news.google.com/rss/search?q=ta'lim+OR+maktab+OR+abituriyent+OR+talaba+OR+o'qituvchi+O'zbekiston&hl=uz&gl=UZ&ceid=UZ:uz");
+            const kunRss = encodeURIComponent("https://kun.uz/news/rss");
+
+            let items = [];
+            try {
+                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${gNewsRss}`);
+                const data = await res.json();
+                if (data.status === 'ok' && data.items && data.items.length) {
+                    items = data.items.filter(i => new Date(i.pubDate).getFullYear() >= currentYear).slice(0, 5);
+                }
+            } catch (e) {}
+
+            if (!items.length) {
+                try {
+                    const res2 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${kunRss}`);
+                    const data2 = await res2.json();
+                    if (data2.status === 'ok' && data2.items) {
+                        const keywords = /ta['‘’]lim|maktab|talaba|abituriyent|o['‘’]qituvchi|pedagog|otm|universitet|imtihon|attestatsiya|grant|kontrakt|uzbmb/i;
+                        const filtered = data2.items.filter(i => keywords.test(i.title + ' ' + i.description));
+                        items = (filtered.length ? filtered : data2.items).slice(0, 5);
+                    }
+                } catch (e) {}
+            }
+
+            if (!items.length) {
+                container.innerHTML = `
+                    <div class="muted" style="margin-bottom: 10px;">Yangiliklarni avtomatik yuklab bo‘lmadi. Rasmiy manbalardan ko‘ring:</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="chip" onclick="openExternalLink('https://uzedu.uz/uz/news')">Maktab vazirligi ↗</button>
+                        <button class="chip" onclick="openExternalLink('https://edu.uz/uz/news')">Oliy ta’lim vazirligi ↗</button>
+                        <button class="chip" onclick="openExternalLink('https://uzbmb.uz/news')">UZBMB yangiliklari ↗</button>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                div.onclick = () => openExternalLink(item.link);
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'news-title';
+                titleEl.textContent = item.title;
+
+                const d = new Date(item.pubDate);
+                const dateStr = isNaN(d) ? '' : `${d.getDate()}-${uzMonths[d.getMonth()]}, ${d.getFullYear()}`;
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'news-meta';
+                metaEl.innerHTML = `<span>${dateStr}</span><span style="color:var(--accent-color);">O‘qish ↗</span>`;
+
+                div.appendChild(titleEl);
+                div.appendChild(metaEl);
+                container.appendChild(div);
+            });
+        }
+
+        // === 4. HUQUQIY SAVODXONLIK (LEX.UZ BAZASI) ===
+        const legalDocs = [
+            {
+                roles: ['oquvchi', 'abituriyent', 'talaba', 'oqituvchi'],
+                badge: 'Konstitutsiya • 50–52-moddalar',
+                title: 'Ta’lim olish huquqi va o‘qituvchi maqomi kafolati',
+                desc: 'Bepul umumiy o‘rta ta’lim, davlat granti asosida oliy ta’lim olish huquqi hamda o‘qituvchining sha’ni va qadr-qimmati davlat himoyasida ekani.',
+                query: 'Ozbekiston Respublikasi Konstitutsiyasi 50 52 modda talim oqituvchi'
+            },
+            {
+                roles: ['oquvchi', 'talaba', 'oqituvchi'],
+                badge: 'Qonun • O‘RQ-637',
+                title: '“Ta’lim to‘g‘risida”gi Qonun',
+                desc: 'Ta’lim turlari, o‘quvchi va talabalarning huquq va majburiyatlari, ta’lim muassasalari faoliyatining asosiy qoidalari.',
+                query: 'Talim togrisida qonun ORQ-637'
+            },
+            {
+                roles: ['oqituvchi'],
+                badge: 'Qonun • O‘RQ-901',
+                title: '“Pedagogning maqomi to‘g‘risida”gi Qonun',
+                desc: 'O‘qituvchini kasbiy faoliyatiga bog‘liq bo‘lmagan ishlarga va ortiqcha hisobotlarga jalb qilishni taqiqlash, huquqiy kafolatlar.',
+                query: 'Pedagogning maqomi togrisida qonun ORQ-901'
+            },
+            {
+                roles: ['oqituvchi'],
+                badge: 'Kodeks',
+                title: 'O‘zbekiston Respublikasi Mehnat kodeksi',
+                desc: 'Pedagog xodimlarning ish vaqti, uzaytirilgan mehnat ta’tili, o‘rindoshlik va ishga qabul qilish tartibi.',
+                query: 'Ozbekiston Respublikasi Mehnat kodeksi pedagog xodimlar'
+            },
+            {
+                roles: ['abituriyent', 'talaba'],
+                badge: 'Qaror va Nizomlar',
+                title: 'OTMga qabul, grant va imtiyozlar tartibi',
+                desc: 'Kirish test sinovlari, milliy va xalqaro sertifikatlar uchun ball berish, ta’lim krediti va kontrakt tartiblari.',
+                query: 'Oliy talim muassasalariga oqishga qabul qilish tartibi nizom'
+            },
+            {
+                roles: ['oquvchi'],
+                badge: 'Nizom',
+                title: 'Umumiy o‘rta ta’lim maktablari nizomi',
+                desc: 'O‘quvchilarning maktabga qabul qilinishi, ichki tartib qoidalari, sinfdan sinfga o‘tkazish va attestat berish tartibi.',
+                query: 'Umumiy orta talim togrisidagi nizom'
+            }
+        ];
+
+        function renderLaws(filter = 'barchasi') {
+            const container = document.getElementById('laws-container');
+            const list = filter === 'barchasi' ? legalDocs : legalDocs.filter(d => d.roles.includes(filter));
+            container.innerHTML = '';
+
+            list.forEach(doc => {
+                const div = document.createElement('div');
+                div.className = 'law-card';
+
+                const tag = document.createElement('div');
+                tag.className = 'portal-tag';
+                tag.textContent = doc.badge;
+
+                const title = document.createElement('h4');
+                title.textContent = doc.title;
+
+                const desc = document.createElement('div');
+                desc.className = 'muted';
+                desc.textContent = doc.desc;
+
+                const btn = document.createElement('button');
+                btn.className = 'law-link';
+                btn.textContent = 'Lex.uz da to‘liq o‘qish ↗';
+                btn.onclick = () => openExternalLink(`https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(doc.query)}`);
+
+                div.appendChild(tag);
+                div.appendChild(title);
+                div.appendChild(desc);
+                div.appendChild(btn);
+                container.appendChild(div);
+            });
+        }
+
+        function filterLaws(role, btnEl) {
+            document.querySelectorAll('#law-filters .chip').forEach(c => c.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderLaws(role);
+        }
+
+        function searchLexUz() {
+            const q = document.getElementById('lex-search-input').value.trim();
+            if (!q) {
+                openExternalLink('https://lex.uz/uz/');
+                return;
+            }
+            openExternalLink(`https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(q)}`);
+        }
+
+        // === 5. TESTLAR BAZASI ===
         const quizzes = {
             adabiyot: [
                 { q: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?", options: ["3 ta", "5 ta", "7 ta"], answer: 1 },
@@ -1013,7 +1234,7 @@
             document.getElementById('test-list').style.display = 'block';
         }
 
-        // AI CHAT (HOZIRCHA NAMUNA REJIMDA)
+        // === 6. AI CHAT (NAMUNA REJIM) ===
         function sendAiMessage() {
             const input = document.getElementById('ai-input');
             const text = input.value.trim();
@@ -1027,7 +1248,6 @@
             input.value = '';
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // Keyinchalik bu yerga haqiqiy AI API (backend) ulanadi
             setTimeout(() => {
                 const aiMsg = document.createElement('div');
                 aiMsg.className = 'msg ai';
@@ -1047,243 +1267,8 @@
             }
         }
 
-            // === ASOSIY OYNA JONLI MODULLARI BOSHI ===
-
-        function openExternalLink(url) {
-            if (tg && tg.openLink) {
-                tg.openLink(url);
-            } else {
-                window.open(url, '_blank');
-            }
-        }
-
-        // 1. ANIQ SANA VA VAQT (O'zbekiston vaqti)
-        const uzMonths = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
-        const uzDays = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
-
-        function updateClock() {
-            const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tashkent' }));
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const ss = String(now.getSeconds()).padStart(2, '0');
-
-            document.getElementById('live-time').textContent = `${hh}:${mm}:${ss}`;
-            document.getElementById('live-date').textContent =
-                `${now.getDate()}-${uzMonths[now.getMonth()]}, ${now.getFullYear()} • ${uzDays[now.getDay()]}`;
-        }
-
-        // 2. AVTOMATIK OB-HAVO (Open-Meteo API)
-        const uzCities = {
-            toshkent:  { lat: 41.2995, lon: 69.2401 },
-            samarqand: { lat: 39.6542, lon: 66.9597 },
-            andijon:   { lat: 40.7821, lon: 72.3442 },
-            fargona:   { lat: 40.3842, lon: 71.7843 },
-            namangan:  { lat: 40.9983, lon: 71.6726 },
-            buxoro:    { lat: 39.7747, lon: 64.4286 },
-            qarshi:    { lat: 38.8606, lon: 65.7891 },
-            termiz:    { lat: 37.2242, lon: 67.2783 },
-            urganch:   { lat: 41.5500, lon: 60.6333 },
-            nukus:     { lat: 42.4531, lon: 59.6103 },
-            jizzax:    { lat: 40.1158, lon: 67.8422 },
-            navoiy:    { lat: 40.0844, lon: 65.3792 },
-            guliston:  { lat: 40.4897, lon: 68.7842 }
-        };
-
-        function decodeWeather(code) {
-            if (code === 0) return { icon: '☀️', text: 'Ochiq havo' };
-            if ([1, 2, 3].includes(code)) return { icon: '⛅', text: 'Bulutli' };
-            if ([45, 48].includes(code)) return { icon: '🌫️', text: 'Tuman' };
-            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: '🌧️', text: 'Yomg‘ir' };
-            if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: 'Qor' };
-            if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: 'Momaqaldiroq' };
-            return { icon: '🌤️', text: 'O‘zgaruvchan' };
-        }
-
-        async function fetchWeather(lat, lon) {
-            const tempEl = document.getElementById('weather-temp');
-            const iconEl = document.getElementById('weather-icon');
-            const descEl = document.getElementById('weather-desc');
-            try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Asia%2FTashkent`;
-                const res = await fetch(url);
-                const data = await res.json();
-                const temp = Math.round(data.current.temperature_2m);
-                const info = decodeWeather(data.current.weather_code);
-                tempEl.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
-                iconEl.textContent = info.icon;
-                descEl.textContent = info.text;
-            } catch (e) {
-                descEl.textContent = 'Internet xatosi';
-            }
-        }
-
-        function changeCity(cityKey) {
-            localStorage.setItem('app_city', cityKey);
-            const c = uzCities[cityKey] || uzCities.toshkent;
-            fetchWeather(c.lat, c.lon);
-        }
-
-        function detectWeatherByGPS() {
-            if (!navigator.geolocation) {
-                alert("Qurilmangizda GPS qo‘llab-quvvatlanmaydi.");
-                return;
-            }
-            document.getElementById('weather-desc').textContent = 'GPS aniqlanmoqda...';
-            navigator.geolocation.getCurrentPosition(
-                pos => fetchWeather(pos.coords.latitude, pos.coords.longitude),
-                () => {
-                    document.getElementById('weather-desc').textContent = 'GPS ruxsati yo‘q';
-                    changeCity(document.getElementById('city-select').value);
-                }
-            );
-        }
-
-        // 3. YANGILIKLAR INTEGRATSIYASI (RSS orqali jonli)
-        async function loadEducationNews(force = false) {
-            const container = document.getElementById('news-container');
-            if (force) container.innerHTML = '<div class="muted">Yangilanmoqda...</div>';
-
-            const currentYear = new Date().getFullYear();
-            const gNewsRss = encodeURIComponent("https://news.google.com/rss/search?q=ta'lim+OR+maktab+OR+abituriyent+OR+talaba+OR+o'qituvchi+O'zbekiston&hl=uz&gl=UZ&ceid=UZ:uz");
-            const kunRss = encodeURIComponent("https://kun.uz/news/rss");
-
-            let items = [];
-            try {
-                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${gNewsRss}`);
-                const data = await res.json();
-                if (data.status === 'ok' && data.items && data.items.length) {
-                    items = data.items.filter(i => new Date(i.pubDate).getFullYear() >= currentYear).slice(0, 5);
-                }
-            } catch (e) {}
-
-            // Zaxira manba: Kun.uz RSS
-            if (!items.length) {
-                try {
-                    const res2 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${kunRss}`);
-                    const data2 = await res2.json();
-                    if (data2.status === 'ok' && data2.items) {
-                        const keywords = /ta['‘’]lim|maktab|talaba|abituriyent|o['‘’]qituvchi|pedagog|otm|universitet|imtihon|attestatsiya|grant|kontrakt|uzbmb/i;
-                        const filtered = data2.items.filter(i => keywords.test(i.title + ' ' + i.description));
-                        items = (filtered.length ? filtered : data2.items).slice(0, 5);
-                    }
-                } catch (e) {}
-            }
-
-            if (!items.length) {
-                container.innerHTML = `
-                    <div class="muted" style="margin-bottom: 10px;">Yangiliklarni avtomatik yuklab bo‘lmadi. Rasmiy manbalardan ko‘ring:</div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="chip" onclick="openExternalLink('https://uzedu.uz/uz/news')">Maktab vazirligi ↗</button>
-                        <button class="chip" onclick="openExternalLink('https://edu.uz/uz/news')">Oliy ta’lim vazirligi ↗</button>
-                        <button class="chip" onclick="openExternalLink('https://uzbmb.uz/news')">UZBMB yangiliklari ↗</button>
-                    </div>`;
-                return;
-            }
-
-            container.innerHTML = '';
-            items.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'news-item';
-                div.onclick = () => openExternalLink(item.link);
-
-                const titleEl = document.createElement('div');
-                titleEl.className = 'news-title';
-                titleEl.textContent = item.title;
-
-                const d = new Date(item.pubDate);
-                const dateStr = isNaN(d) ? '' : `${d.getDate()}-${uzMonths[d.getMonth()]}, ${d.getFullYear()}`;
-
-                const metaEl = document.createElement('div');
-                metaEl.className = 'news-meta';
-                metaEl.innerHTML = `<span>${dateStr}</span><span style="color:var(--accent-color);">O‘qish ↗</span>`;
-
-                div.appendChild(titleEl);
-                div.appendChild(metaEl);
-                container.appendChild(div);
-            });
-        }
-
-        // 4. HUQUQIY SAVODXONLIK (LEX.UZ BAZASI)
-        const legalDocs = [
-            {
-                roles: ['oquvchi', 'abituriyent', 'talaba', 'oqituvchi'],
-                badge: 'Konstitutsiya • 50–52-moddalar',
-                title: 'Ta’lim olish huquqi va o‘qituvchi maqomi kafolati',
-                desc: 'Bepul umumiy o‘rta ta’lim, davlat granti asosida oliy ta’lim olish huquqi hamda o‘qituvchining sha’ni va qadr-qimmati davlat himoyasida ekani.',
-                query: 'Ozbekiston Respublikasi Konstitutsiyasi 50 52 modda talim oqituvchi'
-            },
-            {
-                roles: ['oquvchi', 'talaba', 'oqituvchi'],
-                badge: 'Qonun • O‘RQ-637',
-                title: '“Ta’lim to‘g‘risida”gi Qonun',
-                desc: 'Ta’lim turlari, o‘quvchi va talabalarning huquq va majburiyatlari, ta’lim muassasalari faoliyatining asosiy qoidalari.',
-                query: 'Talim togrisida qonun ORQ-637'
-            },
-            {
-                roles: ['oqituvchi'],
-                badge: 'Qonun • O‘RQ-901',
-                title: '“Pedagogning maqomi to‘g‘risida”gi Qonun',
-                desc: 'O‘qituvchini kasbiy faoliyatiga bog‘liq bo‘lmagan ishlarga va ortiqcha hisobotlarga jalb qilishni taqiqlash, huquqiy kafolatlar.',
-                query: 'Pedagogning maqomi togrisida qonun ORQ-901'
-            },
-            {
-                roles: ['oqituvchi'],
-                badge: 'Kodeks',
-                title: 'O‘zbekiston Respublikasi Mehnat kodeksi',
-                desc: 'Pedagog xodimlarning ish vaqti, uzaytirilgan mehnat ta’tili, o‘rindoshlik va ishga qabul qilish tartibi.',
-                query: 'Ozbekiston Respublikasi Mehnat kodeksi pedagog xodimlar'
-            },
-            {
-                roles: ['abituriyent', 'talaba'],
-                badge: 'Qaror va Nizomlar',
-                title: 'OTMga qabul, grant va imtiyozlar tartibi',
-                desc: 'Kirish test sinovlari, milliy va xalqaro sertifikatlar uchun ball berish, ta’lim krediti va kontrakt tartiblari.',
-                query: 'Oliy talim muassasalariga oqishga qabul qilish tartibi nizom'
-            },
-            {
-                roles: ['oquvchi'],
-                badge: 'Nizom',
-                title: 'Umumiy o‘rta ta’lim maktablari nizomi',
-                desc: 'O‘quvchilarning maktabga qabul qilinishi, ichki tartib qoidalari, sinfdan sinfga o‘tkazish va attestat berish tartibi.',
-                query: 'Umumiy orta talim togrisidagi nizom'
-            }
-        ];
-
-        function renderLaws(filter = 'barchasi') {
-            const container = document.getElementById('laws-container');
-            const list = filter === 'barchasi' ? legalDocs : legalDocs.filter(d => d.roles.includes(filter));
-            container.innerHTML = '';
-
-            list.forEach(doc => {
-                const div = document.createElement('div');
-                div.className = 'law-card';
-                const lexLookup = `https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(doc.query)}`;
-                div.innerHTML = `
-                    <div class="portal-tag">${doc.badge}</div>
-                    <h4>${doc.title}</h4>
-                    <div class="muted">${doc.desc}</div>
-                    <button class="law-link" onclick="openExternalLink('${lexLookup}')">Lex.uz da to‘liq o‘qish ↗</button>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function filterLaws(role, btnEl) {
-            document.querySelectorAll('#law-filters .chip').forEach(c => c.classList.remove('active'));
-            btnEl.classList.add('active');
-            renderLaws(role);
-        }
-
-        function searchLexUz() {
-            const q = document.getElementById('lex-search-input').value.trim();
-            if (!q) {
-                openExternalLink('https://lex.uz/uz/');
-                return;
-            }
-            openExternalLink(`https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(q)}`);
-        }
-
-        // Boshlang'ich ishga tushirish
+        // === ILOVANI ISHGA TUSHIRISH ===
+        loadUserProfile();
         updateClock();
         setInterval(updateClock, 1000);
 
@@ -1293,9 +1278,6 @@
 
         loadEducationNews();
         renderLaws('barchasi');
-
-        // === ASOSIY OYNA JONLI MODULLARI OXIRI ===
-    loadUserProfile();
     </script>
 </body>
 </html>
