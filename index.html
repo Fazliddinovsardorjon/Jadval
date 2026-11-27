@@ -359,6 +359,233 @@
             color: var(--accent-color);
             font-weight: 700;
         }
+         /* === ASOSIY OYNA YANGI DIZAYNI BOSHI === */
+        .top-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .clock-box .clock-time {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .clock-box .clock-date {
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-top: 2px;
+        }
+
+        .weather-box {
+            text-align: right;
+        }
+
+        .weather-main {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .weather-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-top: 3px;
+        }
+
+        .city-select {
+            border: none;
+            background: transparent;
+            color: var(--hint-color);
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .gps-btn {
+            border: none;
+            background: rgba(36, 129, 204, 0.12);
+            color: var(--accent-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .compact-welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--accent-color), #58a6ff);
+            color: #fff;
+            border: none;
+            padding: 14px 16px;
+        }
+
+        .compact-stats {
+            display: flex;
+            gap: 12px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .compact-stats strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0 10px;
+        }
+
+        .section-head h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-action {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            scrollbar-width: none;
+        }
+
+        .chip-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            white-space: nowrap;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+        }
+
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .news-item:first-child { padding-top: 0; }
+        .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .news-title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .news-meta {
+            font-size: 11px;
+            color: var(--hint-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .portal-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 12px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .portal-card:active {
+            transform: scale(0.98);
+        }
+
+        .portal-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .portal-card h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .lex-search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .law-card {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .law-card:first-child { padding-top: 0; }
+        .law-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .law-card h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .law-link {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        /* === ASOSIY OYNA YANGI DIZAYNI OXIRI === */
+
     </style>
 </head>
 <body>
