@@ -593,29 +593,125 @@
     <div class="app-container">
 
         <!-- 1. ASOSIY OYNASI -->
+
+        <!-- === 1. ASOSIY OYNA BOSHI === -->
         <section id="page-home" class="page active">
-            <div class="card welcome-banner">
-                <h2>Salom, <span id="home-user-name">Foydalanuvchi</span>!</h2>
-                <p>Bilimingizni sinash, AI yordamchidan foydalanish va reytingda yuqoriga ko‘tarilish uchun tayyormisiz?</p>
+
+            <!-- ENG YUQORI PANEL: Chapda Sana/Vaqt, O'ngda Ob-havo -->
+            <div class="top-status-bar">
+                <div class="clock-box">
+                    <div class="clock-time" id="live-time">--:--:--</div>
+                    <div class="clock-date" id="live-date">Yuklanmoqda...</div>
+                </div>
+                <div class="weather-box">
+                    <div class="weather-main">
+                        <span id="weather-icon">⏳</span>
+                        <span id="weather-temp">--°C</span>
+                    </div>
+                    <div class="muted" id="weather-desc" style="font-size: 11px;">Aniqlanmoqda</div>
+                    <div class="weather-controls">
+                        <select id="city-select" class="city-select" onchange="changeCity(this.value)">
+                            <option value="toshkent">Toshkent</option>
+                            <option value="samarqand">Samarqand</option>
+                            <option value="andijon">Andijon</option>
+                            <option value="fargona">Farg‘ona</option>
+                            <option value="namangan">Namangan</option>
+                            <option value="buxoro">Buxoro</option>
+                            <option value="qarshi">Qarshi</option>
+                            <option value="termiz">Termiz</option>
+                            <option value="urganch">Urganch</option>
+                            <option value="nukus">Nukus</option>
+                            <option value="jizzax">Jizzax</option>
+                            <option value="navoiy">Navoiy</option>
+                            <option value="guliston">Guliston</option>
+                        </select>
+                        <button class="gps-btn" onclick="detectWeatherByGPS()" title="Joylashuv bo‘yicha">📍</button>
+                    </div>
+                </div>
             </div>
 
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-value" id="stat-score">0</div>
-                    <div class="muted">To‘plangan ball</div>
+            <!-- Ixcham salomlashish va statistika -->
+            <div class="card compact-welcome">
+                <div>
+                    <div style="font-size: 15px; font-weight: 700;">Salom, <span id="home-user-name">Foydalanuvchi</span>!</div>
+                    <div style="font-size: 12px; opacity: 0.9;">Bugungi kun unumli o‘tsin</div>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="stat-tests">0</div>
-                    <div class="muted">Yechilgan testlar</div>
+                <div class="compact-stats">
+                    <div><strong id="stat-score">0</strong>Ball</div>
+                    <div><strong id="stat-tests">0</strong>Test</div>
                 </div>
             </div>
 
-            <div class="card">
-                <h3 style="margin-bottom: 8px;">Tezkor boshlash</h3>
-                <p class="muted" style="margin-bottom: 14px;">Kundalik bilimingizni mustahkamlash uchun bo‘limlardan birini tanlang.</p>
-                <button class="btn" onclick="switchPage('tests')">Testlarni boshlash</button>
+            <!-- RUKN 1: YANGILIKLAR -->
+            <div class="section-head">
+                <h2>📰 Yangiliklar</h2>
+                <button class="section-action" onclick="loadEducationNews(true)">Yangilash ↻</button>
             </div>
+            <div class="card" id="news-container">
+                <div class="muted">Ta’limga oid eng so‘nggi yangiliklar yuklanmoqda...</div>
+            </div>
+
+            <!-- RUKN 2: NATIJALAR -->
+            <div class="section-head">
+                <h2>🏆 Natijalar</h2>
+                <span class="muted">Rasmiy portallar</span>
+            </div>
+            <div class="portal-grid">
+                <div class="portal-card" onclick="openExternalLink('https://mandat.uzbmb.uz/')">
+                    <div class="portal-tag">Abituriyent</div>
+                    <h4>DTM / Mandat</h4>
+                    <div class="muted">Kirish imtihoni va mandat natijalari</div>
+                </div>
+                <div class="portal-card" onclick="openExternalLink('https://my.uzbmb.uz/')">
+                    <div class="portal-tag">Abituriyent / O‘qituvchi</div>
+                    <h4>Milliy sertifikat</h4>
+                    <div class="muted">Chet tili va fan sertifikati ballari</div>
+                </div>
+                <div class="portal-card" onclick="openExternalLink('https://pedkadr.uzedu.uz/')">
+                    <div class="portal-tag">O‘qituvchi</div>
+                    <h4>Attestatsiya</h4>
+                    <div class="muted">Malaka toifasi sinovi natijalari</div>
+                </div>
+                <div class="portal-card" onclick="openExternalLink('https://olympiad.uzedu.uz/')">
+                    <div class="portal-tag">O‘quvchi</div>
+                    <h4>Fan olimpiadalari</h4>
+                    <div class="muted">Maktab va respublika bosqichi</div>
+                </div>
+                <div class="portal-card" onclick="openExternalLink('https://my.edu.uz/')">
+                    <div class="portal-tag">Talaba</div>
+                    <h4>Oliy ta’lim (My.edu)</h4>
+                    <div class="muted">Transfer, magistratura va natijalar</div>
+                </div>
+                <div class="portal-card" onclick="openExternalLink('https://emaktab.uz/')">
+                    <div class="portal-tag">O‘quvchi</div>
+                    <h4>eMaktab</h4>
+                    <div class="muted">Choraklik va yakuniy baholar</div>
+                </div>
+            </div>
+
+            <!-- RUKN 3: HUQUQIY SAVODXONLIK (LEX.UZ) -->
+            <div class="section-head">
+                <h2>⚖️ Huquqiy savodxonlik</h2>
+                <button class="section-action" onclick="openExternalLink('https://lex.uz/uz/')">Lex.uz ↗</button>
+            </div>
+
+            <div class="lex-search-row">
+                <input type="text" id="lex-search-input" class="chat-input" placeholder="Qonun, qaror yoki modda izlash (Lex.uz)..." onkeypress="if(event.key==='Enter') searchLexUz()">
+                <button class="btn chat-send" onclick="searchLexUz()">Izlash</button>
+            </div>
+
+            <div class="chip-row" id="law-filters">
+                <button class="chip active" onclick="filterLaws('barchasi', this)">Barchasi</button>
+                <button class="chip" onclick="filterLaws('oquvchi', this)">O‘quvchi</button>
+                <button class="chip" onclick="filterLaws('abituriyent', this)">Abituriyent</button>
+                <button class="chip" onclick="filterLaws('talaba', this)">Talaba</button>
+                <button class="chip" onclick="filterLaws('oqituvchi', this)">O‘qituvchi</button>
+            </div>
+
+            <div class="card" id="laws-container"></div>
+
         </section>
+        <!-- === 1. ASOSIY OYNA OXIRI === -->
 
         <!-- 2. TESTLAR OYNASI -->
         <section id="page-tests" class="page">
