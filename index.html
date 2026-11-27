@@ -26,7 +26,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 16px 16px 32px;
+      padding: 18px 16px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -35,7 +35,7 @@
     .screen {
       display: none;
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       animation: fadeIn 0.18s ease-in-out;
     }
 
@@ -52,7 +52,7 @@
     h1 {
       text-align: center;
       font-size: 24px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .balance-pill {
@@ -96,7 +96,7 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 13px;
+      padding: 14px;
       font-size: 15px;
       border-radius: 14px;
       cursor: pointer;
@@ -107,23 +107,15 @@
     .top-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .back-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -155,6 +147,10 @@
       align-items: center;
       cursor: pointer;
       text-align: left;
+    }
+
+    .cat-card:active {
+      border-color: var(--btn-bg);
     }
 
     .cat-title {
@@ -229,7 +225,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .opt-btn {
@@ -315,7 +311,7 @@
       gap: 10px;
     }
 
-    /* TO'LOVLAR STILLARI */
+    /* TO'LOVLAR BO'LIMI STILLARI */
     .wallet-card {
       background: var(--btn-bg);
       color: var(--btn-text);
@@ -327,9 +323,23 @@
       align-items: center;
     }
 
-    .wallet-label { font-size: 13px; opacity: 0.88; margin-bottom: 4px; }
-    .wallet-amount { font-size: 24px; font-weight: 800; }
-    .section-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .wallet-label {
+      font-size: 13px;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .wallet-amount {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
 
     .amount-grid {
       display: grid;
@@ -391,7 +401,12 @@
       background: rgba(36, 129, 204, 0.08);
     }
 
-    .pay-left { display: flex; align-items: center; gap: 12px; }
+    .pay-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .pay-icon {
       width: 38px;
       height: 38px;
@@ -404,8 +419,16 @@
       border: 1px solid var(--border);
     }
 
-    .pay-name { font-size: 15px; font-weight: 700; }
-    .pay-sub { font-size: 12px; color: var(--hint); margin-top: 2px; }
+    .pay-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pay-sub {
+      font-size: 12px;
+      color: var(--hint);
+      margin-top: 2px;
+    }
 
     .radio-dot {
       width: 20px;
@@ -417,7 +440,10 @@
       justify-content: center;
     }
 
-    .pay-card.selected .radio-dot { border-color: var(--btn-bg); }
+    .pay-card.selected .radio-dot {
+      border-color: var(--btn-bg);
+    }
+
     .pay-card.selected .radio-dot::after {
       content: "";
       width: 10px;
@@ -434,7 +460,12 @@
       margin: 14px 0;
     }
 
-    .card-digits { font-size: 18px; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+    .card-digits {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
 
     .copy-small-btn {
       background: var(--btn-bg);
@@ -448,7 +479,13 @@
       cursor: pointer;
     }
 
-    .history-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .history-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .history-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -458,172 +495,6 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
-    }
-
-    /* ==========================================
-       SUN'IY INTELLEKT (AI CHAT) STILLARI
-       ========================================== */
-    #screen-ai {
-      height: calc(100vh - 32px);
-      max-height: 760px;
-    }
-
-    .ai-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .icon-small-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .api-settings-box {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    .api-settings-box.open {
-      display: block;
-    }
-
-    .api-settings-box p {
-      color: var(--hint);
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-
-    .api-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .api-row input {
-      flex: 1;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .api-row button {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      border-radius: 10px;
-      padding: 0 14px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .chat-box {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 6px 2px 12px;
-    }
-
-    .msg {
-      max-width: 85%;
-      padding: 11px 14px;
-      border-radius: 16px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      word-wrap: break-word;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.ai {
-      align-self: flex-start;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg.typing {
-      color: var(--hint);
-      font-style: italic;
-    }
-
-    .prompt-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 6px 0 10px;
-      flex-shrink: 0;
-    }
-
-    .prompt-chip {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .chat-input-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .chat-input-bar input {
-      flex: 1;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 12px 15px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .send-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .send-btn:disabled {
-      opacity: 0.5;
     }
   </style>
 </head>
@@ -636,17 +507,15 @@
     <div class="menu">
       <button class="main-btn" onclick="openScreen('screen-tests')">📝 Test Yechish</button>
       <button class="main-btn" onclick="openScreen('screen-tolov')">💳 To'lovlar</button>
-      <button class="main-btn" onclick="openAiScreen()">🤖 Sun'iy Intellekt</button>
+      <button class="main-btn" onclick="openScreen('screen-ai')">🤖 Sun'iy Intellekt</button>
     </div>
   </div>
 
   <!-- 2-EKRAN: TEST BO'LIMLARI -->
   <div id="screen-tests" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-        <h2>Test Bo'limlari</h2>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
+      <h2>Test Bo'limlari</h2>
     </div>
     <div class="category-list" id="categoryList"></div>
   </div>
@@ -654,10 +523,8 @@
   <!-- 3-EKRAN: INTERAKTIV TEST YECHISH -->
   <div id="screen-quiz" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Chiqish</button>
-        <h2 id="quizTitle">Test</h2>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Chiqish</button>
+      <h2 id="quizTitle">Test</h2>
     </div>
 
     <div id="quizPlayArea">
@@ -672,10 +539,7 @@
       <div class="question-card" id="questionText">Savol...</div>
       <div class="options-list" id="optionsList"></div>
 
-      <div class="btn-stack">
-        <button class="secondary-btn" id="explainAiBtn" style="display: none;" onclick="askAiAboutQuestion()">🤖 AI dan izoh so'rash</button>
-        <button class="main-btn" id="nextBtn" style="display: none;" onclick="nextQuestion()">Keyingi savol ➡️</button>
-      </div>
+      <button class="main-btn" id="nextBtn" style="display: none;" onclick="nextQuestion()">Keyingi savol ➡️</button>
     </div>
 
     <div id="quizResultArea" class="info-box" style="display: none;">
@@ -692,10 +556,8 @@
   <!-- 4-EKRAN: PULLIK BO'LIMNI SOTIB OLISH -->
   <div id="screen-locked" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
-        <h2 id="lockedTitle">Pullik bo'lim</h2>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
+      <h2 id="lockedTitle">Pullik bo'lim</h2>
     </div>
     <div class="info-box">
       <h3>🔒 Pullik test to'plami</h3>
@@ -710,10 +572,8 @@
   <!-- 5-EKRAN: TO'LOVLAR BO'LIMI -->
   <div id="screen-tolov" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-        <h2>💳 To'lovlar</h2>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
+      <h2>💳 To'lovlar</h2>
     </div>
 
     <div class="wallet-card">
@@ -781,16 +641,15 @@
     </div>
 
     <button class="main-btn" onclick="goToCheckout()">To'lovga o'tish ➡️</button>
+
     <div class="history-list" id="historyList"></div>
   </div>
 
-  <!-- 6-EKRAN: TO'LOVNI TASDIQLASH -->
+  <!-- 6-EKRAN: TO'LOVNI TASDIQLASH OYNASI -->
   <div id="screen-checkout" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-tolov')">⬅️ Orqaga</button>
-        <h2>To'lovni tasdiqlash</h2>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-tolov')">⬅️ Orqaga</button>
+      <h2>To'lovni tasdiqlash</h2>
     </div>
 
     <div class="info-box">
@@ -804,38 +663,15 @@
     </div>
   </div>
 
-  <!-- 7-EKRAN: SUN'IY INTELLEKT (AI CHAT) -->
+  <!-- 7-EKRAN: AI EKRANI -->
   <div id="screen-ai" class="screen">
     <div class="top-bar">
-      <div class="top-left">
-        <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-        <h2>🤖 Sun'iy Intellekt</h2>
-      </div>
-      <div class="ai-actions">
-        <button class="icon-small-btn" onclick="toggleApiSettings()" title="API kalit sozlamalari">⚙️</button>
-        <button class="icon-small-btn" onclick="clearChat()" title="Suhbatni tozalash">🗑️</button>
-      </div>
+      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
+      <h2>🤖 Sun'iy Intellekt</h2>
     </div>
-
-    <div class="api-settings-box" id="apiSettingsBox">
-      <p>To'liq AI javoblari uchun bepul <b>Google Gemini API</b> kalitini (aistudio.google.com) kiriting:</p>
-      <div class="api-row">
-        <input type="password" id="geminiKeyInput" placeholder="AIzaSy...">
-        <button onclick="saveGeminiKey()">Saqlash</button>
-      </div>
-    </div>
-
-    <div class="chat-box" id="chatBox"></div>
-
-    <div class="prompt-chips">
-      <button class="prompt-chip" onclick="sendQuickPrompt('Ona tili imlo qoidalaridan 3 ta muhim misol yozib ber')">📚 Imlo qoidalari</button>
-      <button class="prompt-chip" onclick="sendQuickPrompt('Testlarga tez va samarali tayyorlanish usullarini ayt')">💡 Testga tayyorlanish</button>
-      <button class="prompt-chip" onclick="sendQuickPrompt('Ingliz tilida eng ko‘p ishlatiladigan 5 ta iborani tarjimasi bilan yoz')">🇬🇧 Inglizcha iboralar</button>
-    </div>
-
-    <div class="chat-input-bar">
-      <input type="text" id="chatInput" placeholder="Savolingizni yozing..." onkeypress="if(event.key==='Enter') sendChatMessage()">
-      <button class="send-btn" id="sendChatBtn" onclick="sendChatMessage()">➤</button>
+    <div class="info-box">
+      <h3>AI Yordamchi</h3>
+      <p>Savol-javob va suhbat bo'limi keyingi bosqichda ulanadi.</p>
     </div>
   </div>
 
@@ -847,25 +683,18 @@
     }
 
     // ==========================================
-    // 1. ASOSIY SOZLAMALAR (O'ZINGIZNIKI BILAN TO'LDIRING)
+    // TO'LOV REKVIZITLARI (O'ZINGIZNIKIGA ALMASHTIRING)
     // ==========================================
-    const AI_SOZLAMALARI = {
-      // Bepul Google Gemini API kalitini shu yerga yozsangiz, barcha foydalanuvchilarda darhol ishlaydi:
-      geminiApiKey: "",
-      model: "gemini-2.5-flash",
-      systemPrompt: "Sen o'zbek tilida ravon, lo'nda va tushunarli javob beradigan aqlli o'quv yordamchisisisan. Foydalanuvchilarga test savollarini tahlil qilish, fanlarni o'rganish va savollariga aniq javob topishda yordam ber."
-    };
-
     const TOLOV_SOZLAMALARI = {
       kartaRaqami: "8600 0000 0000 0000",
       kartaEgasi: "SARDORJON FAZLIDDINOV",
-      clickHavola: "",
-      paymeHavola: "",
-      uzumHavola: ""
+      clickHavola: "", // Agar tayyor Click havola bo'lsa shu yerga yozing
+      paymeHavola: "", // Agar tayyor Payme havola bo'lsa shu yerga yozing
+      uzumHavola: ""   // Agar tayyor Uzum havola bo'lsa shu yerga yozing
     };
 
     // ==========================================
-    // 2. TEST BO'LIMLARI VA SAVOLLAR BAZASI
+    // TEST BO'LIMLARI RO'YXATI
     // ==========================================
     const TEST_BOLIMLARI = [
       { id: "ona-tili", nomi: "📚 Ona tili va adabiyot", pullik: false, narx: 0 },
@@ -875,6 +704,9 @@
       { id: "attestatsiya", nomi: "🎓 Malaka toifasi (Attestatsiya)", pullik: true, narx: 25000 }
     ];
 
+    // ==========================================
+    // SAVOLLAR BAZASI
+    // ==========================================
     const SAVOLLAR_BAZASI = {
       "ona-tili": [
         {
@@ -1003,7 +835,7 @@
     }
 
     // ==========================================
-    // TESTLAR TIZIMI
+    // TESTLAR VA SOTIB OLISH LOGIKASI
     // ==========================================
     function renderCategories() {
       const list = document.getElementById("categoryList");
@@ -1096,7 +928,6 @@
       document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
       document.getElementById("questionText").innerText = `${currentIndex + 1}. ${q.savol}`;
 
-      document.getElementById("explainAiBtn").style.display = "none";
       const nextBtn = document.getElementById("nextBtn");
       nextBtn.style.display = "none";
       nextBtn.innerText = currentIndex === total - 1 ? "Natijani ko'rish 🏁" : "Keyingi savol ➡️";
@@ -1126,16 +957,7 @@
         correctBtn.classList.add("correct");
       }
 
-      document.getElementById("explainAiBtn").style.display = "block";
       document.getElementById("nextBtn").style.display = "block";
-    }
-
-    function askAiAboutQuestion() {
-      const q = currentQuestions[currentIndex];
-      const togriJavob = q.variantlar[q.togri];
-      const prompt = `Quyidagi test savolini qisqa va tushunarli qilib izohlab ber:\nSavol: "${q.savol}"\nTo'g'ri javob: "${togriJavob}". Nega aynan shu javob to'g'ri?`;
-      openAiScreen();
-      sendChatMessage(prompt);
     }
 
     function nextQuestion() {
@@ -1166,7 +988,7 @@
     }
 
     // ==========================================
-    // TO'LOVLAR TIZIMI
+    // TO'LOV USULLARI VA HISOBNI TO'LDIRISH
     // ==========================================
     function selectAmount(amount, btnEl) {
       document.getElementById("customAmountInput").value = amount;
@@ -1270,141 +1092,6 @@
           <span style="color:#16a34a; font-weight:700;">+${formatSom(h.amount)}</span>
         </div>
       `).join("");
-    }
-
-    // ==========================================
-    // 3. SUN'IY INTELLEKT (AI CHAT) TIZIMI
-    // ==========================================
-    let chatMessages = JSON.parse(localStorage.getItem("app_ai_chat") || "[]");
-    let isAiBusy = false;
-
-    function getActiveApiKey() {
-      return AI_SOZLAMALARI.geminiApiKey.trim() || (localStorage.getItem("app_gemini_key") || "").trim();
-    }
-
-    function openAiScreen() {
-      openScreen("screen-ai");
-      const savedKey = localStorage.getItem("app_gemini_key") || "";
-      document.getElementById("geminiKeyInput").value = savedKey;
-      renderChat();
-    }
-
-    function toggleApiSettings() {
-      document.getElementById("apiSettingsBox").classList.toggle("open");
-    }
-
-    function saveGeminiKey() {
-      const val = document.getElementById("geminiKeyInput").value.trim();
-      localStorage.setItem("app_gemini_key", val);
-      document.getElementById("apiSettingsBox").classList.remove("open");
-      alert(val ? "✅ API kalit saqlandi! Endi AI to'liq ishlaydi." : "API kalit o'chirildi.");
-    }
-
-    function clearChat() {
-      chatMessages = [];
-      localStorage.removeItem("app_ai_chat");
-      renderChat();
-    }
-
-    function formatAiText(raw) {
-      return raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
-        .replace(/\n/g, "<br>");
-    }
-
-    function renderChat() {
-      const box = document.getElementById("chatBox");
-      if (chatMessages.length === 0) {
-        box.innerHTML = `
-          <div class="msg ai">
-            Assalomu alaykum! Men sizning sun'iy intellekt yordamchingizman. Istalgan mavzuda savol bering yoki test savollarini tahlil qilishni so'rang.
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = chatMessages.map(m => `
-        <div class="msg ${m.role === 'user' ? 'user' : 'ai'}">${formatAiText(m.text)}</div>
-      `).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function sendQuickPrompt(text) {
-      sendChatMessage(text);
-    }
-
-    async function sendChatMessage(overrideText = null) {
-      if (isAiBusy) return;
-      const input = document.getElementById("chatInput");
-      const text = (overrideText !== null ? overrideText : input.value).trim();
-      if (!text) return;
-
-      if (overrideText === null) input.value = "";
-
-      chatMessages.push({ role: "user", text });
-      renderChat();
-
-      const apiKey = getActiveApiKey();
-      const box = document.getElementById("chatBox");
-      const sendBtn = document.getElementById("sendChatBtn");
-
-      if (!apiKey) {
-        chatMessages.push({
-          role: "ai",
-          text: "⚠️ Hozircha **Gemini API kaliti** ulanmagan.\n\nTo'liq jonli javoblar olish uchun yuqori o'ng burchakdagi **⚙️** tugmasini bosib, **aistudio.google.com** saytidan olingan bepul API kalitni kiriting (yoki kod ichidagi `geminiApiKey` qatoriga yozing)."
-        });
-        localStorage.setItem("app_ai_chat", JSON.stringify(chatMessages.slice(-20)));
-        renderChat();
-        return;
-      }
-
-      isAiBusy = true;
-      sendBtn.disabled = true;
-
-      const typingEl = document.createElement("div");
-      typingEl.className = "msg ai typing";
-      typingEl.innerText = "Javob yozilmoqda...";
-      box.appendChild(typingEl);
-      box.scrollTop = box.scrollHeight;
-
-      try {
-        const contents = chatMessages.slice(-10).map(m => ({
-          role: m.role === "user" ? "user" : "model",
-          parts: [{ text: m.text }]
-        }));
-
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_SOZLAMALARI.model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: AI_SOZLAMALARI.systemPrompt }] },
-            contents
-          })
-        });
-
-        const data = await response.json();
-        typingEl.remove();
-
-        if (!response.ok) {
-          const errMsg = data?.error?.message || "API xatoligi yuz berdi.";
-          chatMessages.push({ role: "ai", text: `❌ Xatolik: ${errMsg}` });
-        } else {
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Javob olinmadi.";
-          chatMessages.push({ role: "ai", text: reply });
-        }
-      } catch (err) {
-        typingEl.remove();
-        chatMessages.push({ role: "ai", text: "❌ Internet aloqasi uzildi. Qaytadan urinib ko'ring." });
-      } finally {
-        isAiBusy = false;
-        sendBtn.disabled = false;
-        localStorage.setItem("app_ai_chat", JSON.stringify(chatMessages.slice(-20)));
-        renderChat();
-      }
     }
 
     updateBalanceUI();
