@@ -26,7 +26,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 18px 16px 36px;
+      padding: 16px 16px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -35,7 +35,7 @@
     .screen {
       display: none;
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       animation: fadeIn 0.18s ease-in-out;
     }
 
@@ -52,7 +52,7 @@
     h1 {
       text-align: center;
       font-size: 24px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .balance-pill {
@@ -96,7 +96,7 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 14px;
+      padding: 13px;
       font-size: 15px;
       border-radius: 14px;
       cursor: pointer;
@@ -107,15 +107,23 @@
     .top-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
     .back-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -147,10 +155,6 @@
       align-items: center;
       cursor: pointer;
       text-align: left;
-    }
-
-    .cat-card:active {
-      border-color: var(--btn-bg);
     }
 
     .cat-title {
@@ -225,7 +229,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .opt-btn {
@@ -311,7 +315,7 @@
       gap: 10px;
     }
 
-    /* TO'LOVLAR BO'LIMI STILLARI */
+    /* TO'LOVLAR STILLARI */
     .wallet-card {
       background: var(--btn-bg);
       color: var(--btn-text);
@@ -323,23 +327,9 @@
       align-items: center;
     }
 
-    .wallet-label {
-      font-size: 13px;
-      opacity: 0.88;
-      margin-bottom: 4px;
-    }
-
-    .wallet-amount {
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .section-label {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
+    .wallet-label { font-size: 13px; opacity: 0.88; margin-bottom: 4px; }
+    .wallet-amount { font-size: 24px; font-weight: 800; }
+    .section-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 
     .amount-grid {
       display: grid;
@@ -401,12 +391,7 @@
       background: rgba(36, 129, 204, 0.08);
     }
 
-    .pay-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .pay-left { display: flex; align-items: center; gap: 12px; }
     .pay-icon {
       width: 38px;
       height: 38px;
@@ -419,16 +404,8 @@
       border: 1px solid var(--border);
     }
 
-    .pay-name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .pay-sub {
-      font-size: 12px;
-      color: var(--hint);
-      margin-top: 2px;
-    }
+    .pay-name { font-size: 15px; font-weight: 700; }
+    .pay-sub { font-size: 12px; color: var(--hint); margin-top: 2px; }
 
     .radio-dot {
       width: 20px;
@@ -440,10 +417,7 @@
       justify-content: center;
     }
 
-    .pay-card.selected .radio-dot {
-      border-color: var(--btn-bg);
-    }
-
+    .pay-card.selected .radio-dot { border-color: var(--btn-bg); }
     .pay-card.selected .radio-dot::after {
       content: "";
       width: 10px;
@@ -460,12 +434,7 @@
       margin: 14px 0;
     }
 
-    .card-digits {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
+    .card-digits { font-size: 18px; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
 
     .copy-small-btn {
       background: var(--btn-bg);
@@ -479,13 +448,7 @@
       cursor: pointer;
     }
 
-    .history-list {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .history-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
     .history-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -496,605 +459,174 @@
       align-items: center;
       font-size: 13px;
     }
+
+    /* ==========================================
+       SUN'IY INTELLEKT (AI CHAT) STILLARI
+       ========================================== */
+    #screen-ai {
+      height: calc(100vh - 32px);
+      max-height: 760px;
+    }
+
+    .ai-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-small-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .api-settings-box {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .api-settings-box.open {
+      display: block;
+    }
+
+    .api-settings-box p {
+      color: var(--hint);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .api-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .api-row input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .api-row button {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 2px 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.typing {
+      color: var(--hint);
+      font-style: italic;
+    }
+
+    .prompt-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 0 10px;
+      flex-shrink: 0;
+    }
+
+    .prompt-chip {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 12px 15px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+    }
   </style>
 </head>
 <body>
 
-  <!-- 1-EKRAN: ASOSIY MENYU -->
-  <div id="screen-home" class="screen active">
-    <h1>Asosiy Menyu</h1>
-    <div class="balance-pill" id="homeBalance">💳 Balans: 0 so'm</div>
-    <div class="menu">
-      <button class="main-btn" onclick="openScreen('screen-tests')">📝 Test Yechish</button>
-      <button class="main-btn" onclick="openScreen('screen-tolov')">💳 To'lovlar</button>
-      <button class="main-btn" onclick="openScreen('screen-ai')">🤖 Sun'iy Intellekt</button>
-    </div>
-  </div>
-
-  <!-- 2-EKRAN: TEST BO'LIMLARI -->
-  <div id="screen-tests" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>Test Bo'limlari</h2>
-    </div>
-    <div class="category-list" id="categoryList"></div>
-  </div>
-
-  <!-- 3-EKRAN: INTERAKTIV TEST YECHISH -->
-  <div id="screen-quiz" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Chiqish</button>
-      <h2 id="quizTitle">Test</h2>
-    </div>
-
-    <div id="quizPlayArea">
-      <div class="progress-info">
-        <span id="questionCounter">Savol 1 / 5</span>
-        <span id="liveScore">To'g'ri: 0</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="question-card" id="questionText">Savol...</div>
-      <div class="options-list" id="optionsList"></div>
-
-      <button class="main-btn" id="nextBtn" style="display: none;" onclick="nextQuestion()">Keyingi savol ➡️</button>
-    </div>
-
-    <div id="quizResultArea" class="info-box" style="display: none;">
-      <h3 id="resultHeadline">Test yakunlandi!</h3>
-      <div class="score-circle" id="resultPercent">0%</div>
-      <p id="resultSummary"></p>
-      <div class="btn-stack">
-        <button class="main-btn" onclick="restartQuiz()">🔄 Qayta yechish</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tests')">📚 Boshqa bo'limlar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4-EKRAN: PULLIK BO'LIMNI SOTIB OLISH -->
-  <div id="screen-locked" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
-      <h2 id="lockedTitle">Pullik bo'lim</h2>
-    </div>
-    <div class="info-box">
-      <h3>🔒 Pullik test to'plami</h3>
-      <p id="lockedText"></p>
-      <div class="btn-stack">
-        <button class="main-btn" id="unlockActionBtn">🔓 Sotib olish</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tolov')">💳 Hisobni to'ldirish</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5-EKRAN: TO'LOVLAR BO'LIMI -->
-  <div id="screen-tolov" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>💳 To'lovlar</h2>
-    </div>
-
-    <div class="wallet-card">
-      <div>
-        <div class="wallet-label">Sizning joriy balansingiz</div>
-        <div class="wallet-amount" id="walletBalance">0 so'm</div>
-      </div>
-      <span style="font-size: 30px;">💰</span>
-    </div>
-
-    <div class="section-label">1. To'lov summasini tanlang:</div>
-    <div class="amount-grid">
-      <button class="amt-chip active" onclick="selectAmount(15000, this)">15 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(25000, this)">25 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(50000, this)">50 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(100000, this)">100 000 so'm</button>
-    </div>
-    <input type="number" class="custom-amt-input" id="customAmountInput" value="15000" min="1000" step="1000" placeholder="Yoki boshqa summa kiriting...">
-
-    <div class="section-label">2. To'lov usulini tanlang:</div>
-    <div class="pay-methods">
-      <div class="pay-card selected" onclick="selectMethod('click', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🔵</div>
-          <div>
-            <div class="pay-name">Click</div>
-            <div class="pay-sub">Click Evolution orqali tezkor to'lov</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('payme', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🟢</div>
-          <div>
-            <div class="pay-name">Payme</div>
-            <div class="pay-sub">Uzcard va Humo kartalari orqali</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('uzum', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🟣</div>
-          <div>
-            <div class="pay-name">Uzum Bank</div>
-            <div class="pay-sub">Uzum ilovasi orqali o'tkazma</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('card', this)">
-        <div class="pay-left">
-          <div class="pay-icon">💳</div>
-          <div>
-            <div class="pay-name">Karta raqamga o'tkazish</div>
-            <div class="pay-sub">Uzcard / Humo (P2P o'tkazma)</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-    </div>
-
-    <button class="main-btn" onclick="goToCheckout()">To'lovga o'tish ➡️</button>
-
-    <div class="history-list" id="historyList"></div>
-  </div>
-
-  <!-- 6-EKRAN: TO'LOVNI TASDIQLASH OYNASI -->
-  <div id="screen-checkout" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tolov')">⬅️ Orqaga</button>
-      <h2>To'lovni tasdiqlash</h2>
-    </div>
-
-    <div class="info-box">
-      <h3 id="checkoutMethodTitle">Click orqali to'lov</h3>
-      <div class="score-circle" id="checkoutAmountText">15 000 so'm</div>
-      <div id="checkoutDetails"></div>
-      <div class="btn-stack" style="margin-top: 16px;">
-        <button class="main-btn" onclick="confirmPayment()">✅ To'lovni amalga oshirdim</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tolov')">Bekor qilish</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 7-EKRAN: AI EKRANI -->
-  <div id="screen-ai" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>🤖 Sun'iy Intellekt</h2>
-    </div>
-    <div class="info-box">
-      <h3>AI Yordamchi</h3>
-      <p>Savol-javob va suhbat bo'limi keyingi bosqichda ulanadi.</p>
-    </div>
-  </div>
-
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    // ==========================================
-    // TO'LOV REKVIZITLARI (O'ZINGIZNIKIGA ALMASHTIRING)
-    // ==========================================
-    const TOLOV_SOZLAMALARI = {
-      kartaRaqami: "8600 0000 0000 0000",
-      kartaEgasi: "SARDORJON FAZLIDDINOV",
-      clickHavola: "", // Agar tayyor Click havola bo'lsa shu yerga yozing
-      paymeHavola: "", // Agar tayyor Payme havola bo'lsa shu yerga yozing
-      uzumHavola: ""   // Agar tayyor Uzum havola bo'lsa shu yerga yozing
-    };
-
-    // ==========================================
-    // TEST BO'LIMLARI RO'YXATI
-    // ==========================================
-    const TEST_BOLIMLARI = [
-      { id: "ona-tili", nomi: "📚 Ona tili va adabiyot", pullik: false, narx: 0 },
-      { id: "tarix", nomi: "🏛 O'zbekiston tarixi", pullik: false, narx: 0 },
-      { id: "ingliz-tili", nomi: "🇬🇧 Ingliz tili", pullik: false, narx: 0 },
-      { id: "blok-test", nomi: "🏆 Majburiy fanlar bloki", pullik: true, narx: 15000 },
-      { id: "attestatsiya", nomi: "🎓 Malaka toifasi (Attestatsiya)", pullik: true, narx: 25000 }
-    ];
-
-    // ==========================================
-    // SAVOLLAR BAZASI
-    // ==========================================
-    const SAVOLLAR_BAZASI = {
-      "ona-tili": [
-        {
-          savol: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?",
-          variantlar: ["3 ta", "5 ta", "7 ta", "4 ta"],
-          togri: 1
-        },
-        {
-          savol: "Qaysi qatorda faqat jarangsiz undosh tovushlar berilgan?",
-          variantlar: ["b, d, g, z", "m, n, l, r", "p, f, k, t, s", "v, j, y, g'"],
-          togri: 2
-        },
-        {
-          savol: "Abdulla Qahhorning «Dahshat» hikoyasidagi bosh qahramon kim?",
-          variantlar: ["Unsin", "Saida", "Kumush", "Zaynab"],
-          togri: 0
-        },
-        {
-          savol: "«O‘tkan kunlar» romanining muallifi kim?",
-          variantlar: ["Cho‘lpon", "Oybek", "G‘afur G‘ulom", "Abdulla Qodiriy"],
-          togri: 3
-        },
-        {
-          savol: "So‘z tarkibidagi eng kichik ma’noli qism nima deyiladi?",
-          variantlar: ["Fonema", "Morfema", "Leksema", "Bo‘g‘in"],
-          togri: 1
-        }
-      ],
-      "tarix": [
-        {
-          savol: "Amir Temur qachon Movarounnahr taxtiga o‘tirgan?",
-          variantlar: ["1370-yilda", "1336-yilda", "1405-yilda", "1395-yilda"],
-          togri: 0
-        },
-        {
-          savol: "Mirzo Ulug‘bek rasadxonasi qaysi shaharda bunyod etilgan?",
-          variantlar: ["Buxoroda", "Samarqandda", "Shahrisabzda", "Xivada"],
-          togri: 1
-        },
-        {
-          savol: "O‘zbekiston Respublikasining Davlat bayrog‘i qachon qabul qilingan?",
-          variantlar: ["1991-yil 1-sentabr", "1992-yil 8-dekabr", "1991-yil 18-noyabr", "1992-yil 2-iyul"],
-          togri: 2
-        }
-      ],
-      "ingliz-tili": [
-        {
-          savol: "«She ___ to university every day.» gapiga mos fe'lni tanlang.",
-          variantlar: ["go", "goes", "going", "gone"],
-          togri: 1
-        },
-        {
-          savol: "«Knowledge» so‘zining o‘zbekcha tarjimasi nima?",
-          variantlar: ["Bilim", "Kutubxona", "Tajriba", "Fan"],
-          togri: 0
-        },
-        {
-          savol: "Qaysi so‘z «kutubxona» ma’nosini bildiradi?",
-          variantlar: ["Bookshop", "Notebook", "Library", "Dictionary"],
-          togri: 2
-        }
-      ],
-      "blok-test": [
-        {
-          savol: "O‘zbekiston Respublikasi Konstitutsiyasining yangi tahriri qachon referendumda qabul qilingan?",
-          variantlar: ["2023-yil 30-aprel", "2022-yil 8-dekabr", "2021-yil 24-oktabr", "2023-yil 1-sentabr"],
-          togri: 0
-        },
-        {
-          savol: "24 ning 25 foizi nechaga teng?",
-          variantlar: ["4", "6", "8", "12"],
-          togri: 1
-        },
-        {
-          savol: "«Boburnoma» asari qaysi tilda yozilgan?",
-          variantlar: ["Fors tilida", "Arab tilida", "Eski o‘zbek (chig‘atoy) tilida", "Usmonli turk tilida"],
-          togri: 2
-        }
-      ],
-      "attestatsiya": [
-        {
-          savol: "Alisher Navoiyning tazkira janridagi mashhur asari qaysi?",
-          variantlar: ["Majolis un-nafois", "Mahbub ul-qulub", "Muhokamat ul-lug‘atayn", "Mezon ul-avzon"],
-          togri: 0
-        },
-        {
-          savol: "Qaysi gapda ega va kesim o‘rtasida tire to‘g‘ri qo‘yilgan?",
-          variantlar: ["Men — talabaman.", "Ilm — aql chirog‘i.", "U — bugun keldi.", "Kitob — o‘qildi."],
-          togri: 1
-        },
-        {
-          savol: "«Lison ut-tayr» dostonidagi qushlar podshohi kim?",
-          variantlar: ["Hudhud", "Bulbul", "Semurg‘", "To‘ti"],
-          togri: 2
-        }
-      ]
-    };
-
-    const LETTERS = ["A", "B", "C", "D"];
-    let userBalance = parseInt(localStorage.getItem("app_balance") || "0", 10);
-    let unlockedTests = JSON.parse(localStorage.getItem("app_unlocked") || "[]");
-    let payHistory = JSON.parse(localStorage.getItem("app_pay_history") || "[]");
-
-    let selectedMethod = "click";
-    let activeCategory = null;
-    let currentQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let answered = false;
-
-    function formatSom(num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-    }
-
-    function updateBalanceUI() {
-      document.getElementById("homeBalance").innerText = "💳 Balans: " + formatSom(userBalance);
-      document.getElementById("walletBalance").innerText = formatSom(userBalance);
-      renderHistory();
-      renderCategories();
-    }
-
-    function openScreen(screenId) {
-      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
-      window.scrollTo(0, 0);
-    }
-
-    // ==========================================
-    // TESTLAR VA SOTIB OLISH LOGIKASI
-    // ==========================================
-    function renderCategories() {
-      const list = document.getElementById("categoryList");
-      list.innerHTML = TEST_BOLIMLARI.map((item, idx) => {
-        const count = (SAVOLLAR_BAZASI[item.id] || []).length;
-        const isUnlocked = !item.pullik || unlockedTests.includes(item.id);
-        const desc = isUnlocked
-          ? `${count} ta savol • Boshlash uchun bosing`
-          : `${count} ta savol • Narxi: ${formatSom(item.narx)}`;
-
-        const badgeClass = isUnlocked ? "badge-free" : "badge-paid";
-        const badgeText = !item.pullik ? "Bepul" : isUnlocked ? "✅ Ochilgan" : `🔒 ${formatSom(item.narx)}`;
-
-        return `
-          <div class="cat-card" onclick="selectCategory(${idx})">
-            <div>
-              <div class="cat-title">${item.nomi}</div>
-              <div class="cat-desc">${desc}</div>
-            </div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function selectCategory(idx) {
-      const bolim = TEST_BOLIMLARI[idx];
-      activeCategory = bolim;
-      const isUnlocked = !bolim.pullik || unlockedTests.includes(bolim.id);
-
-      if (!isUnlocked) {
-        document.getElementById("lockedTitle").innerText = bolim.nomi;
-        document.getElementById("lockedText").innerText =
-          `"${bolim.nomi}" bo'limini ochish narxi: ${formatSom(bolim.narx)}.\nSizning balansingiz: ${formatSom(userBalance)}.`;
-
-        const unlockBtn = document.getElementById("unlockActionBtn");
-        if (userBalance >= bolim.narx) {
-          unlockBtn.innerText = `🔓 Balansdan sotib olish (${formatSom(bolim.narx)})`;
-          unlockBtn.onclick = () => purchaseTest(bolim);
-        } else {
-          const yetmaydi = bolim.narx - userBalance;
-          unlockBtn.innerText = `💳 Hisobni to'ldirish (+${formatSom(yetmaydi)})`;
-          unlockBtn.onclick = () => {
-            document.getElementById("customAmountInput").value = bolim.narx;
-            openScreen("screen-tolov");
-          };
-        }
-
-        openScreen("screen-locked");
-        return;
-      }
-
-      startQuiz(bolim);
-    }
-
-    function purchaseTest(bolim) {
-      if (userBalance < bolim.narx) return;
-      userBalance -= bolim.narx;
-      unlockedTests.push(bolim.id);
-      localStorage.setItem("app_balance", userBalance);
-      localStorage.setItem("app_unlocked", JSON.stringify(unlockedTests));
-      updateBalanceUI();
-      startQuiz(bolim);
-    }
-
-    function startQuiz(bolim) {
-      currentQuestions = SAVOLLAR_BAZASI[bolim.id] || [];
-      if (currentQuestions.length === 0) {
-        alert("Bu bo'limga hali savollar kiritilmagan.");
-        return;
-      }
-
-      currentIndex = 0;
-      score = 0;
-      document.getElementById("quizTitle").innerText = bolim.nomi;
-      document.getElementById("quizPlayArea").style.display = "block";
-      document.getElementById("quizResultArea").style.display = "none";
-
-      openScreen("screen-quiz");
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      answered = false;
-      const q = currentQuestions[currentIndex];
-      const total = currentQuestions.length;
-
-      document.getElementById("questionCounter").innerText = `Savol ${currentIndex + 1} / ${total}`;
-      document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
-      document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
-      document.getElementById("questionText").innerText = `${currentIndex + 1}. ${q.savol}`;
-
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.style.display = "none";
-      nextBtn.innerText = currentIndex === total - 1 ? "Natijani ko'rish 🏁" : "Keyingi savol ➡️";
-
-      document.getElementById("optionsList").innerHTML = q.variantlar.map((variant, i) => `
-        <button class="opt-btn" id="opt-${i}" onclick="checkAnswer(${i})">
-          <span class="opt-letter">${LETTERS[i]}</span>
-          <span>${variant}</span>
-        </button>
-      `).join("");
-    }
-
-    function checkAnswer(selectedIndex) {
-      if (answered) return;
-      answered = true;
-
-      const correctIndex = currentQuestions[currentIndex].togri;
-      const selectedBtn = document.getElementById(`opt-${selectedIndex}`);
-      const correctBtn = document.getElementById(`opt-${correctIndex}`);
-
-      if (selectedIndex === correctIndex) {
-        score++;
-        selectedBtn.classList.add("correct");
-        document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
-      } else {
-        selectedBtn.classList.add("wrong");
-        correctBtn.classList.add("correct");
-      }
-
-      document.getElementById("nextBtn").style.display = "block";
-    }
-
-    function nextQuestion() {
-      currentIndex++;
-      if (currentIndex < currentQuestions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      document.getElementById("quizPlayArea").style.display = "none";
-      document.getElementById("quizResultArea").style.display = "block";
-
-      const total = currentQuestions.length;
-      const percent = Math.round((score / total) * 100);
-
-      document.getElementById("resultPercent").innerText = `${percent}%`;
-      document.getElementById("resultHeadline").innerText =
-        percent >= 80 ? "A'lo natija! 🎉" : percent >= 50 ? "Yaxshi natija! 👍" : "Yana urinib ko'ring! 💪";
-      document.getElementById("resultSummary").innerText =
-        `Siz ${total} ta savoldan ${score} tasiga to'g'ri javob berdingiz.`;
-    }
-
-    function restartQuiz() {
-      if (activeCategory) startQuiz(activeCategory);
-    }
-
-    // ==========================================
-    // TO'LOV USULLARI VA HISOBNI TO'LDIRISH
-    // ==========================================
-    function selectAmount(amount, btnEl) {
-      document.getElementById("customAmountInput").value = amount;
-      document.querySelectorAll(".amt-chip").forEach(el => el.classList.remove("active"));
-      btnEl.classList.add("active");
-    }
-
-    function selectMethod(method, cardEl) {
-      selectedMethod = method;
-      document.querySelectorAll(".pay-card").forEach(el => el.classList.remove("selected"));
-      cardEl.classList.add("selected");
-    }
-
-    function goToCheckout() {
-      const amount = parseInt(document.getElementById("customAmountInput").value, 10);
-      if (!amount || amount < 1000) {
-        alert("Kamida 1 000 so'm miqdor kiriting.");
-        return;
-      }
-
-      const methodNames = {
-        click: "🔵 Click orqali to'lov",
-        payme: "🟢 Payme orqali to'lov",
-        uzum: "🟣 Uzum Bank orqali to'lov",
-        card: "💳 Karta raqamga o'tkazma"
-      };
-
-      document.getElementById("checkoutMethodTitle").innerText = methodNames[selectedMethod];
-      document.getElementById("checkoutAmountText").innerText = formatSom(amount);
-
-      const detailsEl = document.getElementById("checkoutDetails");
-      if (selectedMethod === "card") {
-        detailsEl.innerHTML = `
-          <p style="margin-bottom:6px;">Quyidagi karta raqamiga <b>${formatSom(amount)}</b> o'tkazing va tasdiqlash tugmasini bosing:</p>
-          <div class="card-number-box">
-            <div class="card-digits">${TOLOV_SOZLAMALARI.kartaRaqami}</div>
-            <div style="font-size:13px; color:var(--hint);">${TOLOV_SOZLAMALARI.kartaEgasi}</div>
-            <button class="copy-small-btn" onclick="copyCard()">📋 Karta raqamini nusxalash</button>
-          </div>
-        `;
-      } else {
-        const links = {
-          click: TOLOV_SOZLAMALARI.clickHavola,
-          payme: TOLOV_SOZLAMALARI.paymeHavola,
-          uzum: TOLOV_SOZLAMALARI.uzumHavola
-        };
-        const activeLink = links[selectedMethod];
-
-        detailsEl.innerHTML = `
-          <p>Tanlangan to'lov tizimi orqali <b>${formatSom(amount)}</b> miqdorida to'lovni amalga oshiring.</p>
-          ${activeLink
-            ? `<button class="copy-small-btn" style="margin-bottom:10px;" onclick="window.open('${activeLink}', '_blank')">🔗 To'lov sahifasini ochish</button>`
-            : `<p style="font-size:12px;">(To'lovni amalga oshirib bo'lgach, pastdagi tugmani bosing)</p>`
-          }
-        `;
-      }
-
-      openScreen("screen-checkout");
-    }
-
-    function copyCard() {
-      const cleanCard = TOLOV_SOZLAMALARI.kartaRaqami.replace(/\s+/g, "");
-      navigator.clipboard?.writeText(cleanCard);
-      alert("Karta raqami nusxalandi: " + TOLOV_SOZLAMALARI.kartaRaqami);
-    }
-
-    function confirmPayment() {
-      const amount = parseInt(document.getElementById("customAmountInput").value, 10);
-      const methodLabels = { click: "Click", payme: "Payme", uzum: "Uzum Bank", card: "Karta (P2P)" };
-
-      userBalance += amount;
-      localStorage.setItem("app_balance", userBalance);
-
-      const now = new Date();
-      const timeStr = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth() + 1).toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-
-      payHistory.unshift({
-        method: methodLabels[selectedMethod],
-        amount,
-        time: timeStr
-      });
-      localStorage.setItem("app_pay_history", JSON.stringify(payHistory.slice(0, 10)));
-
-      updateBalanceUI();
-      alert(`✅ Hisobingizga ${formatSom(amount)} qo'shildi!`);
-      openScreen("screen-tolov");
-    }
-
-    function renderHistory() {
-      const el = document.getElementById("historyList");
-      if (payHistory.length === 0) {
-        el.innerHTML = "";
-        return;
-      }
-      el.innerHTML = `<div class="section-label">So'nggi to'lovlar:</div>` + payHistory.map(h => `
-        <div class="history-item">
-          <div>
-            <strong>${h.method}</strong>
-            <div style="font-size:11px; color:var(--hint);">${h.time}</div>
-          </div>
-          <span style="color:#16a34a; font-weight:700;">+${formatSom(h.amount)}</span>
-        </div>
-      `).join("");
-    }
-
-    updateBalanceUI();
-  </script>
-</body>
-</html>
+  <!-- 1-E
