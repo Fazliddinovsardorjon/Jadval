@@ -1,19 +1,21 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Valyuta Kurslari — So'm</title>
+  <title>O'zbek TV Online</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #f4f6f9);
-      --card: var(--tg-theme-secondary-bg-color, #ffffff);
-      --text: var(--tg-theme-text-color, #1a1d21);
-      --hint: var(--tg-theme-hint-color, #707579);
+      --bg: var(--tg-theme-bg-color, #0f1115);
+      --card: var(--tg-theme-secondary-bg-color, #1a1d24);
+      --text: var(--tg-theme-text-color, #ffffff);
+      --hint: var(--tg-theme-hint-color, #8e95a2);
       --btn: var(--tg-theme-button-color, #2481cc);
       --btn-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(128, 128, 128, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -26,279 +28,297 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 14px;
-      padding-bottom: 32px;
+      padding-bottom: 28px;
     }
 
-    .header {
+    .player-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #000000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      justify-content: center;
     }
 
-    .header h1 {
-      font-size: 20px;
-      font-weight: 700;
+    video {
+      width: 100%;
+      height: 100%;
+      background: #000;
     }
 
-    .date-badge {
-      font-size: 12px;
-      color: var(--hint);
-      background: var(--card);
-      padding: 5px 10px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .converter-card {
-      background: var(--card);
-      border-radius: 16px;
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      text-align: center;
       padding: 16px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+      pointer-events: none;
     }
 
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--hint);
-      margin-bottom: 6px;
+    .player-overlay.hidden {
+      display: none;
     }
 
-    .input-group {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    input[type="number"], select, input[type="text"] {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 16px;
-      outline: none;
-    }
-
-    input[type="number"] {
-      flex: 1;
-      font-weight: 600;
-      min-width: 0;
-    }
-
-    select {
-      width: 115px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .quick-amounts {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-      overflow-x: auto;
-    }
-
-    .chip {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .chip:active {
-      background: var(--btn);
-      color: var(--btn-text);
-    }
-
-    .swap-row {
-      display: flex;
-      justify-content: center;
-      margin: 10px 0;
-    }
-
-    .swap-btn {
-      background: var(--btn);
-      color: var(--btn-text);
-      border: none;
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .result-box {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid var(--border);
+    .now-playing {
+      background: var(--card);
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
 
-    .result-value {
-      font-size: 20px;
+    .now-title {
       font-weight: 700;
-      word-break: break-word;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .copy-btn {
+    .live-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .controls-area {
+      padding: 12px 14px 4px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
       background: var(--card);
-      color: var(--btn);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 13px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
     }
 
-    .search-box {
-      width: 100%;
+    .custom-m3u {
+      display: none;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
       margin-bottom: 12px;
+      border: 1px solid var(--border);
     }
 
-    .currency-list {
+    .custom-m3u.open {
+      display: block;
+    }
+
+    .custom-m3u p {
+      font-size: 12px;
+      color: var(--hint);
+      margin-bottom: 8px;
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .load-btn {
+      background: var(--btn);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .channel-list {
+      padding: 0 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .currency-item {
+    .channel-card {
       background: var(--card);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .currency-item.active {
+    .channel-card.playing {
       border-color: var(--btn);
+      box-shadow: 0 0 0 1px var(--btn);
     }
 
-    .curr-left {
+    .ch-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
-    .flag {
-      font-size: 26px;
+    .ch-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      object-fit: contain;
+      padding: 4px;
+      flex-shrink: 0;
     }
 
-    .curr-code {
+    .ch-fallback {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--btn);
+      color: var(--btn-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .ch-info {
+      min-width: 0;
+    }
+
+    .ch-name {
       font-weight: 700;
       font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .curr-name {
+    .ch-group {
       font-size: 12px;
       color: var(--hint);
+      margin-top: 2px;
     }
 
-    .curr-right {
-      text-align: right;
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      padding: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .curr-rate {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .curr-diff {
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .up { color: #16a34a; }
-    .down { color: #dc2626; }
-    .neutral { color: var(--hint); }
-
-    .status {
+    .status-msg {
       text-align: center;
-      padding: 24px;
       color: var(--hint);
+      padding: 28px 16px;
       font-size: 14px;
     }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <h1>💱 Valyuta — So'm</h1>
-    <span class="date-badge" id="rateDate">Yuklanmoqda...</span>
-  </div>
-
-  <div class="converter-card">
-    <div class="label-row">
-      <span id="fromLabel">Miqdorni kiriting (Valyuta)</span>
-      <span id="unitRateInfo">1 USD = ... so'm</span>
+  <div class="player-wrapper">
+    <div class="video-box">
+      <video id="videoPlayer" controls playsinline></video>
+      <div class="player-overlay" id="overlay">
+        <div id="overlayText">Tomosha qilish uchun pastdan telekanal tanlang</div>
+      </div>
     </div>
-
-    <div class="input-group">
-      <input type="number" id="amountInput" value="100" min="0" step="any" inputmode="decimal">
-      <select id="currencySelect"></select>
-    </div>
-
-    <div class="quick-amounts">
-      <button class="chip" onclick="setAmount(1)">1</button>
-      <button class="chip" onclick="setAmount(10)">10</button>
-      <button class="chip" onclick="setAmount(50)">50</button>
-      <button class="chip" onclick="setAmount(100)">100</button>
-      <button class="chip" onclick="setAmount(500)">500</button>
-      <button class="chip" onclick="setAmount(1000)">1 000</button>
-    </div>
-
-    <div class="swap-row">
-      <button class="swap-btn" onclick="toggleDirection()" title="Yo'nalishni almashtirish">⇅</button>
-    </div>
-
-    <div class="label-row">
-      <span id="toLabel">O'zbek so'mida (UZS)</span>
-    </div>
-
-    <div class="result-box">
-      <div class="result-value" id="resultText">0 so'm</div>
-      <button class="copy-btn" id="copyBtn" onclick="copyResult()">Nusxalash</button>
+    <div class="now-playing">
+      <div class="now-title" id="currentTitle">O'zbek telekanallari</div>
+      <span class="live-badge" id="liveBadge">TV ONLINE</span>
     </div>
   </div>
 
-  <div class="section-title">
-    <span>Asosiy valyutalar kursi</span>
-    <span style="font-size:12px; color:var(--hint); font-weight:400;">Tanlash uchun bosing</span>
+  <div class="controls-area">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Kanal qidirish (masalan: Sport, Sevimli, Zo'r TV)...">
+      <button class="icon-btn" onclick="toggleM3uBox()" title="M3U havola qo'shish">⚙️</button>
+    </div>
+
+    <div class="custom-m3u" id="m3uBox">
+      <p>Qo'shimcha .m3u pleylist havolasini ulash (ixtiyoriy):</p>
+      <div class="custom-row">
+        <input type="text" id="m3uUrlInput" placeholder="https://.../playlist.m3u">
+        <button class="load-btn" onclick="loadCustomM3u()">Ulash</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabAll" onclick="setTab('all')">Barchasi (<span id="allCount">0</span>)</button>
+      <button class="tab" id="tabFav" onclick="setTab('fav')">❤️ Sevimlilar (<span id="favCount">0</span>)</button>
+    </div>
   </div>
 
-  <input type="text" class="search-box" id="searchInput" placeholder="Valyuta qidirish (masalan: USD, Rubl, Yevro)...">
-
-  <div class="currency-list" id="currencyList">
-    <div class="status">Kurslar yuklanmoqda...</div>
+  <div class="channel-list" id="channelList">
+    <div class="status-msg">Telekanallar ro'yxati yuklanmoqda...</div>
   </div>
 
   <script>
@@ -308,211 +328,245 @@
       tg.expand();
     }
 
-    const META = {
-      USD: { flag: "🇺🇸", name: "AQSH dollari" },
-      EUR: { flag: "🇪🇺", name: "Yevro" },
-      RUB: { flag: "🇷🇺", name: "Rossiya rubli" },
-      GBP: { flag: "🇬🇧", name: "Angliya funt sterlingi" },
-      KZT: { flag: "🇰🇿", name: "Qozog'iston tengesi" },
-      TRY: { flag: "🇹🇷", name: "Turkiya lirasi" },
-      CNY: { flag: "🇨🇳", name: "Xitoy yuani" },
-      AED: { flag: "🇦🇪", name: "BAA dirhami" },
-      KRW: { flag: "🇰🇷", name: "Koreya voni" },
-      JPY: { flag: "🇯🇵", name: "Yaponiya iyenasi" },
-      CHF: { flag: "🇨🇭", name: "Shveytsariya franki" },
-      SAR: { flag: "🇸🇦", name: "Saudiya riyoli" },
-      KGS: { flag: "🇰🇬", name: "Qirg'iz somi" },
-      TJS: { flag: "🇹🇯", name: "Tojikiston somonisi" },
-      PLN: { flag: "🇵🇱", name: "Polsha zlotiysi" },
-      CAD: { flag: "🇨🇦", name: "Kanada dollari" }
-    };
+    const PLAYLIST_SOURCES = [
+      "https://iptv-org.github.io/iptv/countries/uz.m3u",
+      "https://iptv-org.github.io/iptv/languages/uzb.m3u",
+      "https://live.hacks.tools/iptv/languages/uzb.m3u"
+    ];
 
-    const PRIORITY = ["USD", "EUR", "RUB", "GBP", "KZT", "TRY", "CNY", "AED", "KRW", "JPY", "CHF", "SAR", "KGS", "TJS"];
+    let channels = [];
+    let favorites = JSON.parse(localStorage.getItem("uz_tv_favs") || "[]");
+    let currentTab = "all";
+    let activeUrl = "";
+    let hlsInstance = null;
 
-    let rates = {}; // code -> { code, name, flag, rate (1 unit in UZS), diff }
-    let selectedCode = "USD";
-    let toUzs = true; // true: Valyuta -> So'm, false: So'm -> Valyuta
+    const video = document.getElementById("videoPlayer");
+    const overlay = document.getElementById("overlay");
+    const overlayText = document.getElementById("overlayText");
 
-    function formatNum(num, decimals = 2) {
-      if (isNaN(num)) return "0";
-      const fixed = num.toFixed(decimals);
-      const parts = fixed.split(".");
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-      return parts[1] === "00" ? parts[0] : parts.join(".");
+    function showOverlay(msg) {
+      overlayText.innerText = msg;
+      overlay.classList.remove("hidden");
     }
 
-    async function loadRates() {
-      try {
-        // 1-urinish: O'zbekiston Markaziy banki rasmiy API
-        const res = await fetch("https://cbu.uz/uz/arkhiv-kursov-valyut/json/");
-        if (!res.ok) throw new Error("CBU error");
-        const data = await res.json();
+    function hideOverlay() {
+      overlay.classList.add("hidden");
+    }
 
-        data.forEach(item => {
-          const code = item.Ccy;
-          const nominal = parseFloat(item.Nominal) || 1;
-          const rawRate = parseFloat(item.Rate);
-          const rawDiff = parseFloat(item.Diff) || 0;
-          if (rawRate > 0) {
-            rates[code] = {
-              code,
-              name: META[code]?.name || item.CcyNm_UZ || code,
-              flag: META[code]?.flag || "🏳️",
-              rate: rawRate / nominal,
-              diff: rawDiff / nominal
-            };
+    function parseM3U(text) {
+      const lines = text.split(/\r?\n/);
+      const parsed = [];
+      let current = null;
+
+      for (let raw of lines) {
+        const line = raw.trim();
+        if (!line) continue;
+
+        if (line.startsWith("#EXTINF:")) {
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          const commaIndex = line.lastIndexOf(",");
+          let name = commaIndex !== -1 ? line.slice(commaIndex + 1).trim() : "Noma'lum kanal";
+          name = name.replace(/\s*\(\d+p\)/gi, "").trim();
+
+          current = {
+            name,
+            logo: logoMatch ? logoMatch[1] : "",
+            group: groupMatch && groupMatch[1] ? groupMatch[1] : "O'zbekiston TV"
+          };
+        } else if (!line.startsWith("#") && current) {
+          if (line.startsWith("https://")) {
+            current.url = line;
+            parsed.push(current);
           }
-        });
+          current = null;
+        }
+      }
+      return parsed;
+    }
 
-        document.getElementById("rateDate").innerText = "MB: " + (data[0]?.Date || "Bugun");
-      } catch (e) {
-        // 2-urinish (zaxira): Xalqaro ochiq valyuta API
+    async function fetchAllPlaylists(customUrl = null) {
+      const urls = customUrl ? [customUrl] : PLAYLIST_SOURCES;
+      const map = new Map();
+
+      for (const url of urls) {
         try {
-          const res2 = await fetch("https://open.er-api.com/v6/latest/UZS");
-          const data2 = await res2.json();
-          Object.keys(data2.rates).forEach(code => {
-            if (code !== "UZS" && data2.rates[code] > 0) {
-              rates[code] = {
-                code,
-                name: META[code]?.name || code,
-                flag: META[code]?.flag || "🏳️",
-                rate: 1 / data2.rates[code],
-                diff: 0
-              };
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const text = await res.text();
+          const items = parseM3U(text);
+          items.forEach(ch => {
+            const key = ch.name.toLowerCase();
+            if (!map.has(key)) {
+              map.set(key, ch);
             }
           });
-          document.getElementById("rateDate").innerText = "Jonli kurs";
-        } catch (err) {
-          document.getElementById("currencyList").innerHTML =
-            '<div class="status">Internet aloqasini tekshiring va sahifani yangilang.</div>';
-          return;
+        } catch (e) {
+          console.warn("Manba yuklanmadi:", url);
         }
       }
 
-      populateSelect();
-      calculate();
-      renderList();
+      channels = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      updateCounts();
+      renderChannels();
+
+      if (channels.length > 0 && !activeUrl) {
+        playChannel(channels[0], false);
+      } else if (channels.length === 0) {
+        document.getElementById("channelList").innerHTML =
+          '<div class="status-msg">Hozircha ochiq kanallar yuklanmadi. Internetni tekshiring yoki ⚙️ tugmasi orqali .m3u havola kiriting.</div>';
+      }
     }
 
-    function populateSelect() {
-      const select = document.getElementById("currencySelect");
-      const allCodes = Object.keys(rates);
-      const sorted = [
-        ...PRIORITY.filter(c => rates[c]),
-        ...allCodes.filter(c => !PRIORITY.includes(c)).sort()
-      ];
+    function playChannel(ch, autoplay = true) {
+      activeUrl = ch.url;
+      document.getElementById("currentTitle").innerText = ch.name;
+      document.getElementById("liveBadge").innerText = "YUKLANMOQDA...";
+      showOverlay(`${ch.name} ulanmoqda...`);
+      renderChannels();
 
-      select.innerHTML = sorted.map(code =>
-        `<option value="${code}">${rates[code].flag} ${code}</option>`
-      ).join("");
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
 
-      select.value = selectedCode;
+      if (Hls.isSupported()) {
+        hlsInstance = new Hls({
+          enableWorker: true,
+          lowLatencyMode: true
+        });
+        hlsInstance.loadSource(ch.url);
+        hlsInstance.attachMedia(video);
+
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          hideOverlay();
+          document.getElementById("liveBadge").innerText = "● JONLI EFIR";
+          if (autoplay) {
+            video.play().catch(() => {
+              showOverlay("Efirni boshlash uchun pleyer ustiga bosing ▶");
+            });
+          } else {
+            showOverlay("Ko'rish uchun pleyer ustiga bosing ▶");
+          }
+        });
+
+        hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal) {
+            document.getElementById("liveBadge").innerText = "UZILISH";
+            showOverlay("Bu kanal oqimi vaqtincha yopiq. Ro'yxatdan boshqa kanalni tanlang.");
+          }
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = ch.url;
+        video.onloadedmetadata = () => {
+          hideOverlay();
+          document.getElementById("liveBadge").innerText = "● JONLI EFIR";
+          if (autoplay) video.play().catch(() => {});
+        };
+        video.onerror = () => {
+          document.getElementById("liveBadge").innerText = "UZILISH";
+          showOverlay("Bu kanal vaqtincha ishlamayapti. Boshqa kanalni tanlang.");
+        };
+      }
     }
 
-    function calculate() {
-      const curr = rates[selectedCode];
-      if (!curr) return;
+    video.addEventListener("play", hideOverlay);
 
-      const amount = parseFloat(document.getElementById("amountInput").value) || 0;
-      document.getElementById("unitRateInfo").innerText = `1 ${curr.code} = ${formatNum(curr.rate)} so'm`;
-
-      if (toUzs) {
-        document.getElementById("fromLabel").innerText = `Miqdor (${curr.name})`;
-        document.getElementById("toLabel").innerText = "O'zbek so'mida (UZS)";
-        const res = amount * curr.rate;
-        document.getElementById("resultText").innerText = `${formatNum(res)} so'm`;
+    function toggleFav(e, name) {
+      e.stopPropagation();
+      if (favorites.includes(name)) {
+        favorites = favorites.filter(f => f !== name);
       } else {
-        document.getElementById("fromLabel").innerText = "Miqdor (O'zbek so'mi — UZS)";
-        document.getElementById("toLabel").innerText = `${curr.name} (${curr.code})`;
-        const res = amount / curr.rate;
-        document.getElementById("resultText").innerText = `${formatNum(res, 4)} ${curr.code}`;
+        favorites.push(name);
       }
+      localStorage.setItem("uz_tv_favs", JSON.stringify(favorites));
+      updateCounts();
+      renderChannels();
     }
 
-    function toggleDirection() {
-      toUzs = !toUzs;
-      const input = document.getElementById("amountInput");
-      if (!toUzs && parseFloat(input.value) === 100) {
-        input.value = 100000;
-      } else if (toUzs && parseFloat(input.value) === 100000) {
-        input.value = 100;
+    function updateCounts() {
+      document.getElementById("allCount").innerText = channels.length;
+      document.getElementById("favCount").innerText = channels.filter(c => favorites.includes(c.name)).length;
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabAll").classList.toggle("active", tab === "all");
+      document.getElementById("tabFav").classList.toggle("active", tab === "fav");
+      renderChannels();
+    }
+
+    function renderChannels() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("channelList");
+
+      let filtered = channels;
+      if (currentTab === "fav") {
+        filtered = filtered.filter(c => favorites.includes(c.name));
       }
-      calculate();
-    }
-
-    function setAmount(val) {
-      document.getElementById("amountInput").value = toUzs ? val : val * 10000;
-      calculate();
-    }
-
-    function selectCurrency(code) {
-      selectedCode = code;
-      document.getElementById("currencySelect").value = code;
-      calculate();
-      renderList();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderList() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const listEl = document.getElementById("currencyList");
-
-      let codes = Object.keys(rates);
-      if (query) {
-        codes = codes.filter(c =>
-          c.toLowerCase().includes(query) ||
-          rates[c].name.toLowerCase().includes(query)
+      if (q) {
+        filtered = filtered.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.group.toLowerCase().includes(q)
         );
-      } else {
-        codes = PRIORITY.filter(c => rates[c]);
       }
 
-      if (codes.length === 0) {
-        listEl.innerHTML = '<div class="status">Hech narsa topilmadi</div>';
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="status-msg">${
+          currentTab === "fav" ? "Sevimli kanallar hali tanlanmagan (❤️ bosing)" : "Kanal topilmadi"
+        }</div>`;
         return;
       }
 
-      listEl.innerHTML = codes.map(code => {
-        const item = rates[code];
-        const diffClass = item.diff > 0 ? "up" : item.diff < 0 ? "down" : "neutral";
-        const diffSign = item.diff > 0 ? "+" : "";
-        const diffText = item.diff !== 0 ? `${diffSign}${formatNum(item.diff)} so'm` : "—";
+      listEl.innerHTML = filtered.map((ch, idx) => {
+        const isPlaying = ch.url === activeUrl;
+        const isFav = favorites.includes(ch.name);
+        const initials = ch.name.slice(0, 2).toUpperCase();
+        const safeName = ch.name.replace(/'/g, "\\'");
 
         return `
-          <div class="currency-item ${code === selectedCode ? 'active' : ''}" onclick="selectCurrency('${code}')">
-            <div class="curr-left">
-              <span class="flag">${item.flag}</span>
-              <div>
-                <div class="curr-code">1 ${item.code}</div>
-                <div class="curr-name">${item.name}</div>
+          <div class="channel-card ${isPlaying ? "playing" : ""}" onclick="playByIndex('${safeName}')">
+            <div class="ch-left">
+              ${ch.logo
+                ? `<img class="ch-logo" src="${ch.logo}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ch-fallback" style="display:none;">${initials}</div>`
+                : `<div class="ch-fallback">${initials}</div>`
+              }
+              <div class="ch-info">
+                <div class="ch-name">${ch.name}</div>
+                <div class="ch-group">${isPlaying ? "▶ Hozir tanlangan" : ch.group}</div>
               </div>
             </div>
-            <div class="curr-right">
-              <div class="curr-rate">${formatNum(item.rate)} so'm</div>
-              <div class="curr-diff ${diffClass}">${diffText}</div>
-            </div>
+            <button class="fav-btn" onclick="toggleFav(event, '${safeName}')">${isFav ? "❤️" : "🤍"}</button>
           </div>
         `;
       }).join("");
     }
 
-    function copyResult() {
-      const text = document.getElementById("resultText").innerText;
-      navigator.clipboard?.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.innerText = "Nusxalandi ✓";
-      setTimeout(() => btn.innerText = "Nusxalash", 1500);
+    function playByIndex(name) {
+      const found = channels.find(c => c.name === name);
+      if (found) {
+        playChannel(found, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
-    document.getElementById("amountInput").addEventListener("input", calculate);
-    document.getElementById("currencySelect").addEventListener("change", (e) => {
-      selectedCode = e.target.value;
-      calculate();
-      renderList();
-    });
-    document.getElementById("searchInput").addEventListener("input", renderList);
+    function toggleM3uBox() {
+      document.getElementById("m3uBox").classList.toggle("open");
+    }
 
-    loadRates();
+    function loadCustomM3u() {
+      const url = document.getElementById("m3uUrlInput").value.trim();
+      if (url.startsWith("https://")) {
+        document.getElementById("channelList").innerHTML = '<div class="status-msg">Yangi pleylist yuklanmoqda...</div>';
+        fetchAllPlaylists(url);
+        toggleM3uBox();
+      } else {
+        alert("Faqat https:// bilan boshlanadigan .m3u havola kiriting.");
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderChannels);
+    fetchAllPlaylists();
   </script>
 </body>
 </html>
