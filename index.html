@@ -1,1100 +1,730 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mening Mini Ilovam</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: var(--tg-theme-bg-color, #ffffff);
-      --card: var(--tg-theme-secondary-bg-color, #f4f6f9);
-      --text: var(--tg-theme-text-color, #222222);
-      --hint: var(--tg-theme-hint-color, #707579);
-      --btn-bg: var(--tg-theme-button-color, #2481cc);
-      --btn-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(128, 128, 128, 0.18);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ta'lim Mini Ilovasi</title>
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #f4f6f9);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #1c1c1e);
+            --hint-color: var(--tg-theme-hint-color, #8e8e93);
+            --accent-color: var(--tg-theme-button-color, #2481cc);
+            --accent-text: var(--tg-theme-button-text-color, #ffffff);
+            --border-color: rgba(128, 128, 128, 0.15);
+            --radius: 16px;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 18px 16px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: calc(80px + env(safe-area-inset-bottom));
+        }
 
-    .screen {
-      display: none;
-      width: 100%;
-      max-width: 410px;
-      animation: fadeIn 0.18s ease-in-out;
-    }
+        /* Asosiy kontent oynasi */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
 
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-    }
+        .page {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .page.active {
+            display: block;
+        }
 
-    h1 {
-      text-align: center;
-      font-size: 24px;
-      margin-bottom: 14px;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .balance-pill {
-      align-self: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 22px;
-      color: var(--btn-bg);
-    }
+        /* Umumiy komponentlar */
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
 
-    .menu {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      width: 100%;
-    }
+        .card {
+            background-color: var(--secondary-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
 
-    .main-btn {
-      background-color: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      padding: 15px;
-      font-size: 16px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: 600;
-      width: 100%;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    }
+        .muted {
+            color: var(--hint-color);
+            font-size: 13px;
+        }
 
-    .main-btn:active {
-      opacity: 0.85;
-      transform: scale(0.99);
-    }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: opacity 0.15s;
+        }
 
-    .secondary-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 14px;
-      font-size: 15px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: 600;
-      width: 100%;
-    }
+        .btn:active {
+            opacity: 0.8;
+        }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1.5px solid var(--accent-color);
+        }
 
-    .back-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+        /* 1. ASOSIY BO'LIMI */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--accent-color), #58a6ff);
+            color: #fff;
+            border: none;
+        }
 
-    .top-bar h2 {
-      font-size: 18px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+        .welcome-banner h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
 
-    /* Bo'limlar ro'yxati */
-    .category-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+        .welcome-banner p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
 
-    .cat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
-    }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
 
-    .cat-card:active {
-      border-color: var(--btn-bg);
-    }
+        .stat-box {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px;
+            text-align: center;
+        }
 
-    .cat-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
 
-    .cat-desc {
-      font-size: 13px;
-      color: var(--hint);
-    }
+        /* 2. TESTLAR BO'LIMI */
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
 
-    .badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
-      margin-left: 10px;
-    }
+        .test-info h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
 
-    .badge-free {
-      background: rgba(22, 163, 74, 0.14);
-      color: #16a34a;
-    }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: rgba(36, 129, 204, 0.12);
+            color: var(--accent-color);
+        }
 
-    .badge-paid {
-      background: rgba(234, 88, 12, 0.14);
-      color: #ea580c;
-    }
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+            cursor: pointer;
+        }
 
-    /* Test yechish oynasi */
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--hint);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
+        .quiz-option.correct {
+            background-color: #2ecc71;
+            color: #fff;
+            border-color: #2ecc71;
+        }
 
-    .progress-bar {
-      width: 100%;
-      height: 7px;
-      background: var(--card);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-    }
+        .quiz-option.wrong {
+            background-color: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
 
-    .progress-fill {
-      height: 100%;
-      background: var(--btn-bg);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+        /* 3. AI YORDAMI BO'LIMI */
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 55vh;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 12px;
+            background-color: var(--secondary-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+        }
 
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 16px;
-    }
+        .msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+        .msg.ai {
+            align-self: flex-start;
+            background-color: var(--bg-color);
+            border-bottom-left-radius: 4px;
+        }
 
-    .opt-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
-      font-size: 15px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      line-height: 1.35;
-    }
+        .msg.user {
+            align-self: flex-end;
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border-bottom-right-radius: 4px;
+        }
 
-    .opt-letter {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
 
-    .opt-btn.correct {
-      background: rgba(22, 163, 74, 0.16);
-      border-color: #16a34a;
-      color: #15803d;
-      font-weight: 600;
-    }
+        .chat-input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            font-size: 14px;
+            outline: none;
+        }
 
-    .opt-btn.correct .opt-letter {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #16a34a;
-    }
+        .chat-send {
+            width: auto;
+            padding: 0 18px;
+        }
 
-    .opt-btn.wrong {
-      background: rgba(220, 38, 38, 0.15);
-      border-color: #dc2626;
-      color: #b91c1c;
-      font-weight: 600;
-    }
+        /* 4. REYTING BO'LIMI */
+        .rank-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-    .opt-btn.wrong .opt-letter {
-      background: #dc2626;
-      color: #ffffff;
-      border-color: #dc2626;
-    }
+        .rank-row:last-child {
+            border-bottom: none;
+        }
 
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 16px;
-      text-align: center;
-    }
+        .rank-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-    .score-circle {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--btn-bg);
-      margin: 10px 0;
-    }
+        .rank-num {
+            width: 28px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
 
-    .info-box p {
-      color: var(--hint);
-      font-size: 14px;
-      line-height: 1.5;
-      margin: 10px 0 18px;
-    }
+        .rank-score {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
 
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+        /* 5. PROFIL BO'LIMI */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px 16px;
+        }
 
-    /* TO'LOVLAR BO'LIMI STILLARI */
-    .wallet-card {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        .avatar {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
 
-    .wallet-label {
-      font-size: 13px;
-      opacity: 0.88;
-      margin-bottom: 4px;
-    }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    .wallet-amount {
-      font-size: 24px;
-      font-weight: 800;
-    }
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
 
-    .section-label {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
+        .profile-row:last-child {
+            border-bottom: none;
+        }
 
-    .amount-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+        /* PASTKI NAVIGATSIYA PANELI */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+            z-index: 100;
+        }
 
-    .amt-chip {
-      background: var(--card);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--hint-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+            padding: 4px 0;
+            transition: color 0.15s;
+        }
 
-    .amt-chip.active {
-      border-color: var(--btn-bg);
-      background: rgba(36, 129, 204, 0.12);
-      color: var(--btn-bg);
-    }
+        .nav-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
 
-    .custom-amt-input {
-      width: 100%;
-      background: var(--card);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 18px;
-      outline: none;
-    }
-
-    .pay-methods {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .pay-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .pay-card.selected {
-      border-color: var(--btn-bg);
-      background: rgba(36, 129, 204, 0.08);
-    }
-
-    .pay-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .pay-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .pay-name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .pay-sub {
-      font-size: 12px;
-      color: var(--hint);
-      margin-top: 2px;
-    }
-
-    .radio-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--hint);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pay-card.selected .radio-dot {
-      border-color: var(--btn-bg);
-    }
-
-    .pay-card.selected .radio-dot::after {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--btn-bg);
-    }
-
-    .card-number-box {
-      background: var(--bg);
-      border: 1px dashed var(--btn-bg);
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px 0;
-    }
-
-    .card-digits {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-
-    .copy-small-btn {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-
-    .history-list {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .history-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-  </style>
+        .nav-btn.active {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- 1-EKRAN: ASOSIY MENYU -->
-  <div id="screen-home" class="screen active">
-    <h1>Asosiy Menyu</h1>
-    <div class="balance-pill" id="homeBalance">💳 Balans: 0 so'm</div>
-    <div class="menu">
-      <button class="main-btn" onclick="openScreen('screen-tests')">📝 Test Yechish</button>
-      <button class="main-btn" onclick="openScreen('screen-tolov')">💳 To'lovlar</button>
-      <button class="main-btn" onclick="openScreen('screen-ai')">🤖 Sun'iy Intellekt</button>
-    </div>
-  </div>
+    <div class="app-container">
 
-  <!-- 2-EKRAN: TEST BO'LIMLARI -->
-  <div id="screen-tests" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>Test Bo'limlari</h2>
-    </div>
-    <div class="category-list" id="categoryList"></div>
-  </div>
-
-  <!-- 3-EKRAN: INTERAKTIV TEST YECHISH -->
-  <div id="screen-quiz" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Chiqish</button>
-      <h2 id="quizTitle">Test</h2>
-    </div>
-
-    <div id="quizPlayArea">
-      <div class="progress-info">
-        <span id="questionCounter">Savol 1 / 5</span>
-        <span id="liveScore">To'g'ri: 0</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="question-card" id="questionText">Savol...</div>
-      <div class="options-list" id="optionsList"></div>
-
-      <button class="main-btn" id="nextBtn" style="display: none;" onclick="nextQuestion()">Keyingi savol ➡️</button>
-    </div>
-
-    <div id="quizResultArea" class="info-box" style="display: none;">
-      <h3 id="resultHeadline">Test yakunlandi!</h3>
-      <div class="score-circle" id="resultPercent">0%</div>
-      <p id="resultSummary"></p>
-      <div class="btn-stack">
-        <button class="main-btn" onclick="restartQuiz()">🔄 Qayta yechish</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tests')">📚 Boshqa bo'limlar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4-EKRAN: PULLIK BO'LIMNI SOTIB OLISH -->
-  <div id="screen-locked" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tests')">⬅️ Bo'limlar</button>
-      <h2 id="lockedTitle">Pullik bo'lim</h2>
-    </div>
-    <div class="info-box">
-      <h3>🔒 Pullik test to'plami</h3>
-      <p id="lockedText"></p>
-      <div class="btn-stack">
-        <button class="main-btn" id="unlockActionBtn">🔓 Sotib olish</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tolov')">💳 Hisobni to'ldirish</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5-EKRAN: TO'LOVLAR BO'LIMI -->
-  <div id="screen-tolov" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>💳 To'lovlar</h2>
-    </div>
-
-    <div class="wallet-card">
-      <div>
-        <div class="wallet-label">Sizning joriy balansingiz</div>
-        <div class="wallet-amount" id="walletBalance">0 so'm</div>
-      </div>
-      <span style="font-size: 30px;">💰</span>
-    </div>
-
-    <div class="section-label">1. To'lov summasini tanlang:</div>
-    <div class="amount-grid">
-      <button class="amt-chip active" onclick="selectAmount(15000, this)">15 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(25000, this)">25 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(50000, this)">50 000 so'm</button>
-      <button class="amt-chip" onclick="selectAmount(100000, this)">100 000 so'm</button>
-    </div>
-    <input type="number" class="custom-amt-input" id="customAmountInput" value="15000" min="1000" step="1000" placeholder="Yoki boshqa summa kiriting...">
-
-    <div class="section-label">2. To'lov usulini tanlang:</div>
-    <div class="pay-methods">
-      <div class="pay-card selected" onclick="selectMethod('click', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🔵</div>
-          <div>
-            <div class="pay-name">Click</div>
-            <div class="pay-sub">Click Evolution orqali tezkor to'lov</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('payme', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🟢</div>
-          <div>
-            <div class="pay-name">Payme</div>
-            <div class="pay-sub">Uzcard va Humo kartalari orqali</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('uzum', this)">
-        <div class="pay-left">
-          <div class="pay-icon">🟣</div>
-          <div>
-            <div class="pay-name">Uzum Bank</div>
-            <div class="pay-sub">Uzum ilovasi orqali o'tkazma</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-
-      <div class="pay-card" onclick="selectMethod('card', this)">
-        <div class="pay-left">
-          <div class="pay-icon">💳</div>
-          <div>
-            <div class="pay-name">Karta raqamga o'tkazish</div>
-            <div class="pay-sub">Uzcard / Humo (P2P o'tkazma)</div>
-          </div>
-        </div>
-        <div class="radio-dot"></div>
-      </div>
-    </div>
-
-    <button class="main-btn" onclick="goToCheckout()">To'lovga o'tish ➡️</button>
-
-    <div class="history-list" id="historyList"></div>
-  </div>
-
-  <!-- 6-EKRAN: TO'LOVNI TASDIQLASH OYNASI -->
-  <div id="screen-checkout" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-tolov')">⬅️ Orqaga</button>
-      <h2>To'lovni tasdiqlash</h2>
-    </div>
-
-    <div class="info-box">
-      <h3 id="checkoutMethodTitle">Click orqali to'lov</h3>
-      <div class="score-circle" id="checkoutAmountText">15 000 so'm</div>
-      <div id="checkoutDetails"></div>
-      <div class="btn-stack" style="margin-top: 16px;">
-        <button class="main-btn" onclick="confirmPayment()">✅ To'lovni amalga oshirdim</button>
-        <button class="secondary-btn" onclick="openScreen('screen-tolov')">Bekor qilish</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 7-EKRAN: AI EKRANI -->
-  <div id="screen-ai" class="screen">
-    <div class="top-bar">
-      <button class="back-btn" onclick="openScreen('screen-home')">⬅️ Orqaga</button>
-      <h2>🤖 Sun'iy Intellekt</h2>
-    </div>
-    <div class="info-box">
-      <h3>AI Yordamchi</h3>
-      <p>Savol-javob va suhbat bo'limi keyingi bosqichda ulanadi.</p>
-    </div>
-  </div>
-
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    // ==========================================
-    // TO'LOV REKVIZITLARI (O'ZINGIZNIKIGA ALMASHTIRING)
-    // ==========================================
-    const TOLOV_SOZLAMALARI = {
-      kartaRaqami: "8600 0000 0000 0000",
-      kartaEgasi: "SARDORJON FAZLIDDINOV",
-      clickHavola: "", // Agar tayyor Click havola bo'lsa shu yerga yozing
-      paymeHavola: "", // Agar tayyor Payme havola bo'lsa shu yerga yozing
-      uzumHavola: ""   // Agar tayyor Uzum havola bo'lsa shu yerga yozing
-    };
-
-    // ==========================================
-    // TEST BO'LIMLARI RO'YXATI
-    // ==========================================
-    const TEST_BOLIMLARI = [
-      { id: "ona-tili", nomi: "📚 Ona tili va adabiyot", pullik: false, narx: 0 },
-      { id: "tarix", nomi: "🏛 O'zbekiston tarixi", pullik: false, narx: 0 },
-      { id: "ingliz-tili", nomi: "🇬🇧 Ingliz tili", pullik: false, narx: 0 },
-      { id: "blok-test", nomi: "🏆 Majburiy fanlar bloki", pullik: true, narx: 15000 },
-      { id: "attestatsiya", nomi: "🎓 Malaka toifasi (Attestatsiya)", pullik: true, narx: 25000 }
-    ];
-
-    // ==========================================
-    // SAVOLLAR BAZASI
-    // ==========================================
-    const SAVOLLAR_BAZASI = {
-      "ona-tili": [
-        {
-          savol: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?",
-          variantlar: ["3 ta", "5 ta", "7 ta", "4 ta"],
-          togri: 1
-        },
-        {
-          savol: "Qaysi qatorda faqat jarangsiz undosh tovushlar berilgan?",
-          variantlar: ["b, d, g, z", "m, n, l, r", "p, f, k, t, s", "v, j, y, g'"],
-          togri: 2
-        },
-        {
-          savol: "Abdulla Qahhorning «Dahshat» hikoyasidagi bosh qahramon kim?",
-          variantlar: ["Unsin", "Saida", "Kumush", "Zaynab"],
-          togri: 0
-        },
-        {
-          savol: "«O‘tkan kunlar» romanining muallifi kim?",
-          variantlar: ["Cho‘lpon", "Oybek", "G‘afur G‘ulom", "Abdulla Qodiriy"],
-          togri: 3
-        },
-        {
-          savol: "So‘z tarkibidagi eng kichik ma’noli qism nima deyiladi?",
-          variantlar: ["Fonema", "Morfema", "Leksema", "Bo‘g‘in"],
-          togri: 1
-        }
-      ],
-      "tarix": [
-        {
-          savol: "Amir Temur qachon Movarounnahr taxtiga o‘tirgan?",
-          variantlar: ["1370-yilda", "1336-yilda", "1405-yilda", "1395-yilda"],
-          togri: 0
-        },
-        {
-          savol: "Mirzo Ulug‘bek rasadxonasi qaysi shaharda bunyod etilgan?",
-          variantlar: ["Buxoroda", "Samarqandda", "Shahrisabzda", "Xivada"],
-          togri: 1
-        },
-        {
-          savol: "O‘zbekiston Respublikasining Davlat bayrog‘i qachon qabul qilingan?",
-          variantlar: ["1991-yil 1-sentabr", "1992-yil 8-dekabr", "1991-yil 18-noyabr", "1992-yil 2-iyul"],
-          togri: 2
-        }
-      ],
-      "ingliz-tili": [
-        {
-          savol: "«She ___ to university every day.» gapiga mos fe'lni tanlang.",
-          variantlar: ["go", "goes", "going", "gone"],
-          togri: 1
-        },
-        {
-          savol: "«Knowledge» so‘zining o‘zbekcha tarjimasi nima?",
-          variantlar: ["Bilim", "Kutubxona", "Tajriba", "Fan"],
-          togri: 0
-        },
-        {
-          savol: "Qaysi so‘z «kutubxona» ma’nosini bildiradi?",
-          variantlar: ["Bookshop", "Notebook", "Library", "Dictionary"],
-          togri: 2
-        }
-      ],
-      "blok-test": [
-        {
-          savol: "O‘zbekiston Respublikasi Konstitutsiyasining yangi tahriri qachon referendumda qabul qilingan?",
-          variantlar: ["2023-yil 30-aprel", "2022-yil 8-dekabr", "2021-yil 24-oktabr", "2023-yil 1-sentabr"],
-          togri: 0
-        },
-        {
-          savol: "24 ning 25 foizi nechaga teng?",
-          variantlar: ["4", "6", "8", "12"],
-          togri: 1
-        },
-        {
-          savol: "«Boburnoma» asari qaysi tilda yozilgan?",
-          variantlar: ["Fors tilida", "Arab tilida", "Eski o‘zbek (chig‘atoy) tilida", "Usmonli turk tilida"],
-          togri: 2
-        }
-      ],
-      "attestatsiya": [
-        {
-          savol: "Alisher Navoiyning tazkira janridagi mashhur asari qaysi?",
-          variantlar: ["Majolis un-nafois", "Mahbub ul-qulub", "Muhokamat ul-lug‘atayn", "Mezon ul-avzon"],
-          togri: 0
-        },
-        {
-          savol: "Qaysi gapda ega va kesim o‘rtasida tire to‘g‘ri qo‘yilgan?",
-          variantlar: ["Men — talabaman.", "Ilm — aql chirog‘i.", "U — bugun keldi.", "Kitob — o‘qildi."],
-          togri: 1
-        },
-        {
-          savol: "«Lison ut-tayr» dostonidagi qushlar podshohi kim?",
-          variantlar: ["Hudhud", "Bulbul", "Semurg‘", "To‘ti"],
-          togri: 2
-        }
-      ]
-    };
-
-    const LETTERS = ["A", "B", "C", "D"];
-    let userBalance = parseInt(localStorage.getItem("app_balance") || "0", 10);
-    let unlockedTests = JSON.parse(localStorage.getItem("app_unlocked") || "[]");
-    let payHistory = JSON.parse(localStorage.getItem("app_pay_history") || "[]");
-
-    let selectedMethod = "click";
-    let activeCategory = null;
-    let currentQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let answered = false;
-
-    function formatSom(num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-    }
-
-    function updateBalanceUI() {
-      document.getElementById("homeBalance").innerText = "💳 Balans: " + formatSom(userBalance);
-      document.getElementById("walletBalance").innerText = formatSom(userBalance);
-      renderHistory();
-      renderCategories();
-    }
-
-    function openScreen(screenId) {
-      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
-      window.scrollTo(0, 0);
-    }
-
-    // ==========================================
-    // TESTLAR VA SOTIB OLISH LOGIKASI
-    // ==========================================
-    function renderCategories() {
-      const list = document.getElementById("categoryList");
-      list.innerHTML = TEST_BOLIMLARI.map((item, idx) => {
-        const count = (SAVOLLAR_BAZASI[item.id] || []).length;
-        const isUnlocked = !item.pullik || unlockedTests.includes(item.id);
-        const desc = isUnlocked
-          ? `${count} ta savol • Boshlash uchun bosing`
-          : `${count} ta savol • Narxi: ${formatSom(item.narx)}`;
-
-        const badgeClass = isUnlocked ? "badge-free" : "badge-paid";
-        const badgeText = !item.pullik ? "Bepul" : isUnlocked ? "✅ Ochilgan" : `🔒 ${formatSom(item.narx)}`;
-
-        return `
-          <div class="cat-card" onclick="selectCategory(${idx})">
-            <div>
-              <div class="cat-title">${item.nomi}</div>
-              <div class="cat-desc">${desc}</div>
+        <!-- 1. ASOSIY OYNASI -->
+        <section id="page-home" class="page active">
+            <div class="card welcome-banner">
+                <h2>Salom, <span id="home-user-name">Foydalanuvchi</span>!</h2>
+                <p>Bilimingizni sinash, AI yordamchidan foydalanish va reytingda yuqoriga ko‘tarilish uchun tayyormisiz?</p>
             </div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
-          </div>
-        `;
-      }).join("");
-    }
 
-    function selectCategory(idx) {
-      const bolim = TEST_BOLIMLARI[idx];
-      activeCategory = bolim;
-      const isUnlocked = !bolim.pullik || unlockedTests.includes(bolim.id);
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-score">0</div>
+                    <div class="muted">To‘plangan ball</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-tests">0</div>
+                    <div class="muted">Yechilgan testlar</div>
+                </div>
+            </div>
 
-      if (!isUnlocked) {
-        document.getElementById("lockedTitle").innerText = bolim.nomi;
-        document.getElementById("lockedText").innerText =
-          `"${bolim.nomi}" bo'limini ochish narxi: ${formatSom(bolim.narx)}.\nSizning balansingiz: ${formatSom(userBalance)}.`;
+            <div class="card">
+                <h3 style="margin-bottom: 8px;">Tezkor boshlash</h3>
+                <p class="muted" style="margin-bottom: 14px;">Kundalik bilimingizni mustahkamlash uchun bo‘limlardan birini tanlang.</p>
+                <button class="btn" onclick="switchPage('tests')">Testlarni boshlash</button>
+            </div>
+        </section>
 
-        const unlockBtn = document.getElementById("unlockActionBtn");
-        if (userBalance >= bolim.narx) {
-          unlockBtn.innerText = `🔓 Balansdan sotib olish (${formatSom(bolim.narx)})`;
-          unlockBtn.onclick = () => purchaseTest(bolim);
-        } else {
-          const yetmaydi = bolim.narx - userBalance;
-          unlockBtn.innerText = `💳 Hisobni to'ldirish (+${formatSom(yetmaydi)})`;
-          unlockBtn.onclick = () => {
-            document.getElementById("customAmountInput").value = bolim.narx;
-            openScreen("screen-tolov");
-          };
+        <!-- 2. TESTLAR OYNASI -->
+        <section id="page-tests" class="page">
+            <h1 class="page-title">Testlar</h1>
+
+            <div id="test-list">
+                <div class="card test-item">
+                    <div class="test-info">
+                        <h3>Ona tili va adabiyot</h3>
+                        <span class="muted">3 ta namuna savol</span>
+                    </div>
+                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('adabiyot')">Boshlash</button>
+                </div>
+
+                <div class="card test-item">
+                    <div class="test-info">
+                        <h3>Tarix</h3>
+                        <span class="muted">2 ta namuna savol</span>
+                    </div>
+                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('tarix')">Boshlash</button>
+                </div>
+
+                <div class="card test-item">
+                    <div class="test-info">
+                        <h3>Umumiy bilimdonlik</h3>
+                        <span class="muted">2 ta namuna savol</span>
+                    </div>
+                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('umumiy')">Boshlash</button>
+                </div>
+            </div>
+
+            <!-- Test yechish oynasi (yashirin turadi) -->
+            <div id="quiz-box" class="card" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span class="badge" id="quiz-progress">1 / 3</span>
+                    <button onclick="closeQuiz()" style="background:none; border:none; color:var(--hint-color); font-size:14px; cursor:pointer;">Yopish ✕</button>
+                </div>
+                <h3 id="quiz-question" style="margin-bottom: 12px; line-height: 1.4;"></h3>
+                <div id="quiz-options"></div>
+            </div>
+        </section>
+
+        <!-- 3. AI YORDAMI OYNASI -->
+        <section id="page-ai" class="page">
+            <h1 class="page-title">AI yordami</h1>
+            <div class="chat-box" id="chat-box">
+                <div class="msg ai">Assalomu alaykum! Men sizning AI yordamchingizman. Savolingizni yozib qoldiring.</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="ai-input" class="chat-input" placeholder="Savolingizni yozing..." onkeypress="if(event.key==='Enter') sendAiMessage()">
+                <button class="btn chat-send" onclick="sendAiMessage()">Yuborish</button>
+            </div>
+        </section>
+
+        <!-- 4. REYTING OYNASI -->
+        <section id="page-rating" class="page">
+            <h1 class="page-title">Reyting</h1>
+            <div class="card" id="leaderboard-list">
+                <div class="rank-row">
+                    <div class="rank-left">
+                        <span class="rank-num">🥇</span>
+                        <div>
+                            <div style="font-weight: 600;">Azizbek R.</div>
+                            <div class="muted">24 ta test</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">480 ball</div>
+                </div>
+                <div class="rank-row">
+                    <div class="rank-left">
+                        <span class="rank-num">🥈</span>
+                        <div>
+                            <div style="font-weight: 600;">Malika T.</div>
+                            <div class="muted">21 ta test</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">420 ball</div>
+                </div>
+                <div class="rank-row">
+                    <div class="rank-left">
+                        <span class="rank-num">🥉</span>
+                        <div>
+                            <div style="font-weight: 600;">Jasur M.</div>
+                            <div class="muted">18 ta test</div>
+                        </div>
+                    </div>
+                    <div class="rank-score">360 ball</div>
+                </div>
+                <div class="rank-row" style="background-color: rgba(36, 129, 204, 0.08); margin: 8px -16px -16px; padding: 12px 16px; border-radius: 0 0 16px 16px;">
+                    <div class="rank-left">
+                        <span class="rank-num">—</span>
+                        <div>
+                            <div style="font-weight: 700;" id="rating-user-name">Siz</div>
+                            <div class="muted">Shaxsiy natija</div>
+                        </div>
+                    </div>
+                    <div class="rank-score" id="rating-user-score">0 ball</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROFIL OYNASI -->
+        <section id="page-profile" class="page">
+            <h1 class="page-title">Profil</h1>
+            <div class="card profile-header">
+                <div class="avatar" id="profile-avatar">F</div>
+                <h2 id="profile-name">Foydalanuvchi</h2>
+                <div class="muted" id="profile-username">@username</div>
+            </div>
+
+            <div class="card">
+                <div class="profile-row">
+                    <span class="muted">Telegram ID</span>
+                    <strong id="profile-id">Aniqlanmadi</strong>
+                </div>
+                <div class="profile-row">
+                    <span class="muted">To‘plangan ball</span>
+                    <strong id="profile-score">0 ball</strong>
+                </div>
+                <div class="profile-row">
+                    <span class="muted">Yechilgan testlar</span>
+                    <strong id="profile-tests">0 ta</strong>
+                </div>
+            </div>
+
+            <button class="btn btn-outline" onclick="resetProgress()">Natijalarni nolga tushirish</button>
+        </section>
+
+    </div>
+
+    <!-- PASTKI NAVIGATSIYA TUGMALARI -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="home" onclick="switchPage('home')">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Asosiy</span>
+        </button>
+
+        <button class="nav-btn" data-page="tests" onclick="switchPage('tests')">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Testlar</span>
+        </button>
+
+        <button class="nav-btn" data-page="ai" onclick="switchPage('ai')">
+            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"></path><circle cx="12" cy="11" r="1"></circle></svg>
+            <span>AI yordami</span>
+        </button>
+
+        <button class="nav-btn" data-page="rating" onclick="switchPage('rating')">
+            <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+            <span>Reyting</span>
+        </button>
+
+        <button class="nav-btn" data-page="profile" onclick="switchPage('profile')">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profil</span>
+        </button>
+    </nav>
+
+    <script>
+        // Telegram WebApp ni ishga tushirish
+        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
         }
 
-        openScreen("screen-locked");
-        return;
-      }
+        // Foydalanuvchi holati (xotirada saqlanadi)
+        let userScore = parseInt(localStorage.getItem('app_score') || '0', 10);
+        let solvedTests = parseInt(localStorage.getItem('app_tests') || '0', 10);
 
-      startQuiz(bolim);
-    }
+        // Telegram profil ma'lumotlarini o'qish
+        function loadUserProfile() {
+            let fullName = "Foydalanuvchi";
+            let username = "@mehmon";
+            let userId = "Telegramdan kirilmagan";
 
-    function purchaseTest(bolim) {
-      if (userBalance < bolim.narx) return;
-      userBalance -= bolim.narx;
-      unlockedTests.push(bolim.id);
-      localStorage.setItem("app_balance", userBalance);
-      localStorage.setItem("app_unlocked", JSON.stringify(unlockedTests));
-      updateBalanceUI();
-      startQuiz(bolim);
-    }
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                const u = tg.initDataUnsafe.user;
+                fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
+                username = u.username ? '@' + u.username : "Username yo'q";
+                userId = u.id;
 
-    function startQuiz(bolim) {
-      currentQuestions = SAVOLLAR_BAZASI[bolim.id] || [];
-      if (currentQuestions.length === 0) {
-        alert("Bu bo'limga hali savollar kiritilmagan.");
-        return;
-      }
+                if (u.photo_url) {
+                    document.getElementById('profile-avatar').innerHTML = `<img src="${u.photo_url}" alt="Avatar">`;
+                } else {
+                    document.getElementById('profile-avatar').textContent = fullName.charAt(0).toUpperCase();
+                }
+            }
 
-      currentIndex = 0;
-      score = 0;
-      document.getElementById("quizTitle").innerText = bolim.nomi;
-      document.getElementById("quizPlayArea").style.display = "block";
-      document.getElementById("quizResultArea").style.display = "none";
+            document.getElementById('home-user-name').textContent = fullName;
+            document.getElementById('profile-name').textContent = fullName;
+            document.getElementById('profile-username').textContent = username;
+            document.getElementById('profile-id').textContent = userId;
+            document.getElementById('rating-user-name').textContent = fullName + " (Siz)";
 
-      openScreen("screen-quiz");
-      renderQuestion();
-    }
+            updateStatsUI();
+        }
 
-    function renderQuestion() {
-      answered = false;
-      const q = currentQuestions[currentIndex];
-      const total = currentQuestions.length;
+        function updateStatsUI() {
+            document.getElementById('stat-score').textContent = userScore;
+            document.getElementById('stat-tests').textContent = solvedTests;
+            document.getElementById('rating-user-score').textContent = userScore + " ball";
+            document.getElementById('profile-score').textContent = userScore + " ball";
+            document.getElementById('profile-tests').textContent = solvedTests + " ta";
+        }
 
-      document.getElementById("questionCounter").innerText = `Savol ${currentIndex + 1} / ${total}`;
-      document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
-      document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
-      document.getElementById("questionText").innerText = `${currentIndex + 1}. ${q.savol}`;
+        // Bo'limlar o'rtasida o'tish
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.style.display = "none";
-      nextBtn.innerText = currentIndex === total - 1 ? "Natijani ko'rish 🏁" : "Keyingi savol ➡️";
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
 
-      document.getElementById("optionsList").innerHTML = q.variantlar.map((variant, i) => `
-        <button class="opt-btn" id="opt-${i}" onclick="checkAnswer(${i})">
-          <span class="opt-letter">${LETTERS[i]}</span>
-          <span>${variant}</span>
-        </button>
-      `).join("");
-    }
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('light');
+            }
+        }
 
-    function checkAnswer(selectedIndex) {
-      if (answered) return;
-      answered = true;
-
-      const correctIndex = currentQuestions[currentIndex].togri;
-      const selectedBtn = document.getElementById(`opt-${selectedIndex}`);
-      const correctBtn = document.getElementById(`opt-${correctIndex}`);
-
-      if (selectedIndex === correctIndex) {
-        score++;
-        selectedBtn.classList.add("correct");
-        document.getElementById("liveScore").innerText = `To'g'ri: ${score}`;
-      } else {
-        selectedBtn.classList.add("wrong");
-        correctBtn.classList.add("correct");
-      }
-
-      document.getElementById("nextBtn").style.display = "block";
-    }
-
-    function nextQuestion() {
-      currentIndex++;
-      if (currentIndex < currentQuestions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      document.getElementById("quizPlayArea").style.display = "none";
-      document.getElementById("quizResultArea").style.display = "block";
-
-      const total = currentQuestions.length;
-      const percent = Math.round((score / total) * 100);
-
-      document.getElementById("resultPercent").innerText = `${percent}%`;
-      document.getElementById("resultHeadline").innerText =
-        percent >= 80 ? "A'lo natija! 🎉" : percent >= 50 ? "Yaxshi natija! 👍" : "Yana urinib ko'ring! 💪";
-      document.getElementById("resultSummary").innerText =
-        `Siz ${total} ta savoldan ${score} tasiga to'g'ri javob berdingiz.`;
-    }
-
-    function restartQuiz() {
-      if (activeCategory) startQuiz(activeCategory);
-    }
-
-    // ==========================================
-    // TO'LOV USULLARI VA HISOBNI TO'LDIRISH
-    // ==========================================
-    function selectAmount(amount, btnEl) {
-      document.getElementById("customAmountInput").value = amount;
-      document.querySelectorAll(".amt-chip").forEach(el => el.classList.remove("active"));
-      btnEl.classList.add("active");
-    }
-
-    function selectMethod(method, cardEl) {
-      selectedMethod = method;
-      document.querySelectorAll(".pay-card").forEach(el => el.classList.remove("selected"));
-      cardEl.classList.add("selected");
-    }
-
-    function goToCheckout() {
-      const amount = parseInt(document.getElementById("customAmountInput").value, 10);
-      if (!amount || amount < 1000) {
-        alert("Kamida 1 000 so'm miqdor kiriting.");
-        return;
-      }
-
-      const methodNames = {
-        click: "🔵 Click orqali to'lov",
-        payme: "🟢 Payme orqali to'lov",
-        uzum: "🟣 Uzum Bank orqali to'lov",
-        card: "💳 Karta raqamga o'tkazma"
-      };
-
-      document.getElementById("checkoutMethodTitle").innerText = methodNames[selectedMethod];
-      document.getElementById("checkoutAmountText").innerText = formatSom(amount);
-
-      const detailsEl = document.getElementById("checkoutDetails");
-      if (selectedMethod === "card") {
-        detailsEl.innerHTML = `
-          <p style="margin-bottom:6px;">Quyidagi karta raqamiga <b>${formatSom(amount)}</b> o'tkazing va tasdiqlash tugmasini bosing:</p>
-          <div class="card-number-box">
-            <div class="card-digits">${TOLOV_SOZLAMALARI.kartaRaqami}</div>
-            <div style="font-size:13px; color:var(--hint);">${TOLOV_SOZLAMALARI.kartaEgasi}</div>
-            <button class="copy-small-btn" onclick="copyCard()">📋 Karta raqamini nusxalash</button>
-          </div>
-        `;
-      } else {
-        const links = {
-          click: TOLOV_SOZLAMALARI.clickHavola,
-          payme: TOLOV_SOZLAMALARI.paymeHavola,
-          uzum: TOLOV_SOZLAMALARI.uzumHavola
+        // NAMUNA TESTLAR BAZASI
+        const quizzes = {
+            adabiyot: [
+                { q: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?", options: ["3 ta", "5 ta", "7 ta"], answer: 1 },
+                { q: "«O‘tkan kunlar» romanining muallifi kim?", options: ["Abdulla Qodiriy", "Cho‘lpon", "Abdulla Qahhor"], answer: 0 },
+                { q: "O‘zbek tilida nechta unli tovush bor?", options: ["5 ta", "6 ta", "8 ta"], answer: 1 }
+            ],
+            tarix: [
+                { q: "Amir Temur qaysi yilda tug‘ilgan?", options: ["1336-yil", "1370-yil", "1405-yil"], answer: 0 },
+                { q: "O‘zbekiston mustaqilligi qachon e’lon qilingan?", options: ["1990-yil 20-iyun", "1991-yil 31-avgust", "1992-yil 8-dekabr"], answer: 1 }
+            ],
+            umumiy: [
+                { q: "Quyosh sistemasidagi eng katta sayyora qaysi?", options: ["Saturn", "Mars", "Yupiter"], answer: 2 },
+                { q: "Suvning kimyoviy formulasi qaysi?", options: ["CO2", "H2O", "O2"], answer: 1 }
+            ]
         };
-        const activeLink = links[selectedMethod];
 
-        detailsEl.innerHTML = `
-          <p>Tanlangan to'lov tizimi orqali <b>${formatSom(amount)}</b> miqdorida to'lovni amalga oshiring.</p>
-          ${activeLink
-            ? `<button class="copy-small-btn" style="margin-bottom:10px;" onclick="window.open('${activeLink}', '_blank')">🔗 To'lov sahifasini ochish</button>`
-            : `<p style="font-size:12px;">(To'lovni amalga oshirib bo'lgach, pastdagi tugmani bosing)</p>`
-          }
-        `;
-      }
+        let currentQuiz = [];
+        let currentIndex = 0;
+        let answered = false;
 
-      openScreen("screen-checkout");
-    }
+        function startQuiz(category) {
+            currentQuiz = quizzes[category];
+            currentIndex = 0;
+            document.getElementById('test-list').style.display = 'none';
+            document.getElementById('quiz-box').style.display = 'block';
+            renderQuestion();
+        }
 
-    function copyCard() {
-      const cleanCard = TOLOV_SOZLAMALARI.kartaRaqami.replace(/\s+/g, "");
-      navigator.clipboard?.writeText(cleanCard);
-      alert("Karta raqami nusxalandi: " + TOLOV_SOZLAMALARI.kartaRaqami);
-    }
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuiz[currentIndex];
+            document.getElementById('quiz-progress').textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
+            document.getElementById('quiz-question').textContent = item.q;
 
-    function confirmPayment() {
-      const amount = parseInt(document.getElementById("customAmountInput").value, 10);
-      const methodLabels = { click: "Click", payme: "Payme", uzum: "Uzum Bank", card: "Karta (P2P)" };
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
 
-      userBalance += amount;
-      localStorage.setItem("app_balance", userBalance);
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, idx, item.answer);
+                optionsEl.appendChild(btn);
+            });
+        }
 
-      const now = new Date();
-      const timeStr = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth() + 1).toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        function checkAnswer(btn, selectedIdx, correctIdx) {
+            if (answered) return;
+            answered = true;
 
-      payHistory.unshift({
-        method: methodLabels[selectedMethod],
-        amount,
-        time: timeStr
-      });
-      localStorage.setItem("app_pay_history", JSON.stringify(payHistory.slice(0, 10)));
+            const allBtns = document.querySelectorAll('.quiz-option');
+            if (selectedIdx === correctIdx) {
+                btn.classList.add('correct');
+                userScore += 10;
+                localStorage.setItem('app_score', userScore);
+                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            } else {
+                btn.classList.add('wrong');
+                allBtns[correctIdx].classList.add('correct');
+                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+            }
 
-      updateBalanceUI();
-      alert(`✅ Hisobingizga ${formatSom(amount)} qo'shildi!`);
-      openScreen("screen-tolov");
-    }
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < currentQuiz.length) {
+                    renderQuestion();
+                } else {
+                    solvedTests++;
+                    localStorage.setItem('app_tests', solvedTests);
+                    updateStatsUI();
+                    closeQuiz();
+                    alert("Test yakunlandi! Natijangiz saqlandi.");
+                }
+            }, 900);
+        }
 
-    function renderHistory() {
-      const el = document.getElementById("historyList");
-      if (payHistory.length === 0) {
-        el.innerHTML = "";
-        return;
-      }
-      el.innerHTML = `<div class="section-label">So'nggi to'lovlar:</div>` + payHistory.map(h => `
-        <div class="history-item">
-          <div>
-            <strong>${h.method}</strong>
-            <div style="font-size:11px; color:var(--hint);">${h.time}</div>
-          </div>
-          <span style="color:#16a34a; font-weight:700;">+${formatSom(h.amount)}</span>
-        </div>
-      `).join("");
-    }
+        function closeQuiz() {
+            document.getElementById('quiz-box').style.display = 'none';
+            document.getElementById('test-list').style.display = 'block';
+        }
 
-    updateBalanceUI();
-  </script>
+        // AI CHAT (HOZIRCHA NAMUNA REJIMDA)
+        function sendAiMessage() {
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chatBox = document.getElementById('chat-box');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.textContent = text;
+            chatBox.appendChild(userMsg);
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Keyinchalik bu yerga haqiqiy AI API (backend) ulanadi
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'msg ai';
+                aiMsg.textContent = `Savolingiz qabul qilindi: "${text}". Haqiqiy AI javoblarini olish uchun keyingi bosqichda server (API) ulaymiz.`;
+                chatBox.appendChild(aiMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 500);
+        }
+
+        function resetProgress() {
+            if (confirm("Barcha ballar va test natijalari o‘chirilsinmi?")) {
+                userScore = 0;
+                solvedTests = 0;
+                localStorage.removeItem('app_score');
+                localStorage.removeItem('app_tests');
+                updateStatsUI();
+            }
+        }
+
+        loadUserProfile();
+    </script>
 </body>
 </html>
