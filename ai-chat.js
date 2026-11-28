@@ -1,5 +1,4 @@
-const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbwwgh3YC6vl5OjhknKcJ3ufEff-jPoifAj9FDaQ5gmScCzz_NqvckyPovMPfJQX4MZC/exec";
-let aiHistory = [];
+const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbzV2GmKCyaSh6jlVx6fDIam18uQ7WLz5zQ5f4aGZa4lb_oyMaiaxEX1-4zBch2lNGPr/exec k";
 
 async function sendAiMessage() {
   const input = document.getElementById("ai-input") || document.querySelector(".chat-input");
@@ -12,8 +11,6 @@ async function sendAiMessage() {
   if (!text) return;
 
   appendMessage(chatBox, text, "user");
-  aiHistory.push({ role: "user", text: text });
-
   input.value = "";
   if (sendBtn) sendBtn.disabled = true;
 
@@ -21,30 +18,18 @@ async function sendAiMessage() {
   appendMessage(chatBox, "Yozmoqda...", "ai", loadingId);
 
   try {
-    const response = await fetch(AI_SERVER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({ history: aiHistory }),
-      redirect: "follow"
-    });
-
+    const response = await fetch(AI_SERVER_URL + "?q=" + encodeURIComponent(text));
     const data = await response.json();
     const loadingEl = document.getElementById(loadingId);
-    const botReply = data.reply || data.text || data.answer;
 
-    if (botReply) {
-      loadingEl.innerText = botReply;
-      aiHistory.push({ role: "model", text: botReply });
+    if (data.reply) {
+      loadingEl.innerText = data.reply;
     } else {
       loadingEl.innerText = "Xatolik: " + (data.error || "Noma'lum javob");
-      aiHistory.pop();
     }
   } catch (error) {
     const loadingEl = document.getElementById(loadingId);
     loadingEl.innerText = "Ulanish xatosi: " + error.message;
-    aiHistory.pop();
   } finally {
     if (sendBtn) sendBtn.disabled = false;
     chatBox.scrollTop = chatBox.scrollHeight;
