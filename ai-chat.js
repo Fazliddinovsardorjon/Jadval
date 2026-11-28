@@ -1,27 +1,12 @@
 const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbwwgh3YC6vl5OjhknKcJ3ufEff-jPoifAj9FDaQ5gmScCzz_NqvckyPovMPfJQX4MZC/exec";
 let aiHistory = [];
 
-function initAiChat() {
-  const input = document.querySelector(".chat-input") || document.getElementById("ai-input");
-  const sendBtn = document.querySelector(".chat-send") || document.getElementById("ai-send-btn");
-
-  if (!input || !sendBtn) return;
-
-  sendBtn.onclick = sendAiMessage;
-  input.onkeydown = function (e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      sendAiMessage();
-    }
-  };
-}
-
 async function sendAiMessage() {
-  const input = document.querySelector(".chat-input") || document.getElementById("ai-input");
-  const chatBox = document.querySelector(".chat-box") || document.getElementById("ai-messages");
+  const input = document.getElementById("ai-input") || document.querySelector(".chat-input");
+  const chatBox = document.getElementById("chat-box") || document.querySelector(".chat-box");
   const sendBtn = document.querySelector(".chat-send") || document.getElementById("ai-send-btn");
 
-  if (!input || !chatBox || !sendBtn) return;
+  if (!input || !chatBox) return;
 
   const text = input.value.trim();
   if (!text) return;
@@ -30,7 +15,7 @@ async function sendAiMessage() {
   aiHistory.push({ role: "user", text: text });
 
   input.value = "";
-  sendBtn.disabled = true;
+  if (sendBtn) sendBtn.disabled = true;
 
   const loadingId = "loading-" + Date.now();
   appendMessage(chatBox, "Yozmoqda...", "ai", loadingId);
@@ -61,7 +46,7 @@ async function sendAiMessage() {
     loadingEl.innerText = "Ulanish xatosi: " + error.message;
     aiHistory.pop();
   } finally {
-    sendBtn.disabled = false;
+    if (sendBtn) sendBtn.disabled = false;
     chatBox.scrollTop = chatBox.scrollHeight;
   }
 }
@@ -74,10 +59,4 @@ function appendMessage(container, text, sender, id = null) {
   msgDiv.innerText = text;
   container.appendChild(msgDiv);
   container.scrollTop = container.scrollHeight;
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initAiChat);
-} else {
-  initAiChat();
 }
