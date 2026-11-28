@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ta'lim Mini Ilovasi</title>
-    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="tests-data.js"></script>
     <style>
         :root {
             --bg-color: var(--tg-theme-bg-color, #f4f6f9);
@@ -14,7 +14,10 @@
             --hint-color: var(--tg-theme-hint-color, #8e8e93);
             --accent-color: var(--tg-theme-button-color, #2481cc);
             --accent-text: var(--tg-theme-button-text-color, #ffffff);
-            --border-color: rgba(128, 128, 128, 0.15);
+            --border-color: rgba(128, 128, 128, 0.16);
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
             --radius: 16px;
         }
 
@@ -53,7 +56,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Umumiy komponentlar */
         .page-title {
             font-size: 22px;
             font-weight: 700;
@@ -88,9 +90,7 @@
             transition: opacity 0.15s;
         }
 
-        .btn:active {
-            opacity: 0.8;
-        }
+        .btn:active { opacity: 0.8; }
 
         .btn-outline {
             background-color: transparent;
@@ -98,7 +98,10 @@
             border: 1.5px solid var(--accent-color);
         }
 
-        /* 1. ASOSIY OYNA: YUQORI PANEL (SANA/VAQT + OB-HAVO) */
+        .btn-success { background-color: var(--success); color: #fff; }
+        .btn-danger { background-color: var(--danger); color: #fff; }
+
+        /* 1. ASOSIY OYNA */
         .top-status-bar {
             display: flex;
             justify-content: space-between;
@@ -111,59 +114,13 @@
             margin-bottom: 12px;
         }
 
-        .clock-box .clock-time {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            line-height: 1.2;
-        }
-
-        .clock-box .clock-date {
-            font-size: 12px;
-            color: var(--hint-color);
-            margin-top: 3px;
-        }
-
-        .weather-box {
-            text-align: right;
-        }
-
-        .weather-main {
-            font-size: 18px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-        }
-
-        .weather-controls {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-            margin-top: 3px;
-        }
-
-        .city-select {
-            border: none;
-            background: transparent;
-            color: var(--hint-color);
-            font-size: 12px;
-            outline: none;
-            cursor: pointer;
-            text-align: right;
-        }
-
-        .gps-btn {
-            border: none;
-            background: rgba(36, 129, 204, 0.12);
-            color: var(--accent-color);
-            border-radius: 6px;
-            padding: 2px 6px;
-            font-size: 11px;
-            cursor: pointer;
-        }
+        .clock-box .clock-time { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; line-height: 1.2; }
+        .clock-box .clock-date { font-size: 12px; color: var(--hint-color); margin-top: 3px; }
+        .weather-box { text-align: right; }
+        .weather-main { font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+        .weather-controls { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 3px; }
+        .city-select { border: none; background: transparent; color: var(--hint-color); font-size: 12px; outline: none; cursor: pointer; text-align: right; }
+        .gps-btn { border: none; background: rgba(36, 129, 204, 0.12); color: var(--accent-color); border-radius: 6px; padding: 2px 6px; font-size: 11px; cursor: pointer; }
 
         .compact-welcome {
             display: flex;
@@ -175,52 +132,15 @@
             padding: 14px 16px;
         }
 
-        .compact-stats {
-            display: flex;
-            gap: 14px;
-            text-align: center;
-            font-size: 12px;
-        }
+        .compact-stats { display: flex; gap: 14px; text-align: center; font-size: 12px; }
+        .compact-stats strong { display: block; font-size: 16px; }
 
-        .compact-stats strong {
-            display: block;
-            font-size: 16px;
-        }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+        .section-head h2 { font-size: 17px; font-weight: 700; }
+        .section-action { background: none; border: none; color: var(--accent-color); font-size: 13px; font-weight: 600; cursor: pointer; }
 
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 18px 0 10px;
-        }
-
-        .section-head h2 {
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .section-action {
-            background: none;
-            border: none;
-            color: var(--accent-color);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .chip-row {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
-            scrollbar-width: none;
-        }
-
-        .chip-row::-webkit-scrollbar {
-            display: none;
-        }
-
+        .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
+        .chip-row::-webkit-scrollbar { display: none; }
         .chip {
             white-space: nowrap;
             padding: 6px 12px;
@@ -232,150 +152,330 @@
             font-weight: 500;
             cursor: pointer;
         }
+        .chip.active { background-color: var(--accent-color); color: var(--accent-text); border-color: var(--accent-color); }
 
-        .chip.active {
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            border-color: var(--accent-color);
-        }
-
-        /* Yangiliklar */
-        .news-item {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-            cursor: pointer;
-        }
-
+        .news-item { padding: 12px 0; border-bottom: 1px solid var(--border-color); cursor: pointer; }
         .news-item:first-child { padding-top: 0; }
         .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .news-title { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+        .news-meta { font-size: 11px; color: var(--hint-color); display: flex; justify-content: space-between; }
 
-        .news-title {
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 4px;
-        }
-
-        .news-meta {
-            font-size: 11px;
-            color: var(--hint-color);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        /* Natijalar portallari */
-        .portal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
+        .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .portal-card {
             background-color: var(--secondary-bg);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
             padding: 12px;
             cursor: pointer;
+        }
+        .portal-card:active { transform: scale(0.98); }
+        .portal-tag { font-size: 11px; font-weight: 600; color: var(--accent-color); margin-bottom: 4px; }
+        .portal-card h4 { font-size: 14px; margin-bottom: 4px; }
+
+        .lex-search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .law-card { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .law-card:first-child { padding-top: 0; }
+        .law-card:last-child { border-bottom: none; padding-bottom: 0; }
+        .law-card h4 { font-size: 14px; margin-bottom: 4px; }
+        .law-link { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--accent-color); background: none; border: none; padding: 0; cursor: pointer; }
+
+        /* 2. TESTLAR BO'LIMI (YANGILANGAN) */
+        .test-hub-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .hub-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
             transition: transform 0.1s;
         }
 
-        .portal-card:active {
-            transform: scale(0.98);
-        }
+        .hub-card:active { transform: scale(0.985); }
 
-        .portal-tag {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--accent-color);
-            margin-bottom: 4px;
-        }
-
-        .portal-card h4 {
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        /* Huquqiy savodxonlik */
-        .lex-search-row {
+        .hub-left { display: flex; align-items: center; gap: 12px; }
+        .hub-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(36, 129, 204, 0.12);
             display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
         }
 
-        .law-card {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
+        .hub-card h3 { font-size: 15px; margin-bottom: 3px; }
+        .hub-arrow { color: var(--hint-color); font-size: 18px; font-weight: 700; }
+
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
-        .law-card:first-child { padding-top: 0; }
-        .law-card:last-child { border-bottom: none; padding-bottom: 0; }
-
-        .law-card h4 {
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .law-link {
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 12px;
+        .back-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--accent-color);
-            background: none;
-            border: none;
-            padding: 0;
             cursor: pointer;
         }
 
-        /* 2. TESTLAR BO'LIMI */
-        .test-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
         }
 
-        .test-info h3 {
-            font-size: 16px;
-            margin-bottom: 4px;
+        .subject-tile {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
         }
 
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            background-color: rgba(36, 129, 204, 0.12);
-            color: var(--accent-color);
-        }
+        .subject-tile:active { transform: scale(0.97); }
+        .subject-tile .tile-icon { font-size: 28px; margin-bottom: 6px; }
+        .subject-tile h4 { font-size: 14px; margin-bottom: 4px; }
 
-        .quiz-option {
+        .form-label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+        .form-select {
             width: 100%;
-            text-align: left;
-            padding: 12px 14px;
-            margin-top: 8px;
+            padding: 11px 12px;
             border-radius: 12px;
             border: 1px solid var(--border-color);
             background-color: var(--bg-color);
             color: var(--text-color);
             font-size: 14px;
+            outline: none;
+        }
+
+        /* IMTIHON JARAYONI OYNASI */
+        .exam-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .timer-pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            background: rgba(36, 129, 204, 0.14);
+            color: var(--accent-color);
+        }
+
+        .timer-pill.low {
+            background: rgba(231, 76, 60, 0.16);
+            color: var(--danger);
+        }
+
+        .q-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            max-height: 116px;
+            overflow-y: auto;
+            padding: 4px 2px;
+        }
+
+        .q-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .quiz-option.correct {
-            background-color: #2ecc71;
+        .q-dot.answered {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border-color: var(--accent-color);
+        }
+
+        .q-dot.current {
+            border: 2.5px solid var(--text-color);
+            transform: scale(1.06);
+        }
+
+        .q-block-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 16px;
+            background: rgba(36, 129, 204, 0.12);
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .exam-option {
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.35;
+        }
+
+        .exam-option.selected {
+            border-color: var(--accent-color);
+            background-color: rgba(36, 129, 204, 0.14);
+            font-weight: 600;
+        }
+
+        .opt-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .exam-option.selected .opt-letter {
+            background: var(--accent-color);
             color: #fff;
-            border-color: #2ecc71;
+            border-color: var(--accent-color);
         }
 
-        .quiz-option.wrong {
-            background-color: #e74c3c;
+        .exam-nav-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        /* NATIJA VA TAHLIL OYNASI */
+        .congrats-card {
+            text-align: center;
+            padding: 20px 16px;
+            background: linear-gradient(135deg, #2481cc, #34a853);
             color: #fff;
-            border-color: #e74c3c;
+            border: none;
         }
 
-        /* 3. AI YORDAMI BO'LIMI */
+        .congrats-card.mid { background: linear-gradient(135deg, #2481cc, #6c5ce7); }
+        .congrats-card.low { background: linear-gradient(135deg, #e67e22, #e74c3c); }
+
+        .congrats-emoji { font-size: 46px; margin-bottom: 6px; }
+        .congrats-percent { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 6px 0; }
+
+        .result-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .res-stat {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 6px;
+            text-align: center;
+        }
+
+        .res-stat strong { display: block; font-size: 20px; margin-bottom: 2px; }
+        .res-stat.ok strong { color: var(--success); }
+        .res-stat.bad strong { color: var(--danger); }
+        .res-stat.skip strong { color: var(--warning); }
+
+        .official-badge-box {
+            background: rgba(36, 129, 204, 0.1);
+            border: 1.5px solid var(--accent-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .review-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .review-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tag-ok { color: var(--success); }
+        .tag-bad { color: var(--danger); }
+        .tag-skip { color: var(--warning); }
+
+        .review-opt {
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-top: 6px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .review-opt.is-correct {
+            background: rgba(46, 204, 113, 0.16);
+            border-color: var(--success);
+            font-weight: 600;
+        }
+
+        .review-opt.is-wrong {
+            background: rgba(231, 76, 60, 0.16);
+            border-color: var(--danger);
+            font-weight: 600;
+        }
+
+        /* 3. AI YORDAMI */
         .chat-box {
             display: flex;
             flex-direction: column;
@@ -390,32 +490,10 @@
             margin-bottom: 12px;
         }
 
-        .msg {
-            max-width: 82%;
-            padding: 10px 14px;
-            border-radius: 14px;
-            font-size: 14px;
-            line-height: 1.45;
-        }
-
-        .msg.ai {
-            align-self: flex-start;
-            background-color: var(--bg-color);
-            border-bottom-left-radius: 4px;
-        }
-
-        .msg.user {
-            align-self: flex-end;
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            border-bottom-right-radius: 4px;
-        }
-
-        .chat-input-row {
-            display: flex;
-            gap: 8px;
-        }
-
+        .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+        .msg.ai { align-self: flex-start; background-color: var(--bg-color); border-bottom-left-radius: 4px; }
+        .msg.user { align-self: flex-end; background-color: var(--accent-color); color: var(--accent-text); border-bottom-right-radius: 4px; }
+        .chat-input-row { display: flex; gap: 8px; }
         .chat-input {
             flex: 1;
             padding: 11px 14px;
@@ -426,91 +504,30 @@
             font-size: 14px;
             outline: none;
         }
+        .chat-send { width: auto; padding: 0 16px; }
 
-        .chat-send {
-            width: auto;
-            padding: 0 16px;
-        }
+        /* 4. REYTING */
+        .rank-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .rank-row:last-child { border-bottom: none; }
+        .rank-left { display: flex; align-items: center; gap: 12px; }
+        .rank-num { width: 28px; text-align: center; font-weight: 700; font-size: 16px; }
+        .rank-score { font-weight: 700; color: var(--accent-color); }
 
-        /* 4. REYTING BO'LIMI */
-        .rank-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .rank-row:last-child {
-            border-bottom: none;
-        }
-
-        .rank-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .rank-num {
-            width: 28px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        .rank-score {
-            font-weight: 700;
-            color: var(--accent-color);
-        }
-
-        /* 5. PROFIL BO'LIMI */
-        .profile-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 20px 16px;
-        }
-
+        /* 5. PROFIL */
+        .profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 16px; }
         .avatar {
-            width: 76px;
-            height: 76px;
-            border-radius: 50%;
-            background-color: var(--accent-color);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            overflow: hidden;
+            width: 76px; height: 76px; border-radius: 50%; background-color: var(--accent-color); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700;
+            margin-bottom: 12px; overflow: hidden;
         }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 14px; }
+        .profile-row:last-child { border-bottom: none; }
 
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .profile-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 14px;
-        }
-
-        .profile-row:last-child {
-            border-bottom: none;
-        }
-
-        /* PASTKI NAVIGATSIYA PANELI */
+        /* PASTKI NAVIGATSIYA */
         .bottom-nav {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: 0; left: 0; right: 0;
             background-color: var(--secondary-bg);
             border-top: 1px solid var(--border-color);
             display: flex;
@@ -520,35 +537,12 @@
         }
 
         .nav-btn {
-            background: none;
-            border: none;
-            color: var(--hint-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            font-weight: 500;
-            cursor: pointer;
-            flex: 1;
-            padding: 4px 0;
-            transition: color 0.15s;
+            background: none; border: none; color: var(--hint-color);
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            font-size: 11px; font-weight: 500; cursor: pointer; flex: 1; padding: 4px 0;
         }
-
-        .nav-btn svg {
-            width: 22px;
-            height: 22px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .nav-btn.active {
-            color: var(--accent-color);
-            font-weight: 700;
-        }
+        .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .nav-btn.active { color: var(--accent-color); font-weight: 700; }
     </style>
 </head>
 <body>
@@ -557,8 +551,6 @@
 
         <!-- 1. ASOSIY OYNASI -->
         <section id="page-home" class="page active">
-
-            <!-- ENG YUQORI PANEL: Chapda Sana/Vaqt, O'ngda Ob-havo -->
             <div class="top-status-bar">
                 <div class="clock-box">
                     <div class="clock-time" id="live-time">--:--:--</div>
@@ -591,7 +583,6 @@
                 </div>
             </div>
 
-            <!-- Salomlashish va qisqa statistika -->
             <div class="card compact-welcome">
                 <div>
                     <div style="font-size: 15px; font-weight: 700;">Salom, <span id="home-user-name">Foydalanuvchi</span>!</div>
@@ -603,7 +594,6 @@
                 </div>
             </div>
 
-            <!-- RUKN 1: YANGILIKLAR -->
             <div class="section-head">
                 <h2>📰 Yangiliklar</h2>
                 <button class="section-action" onclick="loadEducationNews(true)">Yangilash ↻</button>
@@ -612,7 +602,6 @@
                 <div class="muted">Ta’limga oid eng so‘nggi yangiliklar yuklanmoqda...</div>
             </div>
 
-            <!-- RUKN 2: NATIJALAR -->
             <div class="section-head">
                 <h2>🏆 Natijalar</h2>
                 <span class="muted">Rasmiy portallar</span>
@@ -650,17 +639,14 @@
                 </div>
             </div>
 
-            <!-- RUKN 3: HUQUQIY SAVODXONLIK (LEX.UZ) -->
             <div class="section-head">
                 <h2>⚖️ Huquqiy savodxonlik</h2>
                 <button class="section-action" onclick="openExternalLink('https://lex.uz/uz/')">Lex.uz ↗</button>
             </div>
-
             <div class="lex-search-row">
                 <input type="text" id="lex-search-input" class="chat-input" placeholder="Qonun, qaror yoki modda izlash..." onkeypress="if(event.key==='Enter') searchLexUz()">
                 <button class="btn chat-send" onclick="searchLexUz()">Izlash</button>
             </div>
-
             <div class="chip-row" id="law-filters">
                 <button class="chip active" onclick="filterLaws('barchasi', this)">Barchasi</button>
                 <button class="chip" onclick="filterLaws('oquvchi', this)">O‘quvchi</button>
@@ -668,49 +654,131 @@
                 <button class="chip" onclick="filterLaws('talaba', this)">Talaba</button>
                 <button class="chip" onclick="filterLaws('oqituvchi', this)">O‘qituvchi</button>
             </div>
-
             <div class="card" id="laws-container"></div>
-
         </section>
 
-        <!-- 2. TESTLAR OYNASI -->
+        <!-- 2. TESTLAR OYNASI (7 TA BO'LIM + REAL IMTIHON TIZIMI) -->
         <section id="page-tests" class="page">
-            <h1 class="page-title">Testlar</h1>
-
-            <div id="test-list">
-                <div class="card test-item">
-                    <div class="test-info">
-                        <h3>Ona tili va adabiyot</h3>
-                        <span class="muted">3 ta namuna savol</span>
+            <!-- Bosh menyu (7 ta bo'lim) -->
+            <div id="tests-hub-view">
+                <h1 class="page-title">Testlar</h1>
+                <div class="test-hub-grid">
+                    <div class="hub-card" onclick="openTestSubView('school')">
+                        <div class="hub-left">
+                            <div class="hub-icon">📚</div>
+                            <div>
+                                <h3>Umumta’lim fanlari</h3>
+                                <div class="muted">10 ta maktab fani • 10 savol • 10 daqiqa</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
                     </div>
-                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('adabiyot')">Boshlash</button>
-                </div>
 
-                <div class="card test-item">
-                    <div class="test-info">
-                        <h3>Tarix</h3>
-                        <span class="muted">2 ta namuna savol</span>
+                    <div class="hub-card" onclick="openTestSubView('languages')">
+                        <div class="hub-left">
+                            <div class="hub-icon">🌐</div>
+                            <div>
+                                <h3>Chet tillari</h3>
+                                <div class="muted">10 ta xorijiy til • 10 savol • 10 daqiqa</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
                     </div>
-                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('tarix')">Boshlash</button>
-                </div>
 
-                <div class="card test-item">
-                    <div class="test-info">
-                        <h3>Umumiy bilimdonlik</h3>
-                        <span class="muted">2 ta namuna savol</span>
+                    <div class="hub-card" onclick="startSimpleExam('Pedagogik mahorat', TESTS_DB.pedMahorat, 10, 'Ped mahorat')">
+                        <div class="hub-left">
+                            <div class="hub-icon">🎓</div>
+                            <div>
+                                <h3>Ped mahorat</h3>
+                                <div class="muted">Pedagogik metodika • 10 savol • 10 daqiqa</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
                     </div>
-                    <button class="btn" style="width: auto; padding: 8px 16px;" onclick="startQuiz('umumiy')">Boshlash</button>
+
+                    <div class="hub-card" onclick="startSimpleExam('Kasb standarti', TESTS_DB.kasbStandarti, 10, 'Kasb standarti')">
+                        <div class="hub-left">
+                            <div class="hub-icon">📋</div>
+                            <div>
+                                <h3>Kasb standarti</h3>
+                                <div class="muted">Pedagog maqomi va me’yorlar • 10 savol • 10 daqiqa</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
+                    </div>
+
+                    <div class="hub-card" onclick="openTestSubView('dtm-setup')">
+                        <div class="hub-left">
+                            <div class="hub-icon">🏛️</div>
+                            <div>
+                                <h3>DTM imtihoni</h3>
+                                <div class="muted">3 majburiy + 2 asosiy fan • 189 ball • 3 soat</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
+                    </div>
+
+                    <div class="hub-card" onclick="openTestSubView('cert-setup')">
+                        <div class="hub-left">
+                            <div class="hub-icon">📜</div>
+                            <div>
+                                <h3>Milliy sertifikat imtihoni</h3>
+                                <div class="muted">Yopiq + ochiq topshiriqlar • A+–C • 3 soat</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
+                    </div>
+
+                    <div class="hub-card" onclick="openTestSubView('toifa-setup')">
+                        <div class="hub-left">
+                            <div class="hub-icon">🏅</div>
+                            <div>
+                                <h3>Toifa imtihoni (Attestatsiya)</h3>
+                                <div class="muted">Fan + Kasb standarti + Ped mahorat • 100 ball • 90 daq</div>
+                            </div>
+                        </div>
+                        <span class="hub-arrow">›</span>
+                    </div>
                 </div>
             </div>
 
-            <div id="quiz-box" class="card" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span class="badge" id="quiz-progress">1 / 3</span>
-                    <button onclick="closeQuiz()" style="background:none; border:none; color:var(--hint-color); font-size:14px; cursor:pointer;">Yopish ✕</button>
+            <!-- Ichki oyna: Umumta'lim fanlari / Chet tillari / Imtihon sozlamalari -->
+            <div id="tests-sub-view" style="display: none;"></div>
+
+            <!-- Imtihon yechish oynasi -->
+            <div id="tests-exam-view" style="display: none;">
+                <div class="exam-top-bar">
+                    <button class="back-btn" onclick="confirmExitExam()">✕ Chiqish</button>
+                    <div id="exam-title-short" style="font-weight: 700; font-size: 14px; text-align: center; flex: 1;"></div>
+                    <div class="timer-pill" id="exam-timer">10:00</div>
                 </div>
-                <h3 id="quiz-question" style="margin-bottom: 12px; line-height: 1.4;"></h3>
-                <div id="quiz-options"></div>
+
+                <!-- Savollar palitrasi (istalgan savolga o'tish) -->
+                <div class="card" style="padding: 10px 12px;">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                        <span class="muted">Savollar (istalganiga o‘ting)</span>
+                        <span id="exam-answered-count" style="font-weight:700; color:var(--accent-color);">0 / 10</span>
+                    </div>
+                    <div class="q-palette" id="q-palette"></div>
+                </div>
+
+                <!-- Joriy savol kartasi -->
+                <div class="card" id="exam-question-card">
+                    <div class="q-block-badge" id="q-block-label">Bo‘lim</div>
+                    <h3 id="q-text" style="font-size: 16px; line-height: 1.45; margin-bottom: 12px;"></h3>
+                    <div id="q-interaction-area"></div>
+
+                    <div class="exam-nav-row">
+                        <button class="btn btn-outline" id="btn-prev-q" onclick="moveQuestion(-1)">← Oldingi</button>
+                        <button class="btn" id="btn-next-q" onclick="moveQuestion(1)">Keyingi →</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="confirmFinishExam()">✅ Testni yakunlash</button>
             </div>
+
+            <!-- Natija va tahlil oynasi -->
+            <div id="tests-result-view" style="display: none;"></div>
         </section>
 
         <!-- 3. AI YORDAMI OYNASI -->
@@ -728,45 +796,21 @@
         <!-- 4. REYTING OYNASI -->
         <section id="page-rating" class="page">
             <h1 class="page-title">Reyting</h1>
-            <div class="card" id="leaderboard-list">
+            <div class="card">
                 <div class="rank-row">
-                    <div class="rank-left">
-                        <span class="rank-num">🥇</span>
-                        <div>
-                            <div style="font-weight: 600;">Azizbek R.</div>
-                            <div class="muted">24 ta test</div>
-                        </div>
-                    </div>
+                    <div class="rank-left"><span class="rank-num">🥇</span><div><div style="font-weight:600;">Azizbek R.</div><div class="muted">24 ta test</div></div></div>
                     <div class="rank-score">480 ball</div>
                 </div>
                 <div class="rank-row">
-                    <div class="rank-left">
-                        <span class="rank-num">🥈</span>
-                        <div>
-                            <div style="font-weight: 600;">Malika T.</div>
-                            <div class="muted">21 ta test</div>
-                        </div>
-                    </div>
+                    <div class="rank-left"><span class="rank-num">🥈</span><div><div style="font-weight:600;">Malika T.</div><div class="muted">21 ta test</div></div></div>
                     <div class="rank-score">420 ball</div>
                 </div>
                 <div class="rank-row">
-                    <div class="rank-left">
-                        <span class="rank-num">🥉</span>
-                        <div>
-                            <div style="font-weight: 600;">Jasur M.</div>
-                            <div class="muted">18 ta test</div>
-                        </div>
-                    </div>
+                    <div class="rank-left"><span class="rank-num">🥉</span><div><div style="font-weight:600;">Jasur M.</div><div class="muted">18 ta test</div></div></div>
                     <div class="rank-score">360 ball</div>
                 </div>
                 <div class="rank-row" style="background-color: rgba(36, 129, 204, 0.08); margin: 8px -16px -14px; padding: 12px 16px; border-radius: 0 0 16px 16px;">
-                    <div class="rank-left">
-                        <span class="rank-num">—</span>
-                        <div>
-                            <div style="font-weight: 700;" id="rating-user-name">Siz</div>
-                            <div class="muted">Shaxsiy natija</div>
-                        </div>
-                    </div>
+                    <div class="rank-left"><span class="rank-num">—</span><div><div style="font-weight:700;" id="rating-user-name">Siz</div><div class="muted">Shaxsiy natija</div></div></div>
                     <div class="rank-score" id="rating-user-score">0 ball</div>
                 </div>
             </div>
@@ -780,49 +824,34 @@
                 <h2 id="profile-name">Foydalanuvchi</h2>
                 <div class="muted" id="profile-username">@username</div>
             </div>
-
             <div class="card">
-                <div class="profile-row">
-                    <span class="muted">Telegram ID</span>
-                    <strong id="profile-id">Aniqlanmadi</strong>
-                </div>
-                <div class="profile-row">
-                    <span class="muted">To‘plangan ball</span>
-                    <strong id="profile-score">0 ball</strong>
-                </div>
-                <div class="profile-row">
-                    <span class="muted">Yechilgan testlar</span>
-                    <strong id="profile-tests">0 ta</strong>
-                </div>
+                <div class="profile-row"><span class="muted">Telegram ID</span><strong id="profile-id">Aniqlanmadi</strong></div>
+                <div class="profile-row"><span class="muted">To‘plangan ball</span><strong id="profile-score">0 ball</strong></div>
+                <div class="profile-row"><span class="muted">Yechilgan testlar</span><strong id="profile-tests">0 ta</strong></div>
             </div>
-
             <button class="btn btn-outline" onclick="resetProgress()">Natijalarni nolga tushirish</button>
         </section>
 
     </div>
 
-    <!-- PASTKI NAVIGATSIYA TUGMALARI -->
+    <!-- PASTKI NAVIGATSIYA -->
     <nav class="bottom-nav">
         <button class="nav-btn active" data-page="home" onclick="switchPage('home')">
             <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             <span>Asosiy</span>
         </button>
-
         <button class="nav-btn" data-page="tests" onclick="switchPage('tests')">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             <span>Testlar</span>
         </button>
-
         <button class="nav-btn" data-page="ai" onclick="switchPage('ai')">
             <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"></path><circle cx="12" cy="11" r="1"></circle></svg>
             <span>AI yordami</span>
         </button>
-
         <button class="nav-btn" data-page="rating" onclick="switchPage('rating')">
             <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
             <span>Reyting</span>
         </button>
-
         <button class="nav-btn" data-page="profile" onclick="switchPage('profile')">
             <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             <span>Profil</span>
@@ -830,49 +859,37 @@
     </nav>
 
     <script>
-        // Telegram WebApp ni ishga tushirish
         const tg = window.Telegram ? window.Telegram.WebApp : null;
-        if (tg) {
-            tg.ready();
-            tg.expand();
-        }
+        if (tg) { tg.ready(); tg.expand(); }
 
         function openExternalLink(url) {
-            if (tg && tg.openLink) {
-                tg.openLink(url);
-            } else {
-                window.open(url, '_blank');
-            }
+            if (tg && tg.openLink) tg.openLink(url);
+            else window.open(url, '_blank');
         }
 
-        // Foydalanuvchi holati
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
         let userScore = parseInt(localStorage.getItem('app_score') || '0', 10);
         let solvedTests = parseInt(localStorage.getItem('app_tests') || '0', 10);
 
         function loadUserProfile() {
-            let fullName = "Foydalanuvchi";
-            let username = "@mehmon";
-            let userId = "Telegramdan kirilmagan";
-
+            let fullName = "Foydalanuvchi", username = "@mehmon", userId = "Telegramdan kirilmagan";
             if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
                 const u = tg.initDataUnsafe.user;
                 fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
                 username = u.username ? '@' + u.username : "Username yo'q";
                 userId = u.id;
-
-                if (u.photo_url) {
-                    document.getElementById('profile-avatar').innerHTML = `<img src="${u.photo_url}" alt="Avatar">`;
-                } else {
-                    document.getElementById('profile-avatar').textContent = fullName.charAt(0).toUpperCase();
-                }
+                document.getElementById('profile-avatar').innerHTML = u.photo_url
+                    ? `<img src="${u.photo_url}" alt="Avatar">`
+                    : fullName.charAt(0).toUpperCase();
             }
-
             document.getElementById('home-user-name').textContent = fullName;
             document.getElementById('profile-name').textContent = fullName;
             document.getElementById('profile-username').textContent = username;
             document.getElementById('profile-id').textContent = userId;
             document.getElementById('rating-user-name').textContent = fullName + " (Siz)";
-
             updateStatsUI();
         }
 
@@ -884,398 +901,727 @@
             document.getElementById('profile-tests').textContent = solvedTests + " ta";
         }
 
-        // Bo'limlar o'rtasida o'tish
         function switchPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
             document.getElementById('page-' + pageId).classList.add('active');
             document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (tg && tg.HapticFeedback) {
-                tg.HapticFeedback.impactOccurred('light');
-            }
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
         }
 
-        // === 1. ANIQ SANA VA VAQT (Toshkent vaqti) ===
-        const uzMonths = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
-        const uzDaysMap = {
-            Sun: 'Yakshanba', Mon: 'Dushanba', Tue: 'Seshanba',
-            Wed: 'Chorshanba', Thu: 'Payshanba', Fri: 'Juma', Sat: 'Shanba'
-        };
+        // === ASOSIY OYNA: SOAT, OB-HAVO, YANGILIKLAR, LEX.UZ ===
+        const uzMonths = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+        const uzDaysMap = { Sun:'Yakshanba', Mon:'Dushanba', Tue:'Seshanba', Wed:'Chorshanba', Thu:'Payshanba', Fri:'Juma', Sat:'Shanba' };
 
         function updateClock() {
-            const now = new Date();
             const parts = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Tashkent',
-                year: 'numeric',
-                month: 'numeric',
-                day: 'numeric',
-                weekday: 'short',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            }).formatToParts(now);
-
-            const get = type => (parts.find(p => p.type === type) || {}).value || '';
-            const monthIdx = parseInt(get('month'), 10) - 1;
+                timeZone: 'Asia/Tashkent', year:'numeric', month:'numeric', day:'numeric',
+                weekday:'short', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+            }).formatToParts(new Date());
+            const get = t => (parts.find(p => p.type === t) || {}).value || '';
             const hh = get('hour') === '24' ? '00' : get('hour');
-
             document.getElementById('live-time').textContent = `${hh}:${get('minute')}:${get('second')}`;
-            document.getElementById('live-date').textContent =
-                `${parseInt(get('day'), 10)}-${uzMonths[monthIdx]}, ${get('year')} • ${uzDaysMap[get('weekday')] || ''}`;
+            document.getElementById('live-date').textContent = `${parseInt(get('day'),10)}-${uzMonths[parseInt(get('month'),10)-1]}, ${get('year')} • ${uzDaysMap[get('weekday')]||''}`;
         }
 
-        // === 2. AVTOMATIK OB-HAVO (Open-Meteo API) ===
         const uzCities = {
-            toshkent:  { lat: 41.2995, lon: 69.2401 },
-            samarqand: { lat: 39.6542, lon: 66.9597 },
-            andijon:   { lat: 40.7821, lon: 72.3442 },
-            fargona:   { lat: 40.3842, lon: 71.7843 },
-            namangan:  { lat: 40.9983, lon: 71.6726 },
-            buxoro:    { lat: 39.7747, lon: 64.4286 },
-            qarshi:    { lat: 38.8606, lon: 65.7891 },
-            termiz:    { lat: 37.2242, lon: 67.2783 },
-            urganch:   { lat: 41.5500, lon: 60.6333 },
-            nukus:     { lat: 42.4531, lon: 59.6103 },
-            jizzax:    { lat: 40.1158, lon: 67.8422 },
-            navoiy:    { lat: 40.0844, lon: 65.3792 },
-            guliston:  { lat: 40.4897, lon: 68.7842 }
+            toshkent:{lat:41.2995,lon:69.2401}, samarqand:{lat:39.6542,lon:66.9597}, andijon:{lat:40.7821,lon:72.3442},
+            fargona:{lat:40.3842,lon:71.7843}, namangan:{lat:40.9983,lon:71.6726}, buxoro:{lat:39.7747,lon:64.4286},
+            qarshi:{lat:38.8606,lon:65.7891}, termiz:{lat:37.2242,lon:67.2783}, urganch:{lat:41.5500,lon:60.6333},
+            nukus:{lat:42.4531,lon:59.6103}, jizzax:{lat:40.1158,lon:67.8422}, navoiy:{lat:40.0844,lon:65.3792}, guliston:{lat:40.4897,lon:68.7842}
         };
 
-        function decodeWeather(code) {
-            if (code === 0) return { icon: '☀️', text: 'Ochiq havo' };
-            if ([1, 2, 3].includes(code)) return { icon: '⛅', text: 'Bulutli' };
-            if ([45, 48].includes(code)) return { icon: '🌫️', text: 'Tuman' };
-            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: '🌧️', text: 'Yomg‘ir' };
-            if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: 'Qor' };
-            if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: 'Momaqaldiroq' };
-            return { icon: '🌤️', text: 'O‘zgaruvchan' };
+        function decodeWeather(c) {
+            if (c===0) return {icon:'☀️', text:'Ochiq havo'};
+            if ([1,2,3].includes(c)) return {icon:'⛅', text:'Bulutli'};
+            if ([45,48].includes(c)) return {icon:'🌫️', text:'Tuman'};
+            if ([51,53,55,61,63,65,80,81,82].includes(c)) return {icon:'🌧️', text:'Yomg‘ir'};
+            if ([71,73,75,77,85,86].includes(c)) return {icon:'❄️', text:'Qor'};
+            if ([95,96,99].includes(c)) return {icon:'⛈️', text:'Momaqaldiroq'};
+            return {icon:'🌤️', text:'O‘zgaruvchan'};
         }
 
         async function fetchWeather(lat, lon) {
-            const tempEl = document.getElementById('weather-temp');
-            const iconEl = document.getElementById('weather-icon');
-            const descEl = document.getElementById('weather-desc');
             try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Asia%2FTashkent`;
-                const res = await fetch(url);
+                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=Asia%2FTashkent`);
                 const data = await res.json();
-                const temp = Math.round(data.current.temperature_2m);
+                const t = Math.round(data.current.temperature_2m);
                 const info = decodeWeather(data.current.weather_code);
-                tempEl.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
-                iconEl.textContent = info.icon;
-                descEl.textContent = info.text;
-            } catch (e) {
-                descEl.textContent = 'Internet xatosi';
-            }
+                document.getElementById('weather-temp').textContent = `${t>0?'+':''}${t}°C`;
+                document.getElementById('weather-icon').textContent = info.icon;
+                document.getElementById('weather-desc').textContent = info.text;
+            } catch { document.getElementById('weather-desc').textContent = 'Internet xatosi'; }
         }
 
-        function changeCity(cityKey) {
-            localStorage.setItem('app_city', cityKey);
-            const c = uzCities[cityKey] || uzCities.toshkent;
+        function changeCity(key) {
+            localStorage.setItem('app_city', key);
+            const c = uzCities[key] || uzCities.toshkent;
             fetchWeather(c.lat, c.lon);
         }
 
         function detectWeatherByGPS() {
-            if (!navigator.geolocation) {
-                alert("Qurilmangizda GPS qo‘llab-quvvatlanmaydi.");
-                return;
-            }
+            if (!navigator.geolocation) return alert("GPS qo‘llab-quvvatlanmaydi.");
             document.getElementById('weather-desc').textContent = 'GPS aniqlanmoqda...';
             navigator.geolocation.getCurrentPosition(
-                pos => fetchWeather(pos.coords.latitude, pos.coords.longitude),
-                () => {
-                    document.getElementById('weather-desc').textContent = 'GPS ruxsati yo‘q';
-                    changeCity(document.getElementById('city-select').value);
-                }
+                p => fetchWeather(p.coords.latitude, p.coords.longitude),
+                () => { document.getElementById('weather-desc').textContent = 'GPS ruxsati yo‘q'; changeCity(document.getElementById('city-select').value); }
             );
         }
 
-        // === 3. YANGILIKLAR INTEGRATSIYASI (RSS orqali jonli) ===
-        async function loadEducationNews(force = false) {
-            const container = document.getElementById('news-container');
-            if (force) container.innerHTML = '<div class="muted">Yangilanmoqda...</div>';
-
-            const currentYear = new Date().getFullYear();
-            const gNewsRss = encodeURIComponent("https://news.google.com/rss/search?q=ta'lim+OR+maktab+OR+abituriyent+OR+talaba+OR+o'qituvchi+O'zbekiston&hl=uz&gl=UZ&ceid=UZ:uz");
-            const kunRss = encodeURIComponent("https://kun.uz/news/rss");
-
+        async function loadEducationNews(force=false) {
+            const box = document.getElementById('news-container');
+            if (force) box.innerHTML = '<div class="muted">Yangilanmoqda...</div>';
+            const yr = new Date().getFullYear();
+            const rss1 = encodeURIComponent("https://news.google.com/rss/search?q=ta'lim+OR+maktab+OR+abituriyent+OR+talaba+OR+o'qituvchi+O'zbekiston&hl=uz&gl=UZ&ceid=UZ:uz");
+            const rss2 = encodeURIComponent("https://kun.uz/news/rss");
             let items = [];
             try {
-                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${gNewsRss}`);
-                const data = await res.json();
-                if (data.status === 'ok' && data.items && data.items.length) {
-                    items = data.items.filter(i => new Date(i.pubDate).getFullYear() >= currentYear).slice(0, 5);
-                }
-            } catch (e) {}
-
+                const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rss1}`)).json();
+                if (d.status==='ok' && d.items) items = d.items.filter(i => new Date(i.pubDate).getFullYear() >= yr).slice(0,5);
+            } catch {}
             if (!items.length) {
                 try {
-                    const res2 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${kunRss}`);
-                    const data2 = await res2.json();
-                    if (data2.status === 'ok' && data2.items) {
-                        const keywords = /ta['‘’]lim|maktab|talaba|abituriyent|o['‘’]qituvchi|pedagog|otm|universitet|imtihon|attestatsiya|grant|kontrakt|uzbmb/i;
-                        const filtered = data2.items.filter(i => keywords.test(i.title + ' ' + i.description));
-                        items = (filtered.length ? filtered : data2.items).slice(0, 5);
+                    const d2 = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rss2}`)).json();
+                    if (d2.status==='ok' && d2.items) {
+                        const rx = /ta['‘’]lim|maktab|talaba|abituriyent|o['‘’]qituvchi|pedagog|otm|universitet|imtihon|attestatsiya|grant|uzbmb/i;
+                        const f = d2.items.filter(i => rx.test(i.title + ' ' + i.description));
+                        items = (f.length ? f : d2.items).slice(0,5);
                     }
-                } catch (e) {}
+                } catch {}
             }
-
             if (!items.length) {
-                container.innerHTML = `
-                    <div class="muted" style="margin-bottom: 10px;">Yangiliklarni avtomatik yuklab bo‘lmadi. Rasmiy manbalardan ko‘ring:</div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                box.innerHTML = `<div class="muted" style="margin-bottom:8px;">Yangiliklarni rasmiy manbalardan ko‘ring:</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="chip" onclick="openExternalLink('https://uzedu.uz/uz/news')">Maktab vazirligi ↗</button>
                         <button class="chip" onclick="openExternalLink('https://edu.uz/uz/news')">Oliy ta’lim vazirligi ↗</button>
-                        <button class="chip" onclick="openExternalLink('https://uzbmb.uz/news')">UZBMB yangiliklari ↗</button>
+                        <button class="chip" onclick="openExternalLink('https://uzbmb.uz/news')">UZBMB ↗</button>
                     </div>`;
                 return;
             }
-
-            container.innerHTML = '';
+            box.innerHTML = '';
             items.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'news-item';
                 div.onclick = () => openExternalLink(item.link);
-
-                const titleEl = document.createElement('div');
-                titleEl.className = 'news-title';
-                titleEl.textContent = item.title;
-
                 const d = new Date(item.pubDate);
-                const dateStr = isNaN(d) ? '' : `${d.getDate()}-${uzMonths[d.getMonth()]}, ${d.getFullYear()}`;
-
-                const metaEl = document.createElement('div');
-                metaEl.className = 'news-meta';
-                metaEl.innerHTML = `<span>${dateStr}</span><span style="color:var(--accent-color);">O‘qish ↗</span>`;
-
-                div.appendChild(titleEl);
-                div.appendChild(metaEl);
-                container.appendChild(div);
+                const ds = isNaN(d) ? '' : `${d.getDate()}-${uzMonths[d.getMonth()]}, ${d.getFullYear()}`;
+                div.innerHTML = `<div class="news-title">${escapeHtml(item.title)}</div><div class="news-meta"><span>${ds}</span><span style="color:var(--accent-color);">O‘qish ↗</span></div>`;
+                box.appendChild(div);
             });
         }
 
-        // === 4. HUQUQIY SAVODXONLIK (LEX.UZ BAZASI) ===
         const legalDocs = [
-            {
-                roles: ['oquvchi', 'abituriyent', 'talaba', 'oqituvchi'],
-                badge: 'Konstitutsiya • 50–52-moddalar',
-                title: 'Ta’lim olish huquqi va o‘qituvchi maqomi kafolati',
-                desc: 'Bepul umumiy o‘rta ta’lim, davlat granti asosida oliy ta’lim olish huquqi hamda o‘qituvchining sha’ni va qadr-qimmati davlat himoyasida ekani.',
-                query: 'Ozbekiston Respublikasi Konstitutsiyasi 50 52 modda talim oqituvchi'
-            },
-            {
-                roles: ['oquvchi', 'talaba', 'oqituvchi'],
-                badge: 'Qonun • O‘RQ-637',
-                title: '“Ta’lim to‘g‘risida”gi Qonun',
-                desc: 'Ta’lim turlari, o‘quvchi va talabalarning huquq va majburiyatlari, ta’lim muassasalari faoliyatining asosiy qoidalari.',
-                query: 'Talim togrisida qonun ORQ-637'
-            },
-            {
-                roles: ['oqituvchi'],
-                badge: 'Qonun • O‘RQ-901',
-                title: '“Pedagogning maqomi to‘g‘risida”gi Qonun',
-                desc: 'O‘qituvchini kasbiy faoliyatiga bog‘liq bo‘lmagan ishlarga va ortiqcha hisobotlarga jalb qilishni taqiqlash, huquqiy kafolatlar.',
-                query: 'Pedagogning maqomi togrisida qonun ORQ-901'
-            },
-            {
-                roles: ['oqituvchi'],
-                badge: 'Kodeks',
-                title: 'O‘zbekiston Respublikasi Mehnat kodeksi',
-                desc: 'Pedagog xodimlarning ish vaqti, uzaytirilgan mehnat ta’tili, o‘rindoshlik va ishga qabul qilish tartibi.',
-                query: 'Ozbekiston Respublikasi Mehnat kodeksi pedagog xodimlar'
-            },
-            {
-                roles: ['abituriyent', 'talaba'],
-                badge: 'Qaror va Nizomlar',
-                title: 'OTMga qabul, grant va imtiyozlar tartibi',
-                desc: 'Kirish test sinovlari, milliy va xalqaro sertifikatlar uchun ball berish, ta’lim krediti va kontrakt tartiblari.',
-                query: 'Oliy talim muassasalariga oqishga qabul qilish tartibi nizom'
-            },
-            {
-                roles: ['oquvchi'],
-                badge: 'Nizom',
-                title: 'Umumiy o‘rta ta’lim maktablari nizomi',
-                desc: 'O‘quvchilarning maktabga qabul qilinishi, ichki tartib qoidalari, sinfdan sinfga o‘tkazish va attestat berish tartibi.',
-                query: 'Umumiy orta talim togrisidagi nizom'
-            }
+            { roles:['oquvchi','abituriyent','talaba','oqituvchi'], badge:'Konstitutsiya • 50–52-moddalar', title:'Ta’lim olish huquqi va o‘qituvchi maqomi', desc:'Bepul umumiy o‘rta ta’lim, davlat granti asosida oliy ta’lim hamda o‘qituvchi sha’nining davlat himoyasi.', query:'Ozbekiston Respublikasi Konstitutsiyasi 50 52 modda talim oqituvchi' },
+            { roles:['oquvchi','talaba','oqituvchi'], badge:'Qonun • O‘RQ-637', title:'“Ta’lim to‘g‘risida”gi Qonun', desc:'Ta’lim turlari, o‘quvchi va talabalarning huquq va majburiyatlari.', query:'Talim togrisida qonun ORQ-637' },
+            { roles:['oqituvchi'], badge:'Qonun • O‘RQ-901', title:'“Pedagogning maqomi to‘g‘risida”gi Qonun', desc:'O‘qituvchini ortiqcha ish va hisobotlarga jalb etishni taqiqlash hamda huquqiy kafolatlar.', query:'Pedagogning maqomi togrisida qonun ORQ-901' },
+            { roles:['oqituvchi'], badge:'Kodeks', title:'Mehnat kodeksi (pedagoglar qismi)', desc:'Ish vaqti, uzaytirilgan mehnat ta’tili, o‘rindoshlik va ishga qabul tartibi.', query:'Ozbekiston Respublikasi Mehnat kodeksi pedagog xodimlar' },
+            { roles:['abituriyent','talaba'], badge:'Qaror va Nizomlar', title:'OTMga qabul, grant va imtiyozlar tartibi', desc:'Kirish testlari, milliy va xalqaro sertifikat imtiyozlari, ta’lim krediti.', query:'Oliy talim muassasalariga oqishga qabul qilish tartibi nizom' },
+            { roles:['oquvchi'], badge:'Nizom', title:'Umumiy o‘rta ta’lim maktablari nizomi', desc:'O‘quvchilarning qabul qilinishi, ichki tartib va attestat berish qoidalari.', query:'Umumiy orta talim togrisidagi nizom' }
         ];
 
-        function renderLaws(filter = 'barchasi') {
-            const container = document.getElementById('laws-container');
-            const list = filter === 'barchasi' ? legalDocs : legalDocs.filter(d => d.roles.includes(filter));
-            container.innerHTML = '';
-
-            list.forEach(doc => {
-                const div = document.createElement('div');
-                div.className = 'law-card';
-
-                const tag = document.createElement('div');
-                tag.className = 'portal-tag';
-                tag.textContent = doc.badge;
-
-                const title = document.createElement('h4');
-                title.textContent = doc.title;
-
-                const desc = document.createElement('div');
-                desc.className = 'muted';
-                desc.textContent = doc.desc;
-
-                const btn = document.createElement('button');
-                btn.className = 'law-link';
-                btn.textContent = 'Lex.uz da to‘liq o‘qish ↗';
-                btn.onclick = () => openExternalLink(`https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(doc.query)}`);
-
-                div.appendChild(tag);
-                div.appendChild(title);
-                div.appendChild(desc);
-                div.appendChild(btn);
-                container.appendChild(div);
-            });
+        function renderLaws(filter='barchasi') {
+            const box = document.getElementById('laws-container');
+            const list = filter==='barchasi' ? legalDocs : legalDocs.filter(d => d.roles.includes(filter));
+            box.innerHTML = list.map(doc => `
+                <div class="law-card">
+                    <div class="portal-tag">${doc.badge}</div>
+                    <h4>${doc.title}</h4>
+                    <div class="muted">${doc.desc}</div>
+                    <button class="law-link" onclick="openExternalLink('https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(doc.query)}')">Lex.uz da to‘liq o‘qish ↗</button>
+                </div>`).join('');
         }
 
-        function filterLaws(role, btnEl) {
+        function filterLaws(role, el) {
             document.querySelectorAll('#law-filters .chip').forEach(c => c.classList.remove('active'));
-            btnEl.classList.add('active');
+            el.classList.add('active');
             renderLaws(role);
         }
 
         function searchLexUz() {
             const q = document.getElementById('lex-search-input').value.trim();
-            if (!q) {
-                openExternalLink('https://lex.uz/uz/');
-                return;
+            openExternalLink(q ? `https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(q)}` : 'https://lex.uz/uz/');
+        }
+
+        // === 2. TESTLAR VA REAL IMTIHONLAR MOTORI ===
+        let examState = null;
+        let examTimerInterval = null;
+
+        function showTestView(viewId) {
+            ['tests-hub-view','tests-sub-view','tests-exam-view','tests-result-view'].forEach(id => {
+                document.getElementById(id).style.display = id === viewId ? 'block' : 'none';
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkDB() {
+            if (!window.TESTS_DB) {
+                alert("tests-data.js fayli topilmadi! GitHub repozitoriyangizga tests-data.js faylini ham joylang.");
+                return false;
             }
-            openExternalLink(`https://www.google.com/search?q=site:lex.uz+${encodeURIComponent(q)}`);
+            return true;
         }
 
-        // === 5. TESTLAR BAZASI ===
-        const quizzes = {
-            adabiyot: [
-                { q: "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?", options: ["3 ta", "5 ta", "7 ta"], answer: 1 },
-                { q: "«O‘tkan kunlar» romanining muallifi kim?", options: ["Abdulla Qodiriy", "Cho‘lpon", "Abdulla Qahhor"], answer: 0 },
-                { q: "O‘zbek tilida nechta unli tovush bor?", options: ["5 ta", "6 ta", "8 ta"], answer: 1 }
-            ],
-            tarix: [
-                { q: "Amir Temur qaysi yilda tug‘ilgan?", options: ["1336-yil", "1370-yil", "1405-yil"], answer: 0 },
-                { q: "O‘zbekiston mustaqilligi qachon e’lon qilingan?", options: ["1990-yil 20-iyun", "1991-yil 31-avgust", "1992-yil 8-dekabr"], answer: 1 }
-            ],
-            umumiy: [
-                { q: "Quyosh sistemasidagi eng katta sayyora qaysi?", options: ["Saturn", "Mars", "Yupiter"], answer: 2 },
-                { q: "Suvning kimyoviy formulasi qaysi?", options: ["CO2", "H2O", "O2"], answer: 1 }
-            ]
-        };
+        function openTestSubView(type) {
+            if (!checkDB()) return;
+            const sub = document.getElementById('tests-sub-view');
 
-        let currentQuiz = [];
-        let currentIndex = 0;
-        let answered = false;
+            if (type === 'school') {
+                sub.innerHTML = `
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="showTestView('tests-hub-view')">← Orqaga</button>
+                        <h2 style="font-size:18px;">Umumta’lim fanlari</h2>
+                    </div>
+                    <div class="subject-grid">
+                        ${TESTS_DB.schoolSubjects.map((s, idx) => `
+                            <div class="subject-tile" onclick="startSchoolSubject(${idx})">
+                                <div class="tile-icon">${s.icon}</div>
+                                <h4>${s.name}</h4>
+                                <div class="muted">${s.questions.length} savol • 10 daq</div>
+                            </div>`).join('')}
+                    </div>`;
+            } else if (type === 'languages') {
+                sub.innerHTML = `
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="showTestView('tests-hub-view')">← Orqaga</button>
+                        <h2 style="font-size:18px;">Chet tillari (10 ta til)</h2>
+                    </div>
+                    <div class="subject-grid">
+                        ${TESTS_DB.languages.map((l, idx) => `
+                            <div class="subject-tile" onclick="startLanguageTest(${idx})">
+                                <div class="tile-icon">${l.icon}</div>
+                                <h4>${l.name}</h4>
+                                <div class="muted">${l.questions.length} savol • 10 daq</div>
+                            </div>`).join('')}
+                    </div>`;
+            } else if (type === 'dtm-setup') {
+                const opts = TESTS_DB.schoolSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                sub.innerHTML = `
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="showTestView('tests-hub-view')">← Orqaga</button>
+                        <h2 style="font-size:18px;">DTM imtihoni</h2>
+                    </div>
+                    <div class="card">
+                        <div class="portal-tag">Rasmiy imtihon shakli • 189.0 ball • 3 soat</div>
+                        <p class="muted" style="margin-bottom:12px;">
+                            <strong>Majburiy blok (33 ball):</strong> Ona tili (10), Matematika (10), Tarix (10) — har biri 1.1 ball.<br>
+                            <strong>1-asosiy fan (93 ball)</strong> va <strong>2-asosiy fan (63 ball)</strong> quyida tanlanadi.
+                        </p>
+                        <label class="form-label">1-asosiy fan (93 ballik blok):</label>
+                        <select id="dtm-sub1" class="form-select">${opts}</select>
+                        <label class="form-label">2-asosiy fan (63 ballik blok):</label>
+                        <select id="dtm-sub2" class="form-select">${opts}</select>
+                        <button class="btn" style="margin-top:16px;" onclick="startDTMExam()">Imtihonni boshlash (180 daqiqa)</button>
+                    </div>`;
+                document.getElementById('dtm-sub1').value = 'ona_tili';
+                document.getElementById('dtm-sub2').value = 'tarix';
+            } else if (type === 'cert-setup') {
+                const certSubjects = TESTS_DB.schoolSubjects.filter(s => TESTS_DB.certOpenTasks[s.id]);
+                sub.innerHTML = `
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="showTestView('tests-hub-view')">← Orqaga</button>
+                        <h2 style="font-size:18px;">Milliy sertifikat</h2>
+                    </div>
+                    <div class="card">
+                        <div class="portal-tag">UZBMB shakli • 3 soat • A+ / A / B+ / B / C+ / C</div>
+                        <p class="muted" style="margin-bottom:12px;">
+                            Imtihon 2 qismdan iborat: <strong>Yopiq testlar</strong> (variant tanlash) va <strong>Ochiq topshiriqlar</strong> (javobni yozib kiritish). Baholash Rasch shkalasi darajalari bo‘yicha chiqariladi.
+                        </p>
+                        <label class="form-label">Sertifikat fanini tanlang:</label>
+                        <select id="cert-sub" class="form-select">
+                            ${certSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                        </select>
+                        <button class="btn" style="margin-top:16px;" onclick="startCertExam()">Imtihonni boshlash (180 daqiqa)</button>
+                    </div>`;
+            } else if (type === 'toifa-setup') {
+                const opts = TESTS_DB.schoolSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                sub.innerHTML = `
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="showTestView('tests-hub-view')">← Orqaga</button>
+                        <h2 style="font-size:18px;">Toifa imtihoni (Attestatsiya)</h2>
+                    </div>
+                    <div class="card">
+                        <div class="portal-tag">Pedagog attestatsiyasi • 100 ball • 90 daqiqa</div>
+                        <p class="muted" style="margin-bottom:12px;">
+                            <strong>1-bosqich (80 ball):</strong> Mutaxassislik fani (70 ball) + Kasb standarti (10 ball).<br>
+                            <strong>2-bosqich (20 ball):</strong> Pedagogik mahorat.<br>
+                            <strong>Mezonlar:</strong> 80+ Oliy toifa • 70–79 Birinchi • 60–69 Ikkinchi toifa.
+                        </p>
+                        <label class="form-label">Mutaxassislik faningizni tanlang:</label>
+                        <select id="toifa-sub" class="form-select">${opts}</select>
+                        <button class="btn" style="margin-top:16px;" onclick="startToifaExam()">Attestatsiyani boshlash (90 daqiqa)</button>
+                    </div>`;
+            }
 
-        function startQuiz(category) {
-            currentQuiz = quizzes[category];
-            currentIndex = 0;
-            document.getElementById('test-list').style.display = 'none';
-            document.getElementById('quiz-box').style.display = 'block';
-            renderQuestion();
+            showTestView('tests-sub-view');
         }
 
-        function renderQuestion() {
-            answered = false;
-            const item = currentQuiz[currentIndex];
-            document.getElementById('quiz-progress').textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
-            document.getElementById('quiz-question').textContent = item.q;
+        function mapMcq(rawList, blockName, weight=1) {
+            return rawList.map(item => ({
+                type: 'mcq',
+                block: blockName,
+                weight,
+                q: item[0],
+                options: item[1],
+                answer: item[2]
+            }));
+        }
 
-            const optionsEl = document.getElementById('quiz-options');
-            optionsEl.innerHTML = '';
+        function startSchoolSubject(idx) {
+            const s = TESTS_DB.schoolSubjects[idx];
+            startSimpleExam(s.name, s.questions, 10, s.name);
+        }
 
-            item.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-option';
-                btn.textContent = opt;
-                btn.onclick = () => checkAnswer(btn, idx, item.answer);
-                optionsEl.appendChild(btn);
+        function startLanguageTest(idx) {
+            const l = TESTS_DB.languages[idx];
+            startSimpleExam(l.name, l.questions, 10, l.name);
+        }
+
+        function startSimpleExam(title, rawQuestions, minutes, blockLabel) {
+            if (!checkDB()) return;
+            launchExam({
+                mode: 'standard',
+                title,
+                durationSec: minutes * 60,
+                questions: mapMcq(rawQuestions, blockLabel, 1)
             });
         }
 
-        function checkAnswer(btn, selectedIdx, correctIdx) {
-            if (answered) return;
-            answered = true;
+        function startDTMExam() {
+            const id1 = document.getElementById('dtm-sub1').value;
+            const id2 = document.getElementById('dtm-sub2').value;
+            if (id1 === id2) return alert("1-asosiy va 2-asosiy fan har xil bo‘lishi kerak!");
 
-            const allBtns = document.querySelectorAll('.quiz-option');
-            if (selectedIdx === correctIdx) {
-                btn.classList.add('correct');
-                userScore += 10;
-                localStorage.setItem('app_score', userScore);
-                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            } else {
-                btn.classList.add('wrong');
-                allBtns[correctIdx].classList.add('correct');
-                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+            const getSub = id => TESTS_DB.schoolSubjects.find(s => s.id === id);
+            const s1 = getSub(id1), s2 = getSub(id2);
+            const mOna = getSub('ona_tili'), mMat = getSub('matematika'), mTar = getSub('tarix');
+
+            const w1 = 93 / s1.questions.length;
+            const w2 = 63 / s2.questions.length;
+
+            const questions = [
+                ...mapMcq(mOna.questions, 'Majburiy: Ona tili (1.1 ball)', 1.1),
+                ...mapMcq(mMat.questions, 'Majburiy: Matematika (1.1 ball)', 1.1),
+                ...mapMcq(mTar.questions, 'Majburiy: O‘zbekiston tarixi (1.1 ball)', 1.1),
+                ...mapMcq(s1.questions, `1-asosiy fan: ${s1.name}`, w1),
+                ...mapMcq(s2.questions, `2-asosiy fan: ${s2.name}`, w2)
+            ];
+
+            launchExam({
+                mode: 'dtm',
+                title: 'DTM imtihoni',
+                durationSec: 180 * 60,
+                questions,
+                meta: { sub1: s1.name, sub2: s2.name }
+            });
+        }
+
+        function startCertExam() {
+            const subId = document.getElementById('cert-sub').value;
+            const s = TESTS_DB.schoolSubjects.find(x => x.id === subId);
+            const openRaw = TESTS_DB.certOpenTasks[subId] || [];
+
+            const closedQs = mapMcq(s.questions, `1-qism: Yopiq test (${s.name})`, 1);
+            const openQs = openRaw.map(o => ({
+                type: 'open',
+                block: `2-qism: Ochiq topshiriq (${s.name})`,
+                weight: 1.5,
+                q: o.q,
+                answers: o.answers
+            }));
+
+            launchExam({
+                mode: 'cert',
+                title: `Milliy sertifikat: ${s.name}`,
+                durationSec: 180 * 60,
+                questions: [...closedQs, ...openQs],
+                meta: { subject: s.name }
+            });
+        }
+
+        function startToifaExam() {
+            const subId = document.getElementById('toifa-sub').value;
+            const s = TESTS_DB.schoolSubjects.find(x => x.id === subId);
+            const kasb5 = TESTS_DB.kasbStandarti.slice(0, 5);
+
+            const questions = [
+                ...mapMcq(s.questions, `1-bosqich: ${s.name}`, 70 / s.questions.length),
+                ...mapMcq(kasb5, '1-bosqich: Kasb standarti', 2),
+                ...mapMcq(TESTS_DB.pedMahorat, '2-bosqich: Pedagogik mahorat', 2)
+            ];
+
+            launchExam({
+                mode: 'toifa',
+                title: `Toifa imtihoni: ${s.name}`,
+                durationSec: 90 * 60,
+                questions,
+                meta: { subject: s.name }
+            });
+        }
+
+        function launchExam(config) {
+            clearInterval(examTimerInterval);
+            examState = {
+                ...config,
+                currentIndex: 0,
+                remainingSec: config.durationSec,
+                userAnswers: new Array(config.questions.length).fill(null)
+            };
+
+            document.getElementById('exam-title-short').textContent = config.title;
+            showTestView('tests-exam-view');
+            renderExamUI();
+            updateTimerDisplay();
+
+            examTimerInterval = setInterval(() => {
+                examState.remainingSec--;
+                updateTimerDisplay();
+                if (examState.remainingSec <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert("Ajratilgan vaqt tugadi! Natijalaringiz hisoblanmoqda.");
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const sec = Math.max(0, examState.remainingSec);
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            const text = h > 0
+                ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
+                : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            const el = document.getElementById('exam-timer');
+            el.textContent = '⏱ ' + text;
+            el.classList.toggle('low', sec < 60);
+        }
+
+        function isAnswered(val) {
+            return val !== null && val !== '';
+        }
+
+        function renderExamUI() {
+            const total = examState.questions.length;
+            const idx = examState.currentIndex;
+            const q = examState.questions[idx];
+            const ansCount = examState.userAnswers.filter(isAnswered).length;
+
+            document.getElementById('exam-answered-count').textContent = `Belgilandi: ${ansCount} / ${total}`;
+
+            // Savollar palitrasi
+            const palette = document.getElementById('q-palette');
+            palette.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'q-dot' + (isAnswered(examState.userAnswers[i]) ? ' answered' : '') + (i === idx ? ' current' : '');
+                btn.textContent = i + 1;
+                btn.onclick = () => { examState.currentIndex = i; renderExamUI(); };
+                palette.appendChild(btn);
             }
 
-            setTimeout(() => {
-                currentIndex++;
-                if (currentIndex < currentQuiz.length) {
-                    renderQuestion();
+            document.getElementById('q-block-label').textContent = `${idx + 1}-savol • ${q.block}`;
+            document.getElementById('q-text').textContent = q.q;
+
+            const area = document.getElementById('q-interaction-area');
+            area.innerHTML = '';
+
+            if (q.type === 'mcq') {
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, optIdx) => {
+                    const b = document.createElement('button');
+                    b.className = 'exam-option' + (examState.userAnswers[idx] === optIdx ? ' selected' : '');
+                    b.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${escapeHtml(opt)}</span>`;
+                    b.onclick = () => {
+                        examState.userAnswers[idx] = optIdx;
+                        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+                        renderExamUI();
+                    };
+                    area.appendChild(b);
+                });
+            } else {
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.className = 'chat-input';
+                inp.style.width = '100%';
+                inp.placeholder = 'Javobingizni aniq yozing...';
+                inp.value = examState.userAnswers[idx] || '';
+                inp.oninput = e => {
+                    examState.userAnswers[idx] = e.target.value;
+                    document.getElementById('exam-answered-count').textContent =
+                        `Belgilandi: ${examState.userAnswers.filter(isAnswered).length} / ${total}`;
+                    palette.children[idx].classList.toggle('answered', isAnswered(e.target.value.trim()));
+                };
+                area.appendChild(inp);
+            }
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            document.getElementById('btn-prev-q').style.opacity = idx === 0 ? '0.45' : '1';
+
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === total - 1) {
+                nextBtn.textContent = '1-savolga ↺';
+                nextBtn.onclick = () => { examState.currentIndex = 0; renderExamUI(); };
+            } else {
+                nextBtn.textContent = 'Keyingi →';
+                nextBtn.onclick = () => moveQuestion(1);
+            }
+        }
+
+        function moveQuestion(delta) {
+            const next = examState.currentIndex + delta;
+            if (next >= 0 && next < examState.questions.length) {
+                examState.currentIndex = next;
+                renderExamUI();
+            }
+        }
+
+        function confirmExitExam() {
+            if (confirm("Imtihondan chiqmoqchimisiz? Belgilangan javoblar saqlanmaydi.")) {
+                clearInterval(examTimerInterval);
+                showTestView('tests-hub-view');
+            }
+        }
+
+        function confirmFinishExam() {
+            const skipped = examState.userAnswers.filter(a => !isAnswered(typeof a === 'string' ? a.trim() : a)).length;
+            const msg = skipped > 0
+                ? `Sizda ${skipped} ta tashlab ketilgan savol bor. Baribir testni yakunlaysizmi?`
+                : "Barcha savollarga javob berdingiz. Testni yakunlab natijani ko‘rasizmi?";
+            if (confirm(msg)) finishExam();
+        }
+
+        function normText(s) {
+            return String(s || '').trim().toLowerCase().replace(/[‘’`ʻʼ]/g, "'").replace(/\s+/g, ' ');
+        }
+
+        function finishExam() {
+            clearInterval(examTimerInterval);
+
+            let correct = 0, wrong = 0, skipped = 0;
+            let earnedWeight = 0, maxWeight = 0;
+            const reviewItems = [];
+
+            examState.questions.forEach((q, i) => {
+                const uAns = examState.userAnswers[i];
+                maxWeight += q.weight;
+                let status = 'skip';
+
+                if (q.type === 'mcq') {
+                    if (uAns === null) {
+                        skipped++;
+                    } else if (uAns === q.answer) {
+                        correct++;
+                        earnedWeight += q.weight;
+                        status = 'ok';
+                    } else {
+                        wrong++;
+                        status = 'bad';
+                    }
                 } else {
-                    solvedTests++;
-                    localStorage.setItem('app_tests', solvedTests);
-                    updateStatsUI();
-                    closeQuiz();
-                    alert("Test yakunlandi! Natijangiz saqlandi.");
+                    const clean = normText(uAns);
+                    if (!clean) {
+                        skipped++;
+                    } else if (q.answers.some(a => normText(a) === clean)) {
+                        correct++;
+                        earnedWeight += q.weight;
+                        status = 'ok';
+                    } else {
+                        wrong++;
+                        status = 'bad';
+                    }
                 }
-            }, 900);
+                reviewItems.push({ index: i + 1, q, uAns, status });
+            });
+
+            const total = examState.questions.length;
+            const percent = Math.round((correct / total) * 100);
+
+            // Foydalanuvchi profil statistikasini yangilash
+            userScore += correct * 10;
+            solvedTests += 1;
+            localStorage.setItem('app_score', userScore);
+            localStorage.setItem('app_tests', solvedTests);
+            updateStatsUI();
+
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred(percent >= 60 ? 'success' : 'warning');
+            }
+
+            // Quvnoq tabrik xabari
+            let emoji, headline, subtext, cardClass = '';
+            if (percent >= 90) {
+                emoji = '🎉🏆';
+                headline = 'Ofarin! Ajoyib natija!';
+                subtext = 'Siz haqiqiy bilimdon ekansiz! Shunday g‘ayrat bilan davom eting!';
+            } else if (percent >= 70) {
+                emoji = '🌟👏';
+                headline = 'Barakalla! Juda yaxshi!';
+                subtext = 'Yuqori natija! Bir oz ko‘proq mashq bilan 100% ga chiqasiz!';
+                cardClass = 'mid';
+            } else if (percent >= 50) {
+                emoji = '👍😊';
+                headline = 'Yaxshi harakat!';
+                subtext = 'Asosiy bilimingiz bor. Quyidagi tahlildan xatolarni ko‘rib chiqing!';
+                cardClass = 'mid';
+            } else {
+                emoji = '💪🚀';
+                headline = 'Tushkunlikka tushmang!';
+                subtext = 'Har bir xato — yangi bilim! Pastdagi to‘g‘ri javoblarni o‘rganib qayta urining!';
+                cardClass = 'low';
+            }
+
+            // Maxsus imtihonlar uchun rasmiy shkala bloki
+            let officialHtml = '';
+            if (examState.mode === 'dtm') {
+                officialHtml = `
+                    <div class="official-badge-box">
+                        <div class="portal-tag">DTM rasmiy ball tizimi</div>
+                        <div style="font-size:20px; font-weight:800;">${earnedWeight.toFixed(1)} / 189.0 ball</div>
+                        <div class="muted">Asosiy fanlar: ${examState.meta.sub1} (93) va ${examState.meta.sub2} (63)</div>
+                    </div>`;
+            } else if (examState.mode === 'cert') {
+                const rasch = Math.round((earnedWeight / maxWeight) * 75 * 10) / 10;
+                let grade = 'Sertifikat berilmaydi (<46)';
+                if (rasch >= 70) grade = 'A+ daraja (100% maksimal ball)';
+                else if (rasch >= 65) grade = 'A daraja (100% maksimal ball)';
+                else if (rasch >= 60) grade = 'B+ daraja';
+                else if (rasch >= 55) grade = 'B daraja';
+                else if (rasch >= 50) grade = 'C+ daraja';
+                else if (rasch >= 46) grade = 'C daraja';
+                officialHtml = `
+                    <div class="official-badge-box">
+                        <div class="portal-tag">Milliy sertifikat natijasi (Rasch shkalasi)</div>
+                        <div style="font-size:20px; font-weight:800;">${rasch} ball • ${grade}</div>
+                        <div class="muted">Fan: ${examState.meta.subject}</div>
+                    </div>`;
+            } else if (examState.mode === 'toifa') {
+                const tScore = Math.round(earnedWeight * 10) / 10;
+                let tier = 'Attestatsiyadan o‘tmadi (<60)';
+                if (tScore >= 80) tier = 'Oliy malaka toifasi (80+)';
+                else if (tScore >= 70) tier = 'Birinchi malaka toifasi (70–79)';
+                else if (tScore >= 60) tier = 'Ikkinchi malaka toifa (60–69)';
+                officialHtml = `
+                    <div class="official-badge-box">
+                        <div class="portal-tag">Attestatsiya natijasi (100 ballik tizim)</div>
+                        <div style="font-size:20px; font-weight:800;">${tScore} / 100 ball</div>
+                        <div style="font-weight:700; margin-top:2px;">${tier}</div>
+                    </div>`;
+            }
+
+            // Barcha savollar tahlili
+            const letters = ['A', 'B', 'C', 'D'];
+            const reviewHtml = reviewItems.map(item => {
+                const statusBadge = item.status === 'ok'
+                    ? '<span class="tag-ok">✅ To‘g‘ri</span>'
+                    : item.status === 'bad'
+                        ? '<span class="tag-bad">❌ Noto‘g‘ri</span>'
+                        : '<span class="tag-skip">⚪ Tashlab ketilgan</span>';
+
+                let bodyHtml = '';
+                if (item.q.type === 'mcq') {
+                    bodyHtml = item.q.options.map((opt, oi) => {
+                        let cls = 'review-opt';
+                        let mark = '';
+                        if (oi === item.q.answer) {
+                            cls += ' is-correct';
+                            mark = item.uAns === oi ? '✓ Siz tanladingiz (To‘g‘ri)' : '✓ To‘g‘ri javob';
+                        } else if (oi === item.uAns) {
+                            cls += ' is-wrong';
+                            mark = '✗ Sizning xato javobingiz';
+                        }
+                        return `<div class="${cls}"><span><strong>${letters[oi]})</strong> ${escapeHtml(opt)}</span><span style="font-size:11px; white-space:nowrap;">${mark}</span></div>`;
+                    }).join('');
+                } else {
+                    const userTxt = item.uAns && item.uAns.trim() ? escapeHtml(item.uAns.trim()) : 'Javob yozilmagan';
+                    const uCls = item.status === 'ok' ? 'is-correct' : (item.status === 'bad' ? 'is-wrong' : '');
+                    bodyHtml = `
+                        <div class="review-opt ${uCls}"><span>Sizning javobingiz: <strong>${userTxt}</strong></span></div>
+                        <div class="review-opt is-correct"><span>To‘g‘ri javob: <strong>${escapeHtml(item.q.answers[0])}</strong></span></div>`;
+                }
+
+                return `
+                    <div class="review-card">
+                        <div class="review-head">
+                            <span class="muted">${item.index}-savol • ${escapeHtml(item.q.block)}</span>
+                            ${statusBadge}
+                        </div>
+                        <div style="font-size:14px; font-weight:600; margin-bottom:8px; line-height:1.4;">${escapeHtml(item.q.q)}</div>
+                        ${bodyHtml}
+                    </div>`;
+            }).join('');
+
+            const resView = document.getElementById('tests-result-view');
+            resView.innerHTML = `
+                <div class="card congrats-card ${cardClass}">
+                    <div class="congrats-emoji">${emoji}</div>
+                    <h2>${headline}</h2>
+                    <div class="congrats-percent">${percent}%</div>
+                    <p style="font-size:13px; opacity:0.95;">${subtext}</p>
+                </div>
+
+                ${officialHtml}
+
+                <div class="result-stats-grid">
+                    <div class="res-stat ok"><strong>${correct}</strong><span class="muted">To‘g‘ri</span></div>
+                    <div class="res-stat bad"><strong>${wrong}</strong><span class="muted">Noto‘g‘ri</span></div>
+                    <div class="res-stat skip"><strong>${skipped}</strong><span class="muted">Tashlab ketildi</span></div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
+                    <button class="btn btn-outline" onclick="showTestView('tests-hub-view')">Testlar menyusi</button>
+                    <button class="btn" onclick="restartCurrentExam()">Qayta topshirish ↻</button>
+                </div>
+
+                <h3 style="margin-bottom:10px;">📋 Barcha savollar va to‘g‘ri javoblar tahlili</h3>
+                ${reviewHtml}
+                <button class="btn" style="margin-top:8px;" onclick="showTestView('tests-hub-view')">Boshqa test tanlash</button>
+            `;
+
+            showTestView('tests-result-view');
         }
 
-        function closeQuiz() {
-            document.getElementById('quiz-box').style.display = 'none';
-            document.getElementById('test-list').style.display = 'block';
+        function restartCurrentExam() {
+            launchExam({
+                mode: examState.mode,
+                title: examState.title,
+                durationSec: examState.durationSec,
+                questions: examState.questions,
+                meta: examState.meta
+            });
         }
 
-        // === 6. AI CHAT (NAMUNA REJIM) ===
+        // === AI CHAT (NAMUNA) ===
         function sendAiMessage() {
             const input = document.getElementById('ai-input');
             const text = input.value.trim();
             if (!text) return;
-
-            const chatBox = document.getElementById('chat-box');
-            const userMsg = document.createElement('div');
-            userMsg.className = 'msg user';
-            userMsg.textContent = text;
-            chatBox.appendChild(userMsg);
+            const box = document.getElementById('chat-box');
+            box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
             input.value = '';
-            chatBox.scrollTop = chatBox.scrollHeight;
-
+            box.scrollTop = box.scrollHeight;
             setTimeout(() => {
-                const aiMsg = document.createElement('div');
-                aiMsg.className = 'msg ai';
-                aiMsg.textContent = `Savolingiz qabul qilindi: "${text}". Haqiqiy AI javoblarini olish uchun keyingi bosqichda server (API) ulaymiz.`;
-                chatBox.appendChild(aiMsg);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            }, 500);
+                box.innerHTML += `<div class="msg ai">Savolingiz qabul qilindi: "${escapeHtml(text)}". Keyingi bosqichda haqiqiy AI API ulaymiz.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
         }
 
         function resetProgress() {
             if (confirm("Barcha ballar va test natijalari o‘chirilsinmi?")) {
-                userScore = 0;
-                solvedTests = 0;
+                userScore = 0; solvedTests = 0;
                 localStorage.removeItem('app_score');
                 localStorage.removeItem('app_tests');
                 updateStatsUI();
             }
         }
 
-        // === ILOVANI ISHGA TUSHIRISH ===
+        // ISHGA TUSHIRISH
         loadUserProfile();
         updateClock();
         setInterval(updateClock, 1000);
-
         const savedCity = localStorage.getItem('app_city') || 'toshkent';
         document.getElementById('city-select').value = savedCity;
         changeCity(savedCity);
-
         loadEducationNews();
         renderLaws('barchasi');
     </script>
