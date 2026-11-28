@@ -1,4 +1,4 @@
-const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbzV2GmKCyaSh6jlVx6fDIam18uQ7WLz5zQ5f4aGZa4lb_oyMaiaxEX1-4zBch2lNGPr/exec k";
+const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbzV2GmKCyaSh6jlVx6fDIam18uQ7WLz5zQ5f4aGZa4lb_oyMaiaxEX1-4zBch2lNGPr/exec";
 
 async function sendAiMessage() {
   const input = document.getElementById("ai-input") || document.querySelector(".chat-input");
