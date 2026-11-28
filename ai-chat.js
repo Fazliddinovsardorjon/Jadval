@@ -1,5 +1,5 @@
 // 1. SHU YERGA O'ZINGIZNING CLOUDFLARE WORKER HAVOLANGIZNI QO'YING:
-const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbwFhDSs6M5692hDzlZx8Ix7IdjjeFQ3f6wmYLix5n5aPLE6sseHl6SJBgnolMN1dm3xnA/exec";
+const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbyg-sMG_eMbdXRG88V9NDqWyLr1P4k7JE4kjmEUjqnU9CeP71FJjcc_dJ85PUSrpb9u/exec";
 
 (function initGeminiAssistant() {
   const STORAGE_KEY = "gemini_chat_history_v1";
