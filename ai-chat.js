@@ -399,7 +399,7 @@ const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbwFhDSs6M5692hDzl
     try {
       const response = await fetch(AI_SERVER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ history: chatHistory.slice(-20) }),
       });
 
