@@ -17,7 +17,6 @@ const REFERRAL_BONUS = 2000;
   let recordedAudioUrl = null;
   let isRecording = false;
 
-  // CSS stillar (Kun/Tun mavzusi + Profil dizayni)
   const style = document.createElement("style");
   style.textContent = `
     html[data-theme="light"] {
@@ -263,7 +262,6 @@ const REFERRAL_BONUS = 2000;
   `;
   document.head.appendChild(style);
 
-  // Mavzuni darhol qo'llash
   function applyTheme(mode) {
     localStorage.setItem(THEME_KEY, mode);
     document.documentElement.setAttribute("data-theme", mode);
@@ -304,13 +302,15 @@ const REFERRAL_BONUS = 2000;
         type: "Ilova yangiligi",
         title: "🎉 Xush kelibsiz!",
         text: "Ilovaga AI yordami, jonli reyting va ovozli chat bo‘limlari qo‘shildi.",
-        time: "Bugun"
+        time: "Bugun",
+        unread: true
       },
       {
         type: "Muallifdan xabar",
         title: "👋 Muallifdan salom",
         text: "Taklif va mulohazalaringizni 'Izoh qoldirish' bo‘limi orqali yuboring — albatta javob beramiz!",
-        time: "Bugun"
+        time: "Bugun",
+        unread: true
       }
     ];
     localStorage.setItem(NOTIF_KEY, JSON.stringify(defaults));
@@ -321,7 +321,7 @@ const REFERRAL_BONUS = 2000;
     const list = getNotifications();
     const now = new Date();
     const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    list.unshift({ type, title, text, time: "Bugun, " + timeStr });
+    list.unshift({ type, title, text, time: "Bugun, " + timeStr, unread: true });
     localStorage.setItem(NOTIF_KEY, JSON.stringify(list.slice(0, 20)));
     renderNotifications();
   }
@@ -330,7 +330,16 @@ const REFERRAL_BONUS = 2000;
     const box = document.getElementById("pr-notif-list");
     const badge = document.getElementById("pr-notif-badge");
     const list = getNotifications();
-    if (badge) badge.textContent = list.length;
+    const unreadCount = list.filter((n) => n.unread !== false).length;
+
+    if (badge) {
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
     if (!box) return;
     box.innerHTML = list.map((n) => `
       <div class="pr-notif-item">
@@ -423,7 +432,7 @@ const REFERRAL_BONUS = 2000;
         <div class="pr-item" data-acc="notif">
           <button class="pr-head">
             <span class="pr-head-left">🔔 Bildirishnomalar</span>
-            <span class="pr-head-right"><span class="pr-badge" id="pr-notif-badge">0</span> ▾</span>
+            <span class="pr-head-right"><span class="pr-badge" id="pr-notif-badge" style="display:none;">0</span> ▾</span>
           </button>
           <div class="pr-body">
             <div id="pr-notif-list"></div>
@@ -536,11 +545,18 @@ const REFERRAL_BONUS = 2000;
       </div>
     `;
 
-    // Akkordeon ochish/yopish
+    // Akkordeon ochish/yopish + Bildirishnomalarni o'qildi deb belgilash
     page.querySelectorAll(".pr-head").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".pr-item");
         item.classList.toggle("open");
+
+        if (item.getAttribute("data-acc") === "notif" && item.classList.contains("open")) {
+          const list = getNotifications().map((n) => ({ ...n, unread: false }));
+          localStorage.setItem(NOTIF_KEY, JSON.stringify(list));
+          const badge = document.getElementById("pr-notif-badge");
+          if (badge) badge.style.display = "none";
+        }
       });
     });
 
@@ -684,7 +700,7 @@ const REFERRAL_BONUS = 2000;
       alert("Ovozli izohingiz muvaffaqiyatli yuborildi!");
     };
 
-    // 7. Muallifga murojaat (Telegram ichida ochish)
+    // 7. Muallifga murojaat
     document.getElementById("pr-author-a").onclick = (e) => {
       if (window.Telegram?.WebApp?.openTelegramLink) {
         e.preventDefault();
