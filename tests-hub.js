@@ -828,6 +828,7 @@
       };
     });
   }
+  
   function startTest(test) {
     stopTimer();
     thState = {
