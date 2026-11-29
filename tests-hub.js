@@ -736,50 +736,99 @@
     overlay.classList.remove("open");
   }
 
-  function renderHub() {
+    function renderHub() {
     stopTimer();
     thState = null;
 
-    const groups = [
-      { key: "umumtalim", label: "📚 Umumta’lim fanlari (10 ta fan)" },
-      { key: "chet_tillari", label: "🌍 Chet tillari (10 ta til)" },
-      { key: "kasb_standarti", label: "📋 Kasb standarti" },
-      { key: "ped_mahorat", label: "🎓 Pedagogik mahorat" }
-    ];
-
-    let html = `
+    overlay.innerHTML = `
       <div class="th-top">
         <button class="th-back" id="th-close-btn">← Orqaga</button>
         <h2 class="th-title">📝 Testlar bo‘limi</h2>
         <div style="width:64px;"></div>
       </div>
+
+      <div class="th-list">
+        <button type="button" class="th-test-card" id="th-cat-umumtalim">
+          <div>
+            <div class="th-tc-title">📚 Umumta’lim fanlari</div>
+            <div class="th-tc-meta">10 ta fan • har birida 25 ta savol</div>
+          </div>
+          <span class="th-tc-go">Ochish →</span>
+        </button>
+
+        <button type="button" class="th-test-card" id="th-cat-chet">
+          <div>
+            <div class="th-tc-title">🌍 Chet tillari</div>
+            <div class="th-tc-meta">10 ta til • har birida 25 ta savol</div>
+          </div>
+          <span class="th-tc-go">Ochish →</span>
+        </button>
+
+        <button type="button" class="th-test-card" id="th-cat-kasb">
+          <div>
+            <div class="th-tc-title">📋 Kasb standarti</div>
+            <div class="th-tc-meta">25 ta savol • ⏱️ 30 daqiqa</div>
+          </div>
+          <span class="th-tc-go">Boshlash →</span>
+        </button>
+
+        <button type="button" class="th-test-card" id="th-cat-ped">
+          <div>
+            <div class="th-tc-title">🎓 Pedagogik mahorat</div>
+            <div class="th-tc-meta">25 ta savol • ⏱️ 30 daqiqa</div>
+          </div>
+          <span class="th-tc-go">Boshlash →</span>
+        </button>
+      </div>
     `;
 
-    groups.forEach((g) => {
-      const items = TESTS_DB.filter((t) => t.cat === g.key);
-      if (!items.length) return;
-      html += `<div class="th-cat-head">${g.label}</div><div class="th-list">`;
-      items.forEach((t) => {
-        html += `
-          <button type="button" class="th-test-card" data-start-test="${t.id}">
-            <div>
-              <div class="th-tc-title">${escapeHtml(t.title)}</div>
-              <div class="th-tc-meta">📝 ${t.questions.length} ta savol • ⏱️ ${t.minutes} daqiqa</div>
-            </div>
-            <span class="th-tc-go">Boshlash →</span>
-          </button>
-        `;
-      });
-      html += `</div>`;
-    });
-
-    overlay.innerHTML = html;
     document.getElementById("th-close-btn").onclick = closeHub;
+    document.getElementById("th-cat-umumtalim").onclick = () => renderCategory("umumtalim", "📚 Umumta’lim fanlari");
+    document.getElementById("th-cat-chet").onclick = () => renderCategory("chet_tillari", "🌍 Chet tillari");
 
+    document.getElementById("th-cat-kasb").onclick = () => {
+      const t = TESTS_DB.find((x) => x.id === "kasb_standarti");
+      if (t) startTest(t);
+    };
+    document.getElementById("th-cat-ped").onclick = () => {
+      const t = TESTS_DB.find((x) => x.id === "ped_mahorat");
+      if (t) startTest(t);
+    };
+  }
+
+  function renderCategory(catKey, catTitle) {
+    stopTimer();
+    thState = null;
+
+    const items = TESTS_DB.filter((t) => t.cat === catKey);
+    const listHtml = items.map((t) => `
+      <button type="button" class="th-test-card" data-start-test="${t.id}">
+        <div>
+          <div class="th-tc-title">${escapeHtml(t.title)}</div>
+          <div class="th-tc-meta">📝 ${t.questions.length} ta savol • ⏱️ ${t.minutes} daqiqa</div>
+        </div>
+        <span class="th-tc-go">Boshlash →</span>
+      </button>
+    `).join("");
+
+    overlay.innerHTML = `
+      <div class="th-top">
+        <button class="th-back" id="th-cat-back">← Orqaga</button>
+        <h2 class="th-title">${catTitle}</h2>
+        <div style="width:64px;"></div>
+      </div>
+      <div class="th-list">${listHtml}</div>
+    `;
+
+    document.getElementById("th-cat-back").onclick = renderHub;
     overlay.querySelectorAll("[data-start-test]").forEach((btn) => {
       btn.onclick = () => {
         const test = TESTS_DB.find((t) => t.id === btn.getAttribute("data-start-test"));
         if (test) startTest(test);
+      };
+    });
+  }
+
       };
     });
   }
