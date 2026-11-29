@@ -227,7 +227,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #ie-inline-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; width: 100%; }
+    #ie-inline-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; width: 100%; }
     .ie-inline-card {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 13px 14px; border-radius: 14px; background: var(--secondary-bg, #f4f5f7);
@@ -238,7 +238,7 @@
     .ie-inline-sub { font-size: 12px; color: var(--hint-color, #6b7280); margin-top: 2px; }
     .ie-inline-go { font-size: 12px; font-weight: 700; color: var(--accent-color, #2481cc); white-space: nowrap; }
     #ie-overlay {
-      position: fixed; inset: 0; z-index: 9988; background: var(--bg-color, #ffffff);
+      position: fixed; inset: 0; z-index: 9995; background: var(--bg-color, #ffffff);
       color: var(--text-color, #1c1c1e); display: none; flex-direction: column;
       overflow-y: auto; padding: 0 14px 40px; box-sizing: border-box;
     }
@@ -369,17 +369,31 @@
     }
   }
 
-  // Mavjud "Imtihonlar" bo'limini topib, 11 ta imtihonni to'g'ridan-to'g'ri o'sha yerga qo'shish
-  function injectIntoExamsSection() {
+  function isVisible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden";
+  }
+
+  // Faqat "Imtihonlar" tugmasi bosilib, ichki sahifa ochilgandagina qo'shish
+  function tryInjectInsideOpenedExams() {
     if (document.getElementById("ie-inline-wrap")) return;
 
-    let container = document.querySelector("#exams-list, #exams-view, #imtihonlar-list, #imtihonlar, [data-section='exams']");
-    if (!container) {
-      const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, div, p, span"));
-      const match = headings.find(el => el.children.length === 0 && /^\s*(📝|🎓|📋)?\s*imtihonlar\s*$/i.test(el.textContent || ""));
-      if (match && match.parentElement) container = match.parentElement;
-    }
-    if (!container) return;
+    // Bosh ekrandagi "DTM, Milliy sertifikat va attestatsiya" yozuvi emas,
+    // ichki sahifadagi alohida DTM / Milliy sertifikat / Attestatsiya tugmalarini topamiz
+    const candidates = Array.from(document.querySelectorAll("button, div, a")).filter(el => {
+      if (!isVisible(el) || el.closest("#ie-overlay")) return false;
+      const txt = (el.textContent || "").trim();
+      if (txt.length > 90) return false;
+      if (/DTM,\s*Milliy sertifikat/i.test(txt)) return false; // Bosh ekran kartasini o'tkazib yuborish
+      return /^(📝|🎓|📋|🏛️|📜)?\s*(DTM|Milliy sertifikat|Attestatsiya)/i.test(txt);
+    });
+
+    if (candidates.length === 0) return;
+
+    // O'sha tugmalar turgan umumiy konteynerni olish
+    const listContainer = candidates[0].parentElement;
+    if (!listContainer || listContainer.querySelector("#ie-inline-wrap")) return;
 
     const wrap = document.createElement("div");
     wrap.id = "ie-inline-wrap";
@@ -394,11 +408,20 @@
     `).join("");
 
     wrap.querySelectorAll("[data-exam-id]").forEach(btn => {
-      btn.onclick = () => openExam(EXAMS.find(x => x.id === btn.getAttribute("data-exam-id")));
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        openExam(EXAMS.find(x => x.id === btn.getAttribute("data-exam-id")));
+      };
     });
 
-    container.appendChild(wrap);
+    listContainer.appendChild(wrap);
   }
 
-  setInterval(injectIntoExamsSection, 500);
+  // Har qanday tugma bosilganda va muntazam tekshirib turish
+  document.addEventListener("click", () => {
+    setTimeout(tryInjectInsideOpenedExams, 150);
+    setTimeout(tryInjectInsideOpenedExams, 450);
+  }, true);
+
+  setInterval(tryInjectInsideOpenedExams, 600);
 })();
