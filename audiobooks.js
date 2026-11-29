@@ -1,4 +1,5 @@
-const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YTc8UAscEagOPdxU2Nh3xMPK8T3cAd3Dx1ATZnyHJUYvzrqyUUTiOA/exec";
+const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGrEx087UN3cTHgej6BMFuo3TS7EA_Um9vn7Ckx8p7iKM31ZXlHv4/exec";
+
 (function initTelegramAudioBooks() {
   let allBooks = [];
   let filteredBooks = [];
@@ -38,7 +39,6 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       box-sizing: border-box;
     }
     #ab-overlay.open { display: flex; }
-
     .ab-sticky {
       position: sticky;
       top: 0;
@@ -65,27 +65,9 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       font-weight: 700;
       cursor: pointer;
     }
-    .ab-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0;
-      flex: 1;
-      text-align: center;
-    }
-
-    .ab-search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .ab-search-icon {
-      position: absolute;
-      left: 12px;
-      font-size: 14px;
-      opacity: 0.7;
-      pointer-events: none;
-    }
+    .ab-title { font-size: 16px; font-weight: 800; margin: 0; flex: 1; text-align: center; }
+    .ab-search-wrap { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
+    .ab-search-icon { position: absolute; left: 12px; font-size: 14px; opacity: 0.7; pointer-events: none; }
     .ab-input {
       width: 100%;
       box-sizing: border-box;
@@ -110,12 +92,7 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       display: none;
     }
     .ab-clear.show { display: block; }
-
-    .ab-lang-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-    }
+    .ab-lang-tabs { display: flex; gap: 6px; overflow-x: auto; }
     .ab-lang-btn {
       flex: 1;
       white-space: nowrap;
@@ -133,12 +110,7 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       color: #ffffff;
       border-color: var(--accent-color, #2481cc);
     }
-
-    .ab-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .ab-list { display: flex; flex-direction: column; gap: 8px; }
     .ab-card {
       display: flex;
       align-items: center;
@@ -179,7 +151,6 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       color: var(--hint-color, #6b7280);
       line-height: 1.5;
     }
-
     #ab-bottom-player {
       position: fixed;
       left: 0;
@@ -195,18 +166,8 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       gap: 7px;
     }
     #ab-bottom-player.show { display: flex; }
-
-    .ab-bp-title {
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ab-bp-sub {
-      font-size: 11px;
-      color: var(--hint-color, #6b7280);
-    }
+    .ab-bp-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ab-bp-sub { font-size: 11px; color: var(--hint-color, #6b7280); }
     .ab-prog-row {
       display: flex;
       align-items: center;
@@ -215,18 +176,8 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       color: var(--hint-color, #6b7280);
       font-variant-numeric: tabular-nums;
     }
-    .ab-range {
-      flex: 1;
-      accent-color: var(--accent-color, #2481cc);
-      height: 4px;
-      cursor: pointer;
-    }
-    .ab-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding-top: 2px;
-    }
+    .ab-range { flex: 1; accent-color: var(--accent-color, #2481cc); height: 4px; cursor: pointer; }
+    .ab-controls { display: flex; align-items: center; justify-content: space-around; padding-top: 2px; }
     .ab-ctrl-btn {
       width: 40px;
       height: 40px;
@@ -240,10 +191,7 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
       align-items: center;
       justify-content: center;
     }
-    .ab-ctrl-btn.active {
-      color: var(--accent-color, #2481cc);
-      background: rgba(36, 129, 204, 0.14);
-    }
+    .ab-ctrl-btn.active { color: var(--accent-color, #2481cc); background: rgba(36, 129, 204, 0.14); }
     .ab-ctrl-play {
       width: 48px;
       height: 48px;
@@ -284,7 +232,6 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
   function updatePlayUI() {
     const playBtn = document.getElementById("ab-btn-play");
     if (playBtn) playBtn.textContent = audio.paused ? "▶" : "⏸";
-
     const curBook = filteredBooks[currentIdx];
     overlay.querySelectorAll(".ab-card").forEach((card) => {
       const isCur = curBook && card.getAttribute("data-uid") === curBook.uid;
@@ -379,9 +326,7 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbxqmZqdx6U2mKn1YT
   });
   audio.addEventListener("play", updatePlayUI);
   audio.addEventListener("pause", updatePlayUI);
-  audio.addEventListener("ended", () => {
-    if (!isRepeat) playNext();
-  });
+  audio.addEventListener("ended", () => { if (!isRepeat) playNext(); });
   rangeEl.addEventListener("input", () => {
     if (audio.duration) audio.currentTime = (rangeEl.value / 100) * audio.duration;
   });
