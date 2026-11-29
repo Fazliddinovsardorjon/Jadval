@@ -1601,6 +1601,19 @@
     <script src="exams-engine.js"></script>
      <script src="tests-hub.js?v=5"></script>
      <style>#hc-btn-audio { display: none !important; }</style>
+    <script>
+  (function hideLegalSection() {
+    function removeLegal() {
+      document.querySelectorAll("button, a, div").forEach((el) => {
+        if (el.children.length <= 3 && /huquqiy\s*savodxonlik/i.test(el.textContent || "")) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+    removeLegal();
+    setInterval(removeLegal, 400);
+  })();
+    </script>
 </body>
 </html>
 
