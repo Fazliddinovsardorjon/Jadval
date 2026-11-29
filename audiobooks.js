@@ -8,7 +8,8 @@
   const audio = new Audio();
 
   const LANG_QUERIES = {
-    uz: 'mediatype:audio AND (language:uzb OR language:uzbek OR title:(uzbek OR ozbek OR "o\'zbek" OR "audio kitob" OR "audiokitob" OR "hikoya" OR "roman"))',
+        uz: 'mediatype:audio AND (language:uzb OR language:uzbek OR title:("audio kitob" OR "audiokitob" OR "o\'zbek" OR "ozbek" OR "uzbek" OR "hikoya" OR "ertak" OR "qissa"))',
+
     ru: 'mediatype:audio AND (language:rus OR language:russian) AND (collection:librivoxaudio OR subject:audiobook OR title:"аудиокнига")',
     en: 'mediatype:audio AND (language:eng OR language:english) AND collection:librivoxaudio',
     other: 'mediatype:audio AND collection:librivoxaudio AND NOT language:(eng OR english OR rus OR russian OR uzb OR uzbek)'
