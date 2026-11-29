@@ -1,10 +1,18 @@
 (function initOpenAudioBooks() {
-  let playlist = []; // Hozirgi tanlangan kitobning MP3 boblari
+  let playlist = [];
   let currentTrackIdx = -1;
   let currentBookId = null;
+  let currentLang = "uz";
   let isShuffle = false;
   let isRepeat = false;
   const audio = new Audio();
+
+  const LANG_QUERIES = {
+    uz: 'mediatype:audio AND (language:uzb OR language:uzbek OR title:(uzbek OR ozbek OR "o\'zbek" OR "audio kitob" OR "audiokitob" OR "hikoya" OR "roman"))',
+    ru: 'mediatype:audio AND (language:rus OR language:russian) AND (collection:librivoxaudio OR subject:audiobook OR title:"аудиокнига")',
+    en: 'mediatype:audio AND (language:eng OR language:english) AND collection:librivoxaudio',
+    other: 'mediatype:audio AND collection:librivoxaudio AND NOT language:(eng OR english OR rus OR russian OR uzb OR uzbek)'
+  };
 
   function escapeHtml(s) {
     return String(s || "")
@@ -74,6 +82,7 @@
     .ab-search-row {
       display: flex;
       gap: 6px;
+      margin-bottom: 10px;
     }
     .ab-search-wrap {
       position: relative;
@@ -122,6 +131,31 @@
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    /* TILLAR GURUHI */
+    .ab-lang-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .ab-lang-btn {
+      flex: 1;
+      white-space: nowrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color, #d1d5db);
+      background: var(--secondary-bg, #f4f5f7);
+      color: var(--text-color, #1c1c1e);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ab-lang-btn.active {
+      background: var(--accent-color, #2481cc);
+      color: #ffffff;
+      border-color: var(--accent-color, #2481cc);
     }
 
     .ab-list {
@@ -317,7 +351,6 @@
     playTrackAt(prev);
   }
 
-  // Pleyer tugmalari
   document.getElementById("ab-btn-shuffle").onclick = (e) => {
     isShuffle = !isShuffle;
     e.currentTarget.classList.toggle("active", isShuffle);
@@ -354,7 +387,6 @@
     }
   });
 
-  // Kitob bosilganda MP3 fayllarini olib darhol chalish
   async function openAndPlayBook(identifier, bookTitle, iconEl) {
     if (currentBookId === identifier && playlist.length) {
       if (audio.paused) audio.play().catch(() => {});
@@ -401,9 +433,8 @@
     box.innerHTML = `<div class="ab-status">⏳ Audio kitoblar yuklanmoqda...</div>`;
 
     const q = queryText.trim();
-    const archiveQ = q
-      ? `mediatype:audio AND (${q})`
-      : `mediatype:audio AND (uzbek OR ozbek OR "audio kitob" OR collection:librivoxaudio)`;
+    const baseQuery = LANG_QUERIES[currentLang] || LANG_QUERIES.uz;
+    const archiveQ = q ? `${baseQuery} AND (${q})` : baseQuery;
 
     try {
       const apiUrl =
@@ -416,7 +447,7 @@
       const docs = data?.response?.docs || [];
 
       if (!docs.length) {
-        box.innerHTML = `<div class="ab-status">😔 Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</div>`;
+        box.innerHTML = `<div class="ab-status">😔 Bu tilda hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</div>`;
         return;
       }
 
@@ -465,6 +496,12 @@
           </div>
           <button type="button" class="ab-search-btn" id="ab-search-btn">Izlash</button>
         </div>
+        <div class="ab-lang-tabs">
+          <button type="button" class="ab-lang-btn active" data-lang="uz">🇺🇿 O‘zbekcha</button>
+          <button type="button" class="ab-lang-btn" data-lang="ru">🇷🇺 Ruscha</button>
+          <button type="button" class="ab-lang-btn" data-lang="en">🇬🇧 Inglizcha</button>
+          <button type="button" class="ab-lang-btn" data-lang="other">🌍 Boshqa</button>
+        </div>
       </div>
       <div class="ab-list" id="ab-list-box"></div>
     `;
@@ -492,6 +529,15 @@
       searchBooks("");
       inp.focus();
     };
+
+    overlay.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.onclick = () => {
+        currentLang = btn.getAttribute("data-lang");
+        overlay.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        searchBooks(inp.value);
+      };
+    });
 
     searchBooks("");
   }
