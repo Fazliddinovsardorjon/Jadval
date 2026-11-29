@@ -1,13 +1,31 @@
-const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGrEx087UN3cTHgej6BMFuo3TS7EA_Um9vn7Ckx8p7iKM31ZXlHv4/exec";
+// =========================================================
+// YOUTUBE AUDIO KITOBLAR RO'YXATI
+// Yangi kitob qo'shish uchun pastdagi qatorlardan birini nusxalab,
+// YouTube havolasini (url), nomini (title), muallifini (author) va tilini (lang) yozing.
+// Tillar: "uz" (O'zbekcha), "ru" (Ruscha), "en" (Inglizcha), "other" (Boshqa)
+// =========================================================
+const YOUTUBE_BOOKS = [
+  {
+    title: "O'tkan kunlar (Audio kitob)",
+    author: "Abdulla Qodiriy",
+    lang: "uz",
+    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" // <-- Shu yerga haqiqiy YouTube havolasini qo'ying
+  },
+  {
+    title: "Sariq devni minib",
+    author: "Xudoyberdi To'xtaboyev",
+    lang: "uz",
+    url: "https://youtu.be/dQw4w9WgXcQ" // <-- Shu yerga haqiqiy YouTube havolasini qo'ying
+  }
+];
 
-(function initTelegramAudioBooks() {
-  let allBooks = [];
+(function initYouTubeAudioBooks() {
   let filteredBooks = [];
   let currentIdx = -1;
   let currentLang = "uz";
-  let isShuffle = false;
-  let isRepeat = false;
-  const audio = new Audio();
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingVideoId = null;
 
   function escapeHtml(s) {
     return String(s || "")
@@ -17,12 +35,29 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
       .replace(/"/g, "&quot;");
   }
 
-  function fmtTime(sec) {
-    if (!isFinite(sec) || sec < 0) return "00:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  function extractYouTubeId(input) {
+    const str = String(input || "").trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+    const match = str.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : "";
   }
+
+  // YouTube IFrame API ni yuklash
+  if (!window.YT) {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  }
+
+  const prevOnReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () {
+    if (typeof prevOnReady === "function") prevOnReady();
+    ytReady = true;
+    if (pendingVideoId) {
+      createOrLoadPlayer(pendingVideoId);
+      pendingVideoId = null;
+    }
+  };
 
   const style = document.createElement("style");
   style.textContent = `
@@ -35,7 +70,7 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
       display: none;
       flex-direction: column;
       overflow-y: auto;
-      padding: 0 14px 160px;
+      padding: 0 14px 40px;
       box-sizing: border-box;
     }
     #ab-overlay.open { display: flex; }
@@ -110,6 +145,51 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
       color: #ffffff;
       border-color: var(--accent-color, #2481cc);
     }
+    #ab-yt-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--secondary-bg, #f4f5f7);
+      border: 1.5px solid var(--border-color, #d1d5db);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    #ab-yt-box.show { display: flex; }
+    .ab-yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+    .ab-yt-frame-wrap iframe,
+    .ab-yt-frame-wrap #ab-yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .ab-yt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ab-yt-now-title { font-size: 13px; font-weight: 800; line-height: 1.3; }
+    .ab-yt-now-author { font-size: 11px; color: var(--hint-color, #6b7280); }
+    .ab-yt-nav { display: flex; gap: 6px; flex-shrink: 0; }
+    .ab-nav-btn {
+      border: 1px solid var(--border-color, #d1d5db);
+      background: var(--bg-color, #ffffff);
+      color: var(--text-color, #1c1c1e);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
     .ab-list { display: flex; flex-direction: column; gap: 8px; }
     .ab-card {
       display: flex;
@@ -149,56 +229,6 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
       padding: 28px 12px;
       font-size: 14px;
       color: var(--hint-color, #6b7280);
-      line-height: 1.5;
-    }
-    #ab-bottom-player {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 9990;
-      background: var(--secondary-bg, #f4f5f7);
-      border-top: 1.5px solid var(--border-color, #d1d5db);
-      padding: 10px 14px 14px;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.14);
-      display: none;
-      flex-direction: column;
-      gap: 7px;
-    }
-    #ab-bottom-player.show { display: flex; }
-    .ab-bp-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ab-bp-sub { font-size: 11px; color: var(--hint-color, #6b7280); }
-    .ab-prog-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--hint-color, #6b7280);
-      font-variant-numeric: tabular-nums;
-    }
-    .ab-range { flex: 1; accent-color: var(--accent-color, #2481cc); height: 4px; cursor: pointer; }
-    .ab-controls { display: flex; align-items: center; justify-content: space-around; padding-top: 2px; }
-    .ab-ctrl-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-color, #1c1c1e);
-      font-size: 19px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ab-ctrl-btn.active { color: var(--accent-color, #2481cc); background: rgba(36, 129, 204, 0.14); }
-    .ab-ctrl-play {
-      width: 48px;
-      height: 48px;
-      background: var(--accent-color, #2481cc);
-      color: #ffffff;
-      font-size: 20px;
-      box-shadow: 0 3px 10px rgba(36, 129, 204, 0.35);
     }
   `;
   document.head.appendChild(style);
@@ -207,173 +237,93 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
   overlay.id = "ab-overlay";
   document.body.appendChild(overlay);
 
-  const playerBar = document.createElement("div");
-  playerBar.id = "ab-bottom-player";
-  playerBar.innerHTML = `
-    <div>
-      <div class="ab-bp-title" id="ab-bp-title">—</div>
-      <div class="ab-bp-sub" id="ab-bp-sub">—</div>
-    </div>
-    <div class="ab-prog-row">
-      <span id="ab-t-cur">00:00</span>
-      <input type="range" id="ab-range" class="ab-range" min="0" max="100" value="0">
-      <span id="ab-t-dur">00:00</span>
-    </div>
-    <div class="ab-controls">
-      <button type="button" class="ab-ctrl-btn" id="ab-btn-shuffle" title="Aralashtirish">🔀</button>
-      <button type="button" class="ab-ctrl-btn" id="ab-btn-prev" title="Orqaga">⏮</button>
-      <button type="button" class="ab-ctrl-btn ab-ctrl-play" id="ab-btn-play" title="Pauza / Boshlash">▶</button>
-      <button type="button" class="ab-ctrl-btn" id="ab-btn-next" title="Oldiga">⏭</button>
-      <button type="button" class="ab-ctrl-btn" id="ab-btn-repeat" title="Takrorlash">🔁</button>
-    </div>
-  `;
-  document.body.appendChild(playerBar);
-
-  function updatePlayUI() {
-    const playBtn = document.getElementById("ab-btn-play");
-    if (playBtn) playBtn.textContent = audio.paused ? "▶" : "⏸";
-    const curBook = filteredBooks[currentIdx];
-    overlay.querySelectorAll(".ab-card").forEach((card) => {
-      const isCur = curBook && card.getAttribute("data-uid") === curBook.uid;
-      card.classList.toggle("playing", Boolean(isCur));
-      const ic = card.querySelector(".ab-play-ic");
-      if (ic && ic.textContent !== "⏳") {
-        ic.textContent = isCur && !audio.paused ? "⏸" : "▶";
+  function createOrLoadPlayer(videoId) {
+    if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+      ytPlayer.loadVideoById(videoId);
+      return;
+    }
+    if (!window.YT || !window.YT.Player) {
+      pendingVideoId = videoId;
+      return;
+    }
+    ytPlayer = new window.YT.Player("ab-yt-player", {
+      videoId: videoId,
+      playerVars: {
+        autoplay: 1,
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1
+      },
+      events: {
+        onStateChange: function (e) {
+          if (e.data === 0) playNext(); // Tugaganda keyingisiga o'tish
+        }
       }
     });
   }
 
-  async function playBookAt(idx) {
+  function playBookAt(idx) {
     if (idx < 0 || idx >= filteredBooks.length) return;
     const book = filteredBooks[idx];
-
-    if (idx === currentIdx && audio.src) {
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-      updatePlayUI();
-      return;
-    }
+    const videoId = extractYouTubeId(book.url);
+    if (!videoId) return;
 
     currentIdx = idx;
-    document.getElementById("ab-bp-title").textContent = book.title;
-    document.getElementById("ab-bp-sub").textContent = "⏳ Yuklanmoqda... • " + book.author;
-    playerBar.classList.add("show");
+    const ytBox = document.getElementById("ab-yt-box");
+    ytBox.classList.add("show");
+    document.getElementById("ab-yt-now-title").textContent = book.title;
+    document.getElementById("ab-yt-now-author").textContent = "✍️ " + book.author;
 
-    const card = overlay.querySelector(`[data-uid="${book.uid}"] .ab-play-ic`);
-    if (card) card.textContent = "⏳";
+    overlay.querySelectorAll(".ab-card").forEach((card) => {
+      const isCur = Number(card.getAttribute("data-idx")) === currentIdx;
+      card.classList.toggle("playing", isCur);
+      const ic = card.querySelector(".ab-play-ic");
+      if (ic) ic.textContent = isCur ? "🔊" : "▶";
+    });
 
-    try {
-      const res = await fetch(
-        AUDIO_API_URL + "?action=audio_play&file_id=" + encodeURIComponent(book.id) + "&t=" + Date.now(),
-        { redirect: "follow" }
-      );
-      const data = await res.json();
-      if (data && data.ok && data.url) {
-        document.getElementById("ab-bp-sub").textContent = book.author;
-        audio.src = data.url;
-        audio.play().catch(() => {});
-        if (card) card.textContent = "⏸";
-        updatePlayUI();
-      } else {
-        if (card) card.textContent = "▶";
-        document.getElementById("ab-bp-sub").textContent = "⚠️ " + (data.error || "Yuklab bo‘lmadi");
-      }
-    } catch (e) {
-      if (card) card.textContent = "▶";
-      document.getElementById("ab-bp-sub").textContent = "⚠️ Aloqa xatosi";
-    }
+    createOrLoadPlayer(videoId);
+    overlay.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function playNext() {
     if (!filteredBooks.length) return;
-    if (isShuffle) playBookAt(Math.floor(Math.random() * filteredBooks.length));
-    else playBookAt((currentIdx + 1) % filteredBooks.length);
+    playBookAt((currentIdx + 1) % filteredBooks.length);
   }
 
   function playPrev() {
     if (!filteredBooks.length) return;
-    const prev = currentIdx > 0 ? currentIdx - 1 : filteredBooks.length - 1;
-    playBookAt(prev);
+    playBookAt(currentIdx > 0 ? currentIdx - 1 : filteredBooks.length - 1);
   }
-
-  document.getElementById("ab-btn-shuffle").onclick = (e) => {
-    isShuffle = !isShuffle;
-    e.currentTarget.classList.toggle("active", isShuffle);
-  };
-  document.getElementById("ab-btn-repeat").onclick = (e) => {
-    isRepeat = !isRepeat;
-    audio.loop = isRepeat;
-    e.currentTarget.classList.toggle("active", isRepeat);
-  };
-  document.getElementById("ab-btn-prev").onclick = playPrev;
-  document.getElementById("ab-btn-next").onclick = playNext;
-  document.getElementById("ab-btn-play").onclick = () => {
-    if (!audio.src) {
-      if (filteredBooks.length) playBookAt(0);
-      return;
-    }
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
-    updatePlayUI();
-  };
-
-  const rangeEl = document.getElementById("ab-range");
-  audio.addEventListener("timeupdate", () => {
-    if (!audio.duration) return;
-    document.getElementById("ab-t-cur").textContent = fmtTime(audio.currentTime);
-    document.getElementById("ab-t-dur").textContent = fmtTime(audio.duration);
-    rangeEl.value = Math.floor((audio.currentTime / audio.duration) * 100);
-  });
-  audio.addEventListener("play", updatePlayUI);
-  audio.addEventListener("pause", updatePlayUI);
-  audio.addEventListener("ended", () => { if (!isRepeat) playNext(); });
-  rangeEl.addEventListener("input", () => {
-    if (audio.duration) audio.currentTime = (rangeEl.value / 100) * audio.duration;
-  });
 
   function renderList(searchText = "") {
     const box = document.getElementById("ab-list-box");
     if (!box) return;
     const q = searchText.trim().toLowerCase();
 
-    filteredBooks = allBooks.filter((b) => {
+    filteredBooks = YOUTUBE_BOOKS.filter((b) => {
       const langOk = (b.lang || "uz") === currentLang;
       const searchOk = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
       return langOk && searchOk;
     });
 
     if (!filteredBooks.length) {
-      box.innerHTML = `<div class="ab-status">Bu bo‘limda hozircha audio kitob yo‘q.<br>Audio baza kanalingizga MP3 tashlasangiz shu yerda avtomatik chiqadi!</div>`;
+      box.innerHTML = `<div class="ab-status">Bu bo‘limda hozircha audio kitob yo‘q.</div>`;
       return;
     }
 
     box.innerHTML = filteredBooks.map((b, i) => `
-      <button type="button" class="ab-card" data-uid="${escapeHtml(b.uid)}" data-idx="${i}">
+      <button type="button" class="ab-card ${i === currentIdx ? "playing" : ""}" data-idx="${i}">
         <div style="min-width:0;">
           <div class="ab-item-title">${escapeHtml(b.title)}</div>
           <div class="ab-item-author">✍️ ${escapeHtml(b.author)}</div>
         </div>
-        <div class="ab-play-ic">▶</div>
+        <div class="ab-play-ic">${i === currentIdx ? "🔊" : "▶"}</div>
       </button>
     `).join("");
 
     box.querySelectorAll("[data-idx]").forEach((btn) => {
       btn.onclick = () => playBookAt(Number(btn.getAttribute("data-idx")));
     });
-    updatePlayUI();
-  }
-
-  async function fetchBooks() {
-    const box = document.getElementById("ab-list-box");
-    if (box) box.innerHTML = `<div class="ab-status">⏳ Audio kitoblar yuklanmoqda...</div>`;
-    try {
-      const res = await fetch(AUDIO_API_URL + "?action=audio_list&t=" + Date.now(), { redirect: "follow" });
-      const data = await res.json();
-      allBooks = (data && data.ok && Array.isArray(data.books)) ? data.books : [];
-      renderList(document.getElementById("ab-search-inp")?.value || "");
-    } catch (e) {
-      if (box) box.innerHTML = `<div class="ab-status">⚠️ Bazaga ulanib bo‘lmadi. Qayta urinib ko‘ring.</div>`;
-    }
   }
 
   function renderShell() {
@@ -396,14 +346,32 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
           <button type="button" class="ab-lang-btn" data-lang="other">🌍 Boshqa</button>
         </div>
       </div>
+
+      <div id="ab-yt-box">
+        <div class="ab-yt-frame-wrap">
+          <div id="ab-yt-player"></div>
+        </div>
+        <div class="ab-yt-meta">
+          <div style="min-width:0;">
+            <div class="ab-yt-now-title" id="ab-yt-now-title">—</div>
+            <div class="ab-yt-now-author" id="ab-yt-now-author">—</div>
+          </div>
+          <div class="ab-yt-nav">
+            <button type="button" class="ab-nav-btn" id="ab-yt-prev">⏮</button>
+            <button type="button" class="ab-nav-btn" id="ab-yt-next">⏭</button>
+          </div>
+        </div>
+      </div>
+
       <div class="ab-list" id="ab-list-box"></div>
     `;
 
     document.getElementById("ab-close-btn").onclick = () => {
       overlay.classList.remove("open");
-      playerBar.classList.remove("show");
-      audio.pause();
+      if (ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
     };
+    document.getElementById("ab-yt-prev").onclick = playPrev;
+    document.getElementById("ab-yt-next").onclick = playNext;
 
     const inp = document.getElementById("ab-search-inp");
     const clearBtn = document.getElementById("ab-clear-btn");
@@ -422,20 +390,19 @@ const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbwK-ng6QmwX_dinGr
     overlay.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.onclick = () => {
         currentLang = btn.getAttribute("data-lang");
+        currentIdx = -1;
         overlay.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         renderList(inp.value);
       };
     });
 
-    fetchBooks();
+    renderList("");
   }
 
   function openAudioBooks() {
     overlay.classList.add("open");
     if (!overlay.innerHTML.trim()) renderShell();
-    else fetchBooks();
-    if (audio.src) playerBar.classList.add("show");
   }
 
   const watcher = setInterval(() => {
