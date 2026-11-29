@@ -376,28 +376,33 @@
 
   window.openLogicArena = openLogicArena;
 
-  function injectHomeCard() {
+    function injectHomeCard() {
     if (document.getElementById("la-home-card")) return;
 
-    // Aynan "Imtihonlar" kartasining o'zini (Testlar yozuvi kirmagan eng ichki blokni) topamiz
-    const matches = Array.from(document.querySelectorAll("div, button, a")).filter(el => {
-      const txt = (el.textContent || "").trim();
-      return /Imtihonlar/i.test(txt) && /DTM/i.test(txt) && !/Testlar/i.test(txt);
-    });
-    const imtihonCard = matches[matches.length - 1];
-    if (!imtihonCard || !imtihonCard.parentElement) return;
+    const allEls = Array.from(document.querySelectorAll("div, button, a, h2, h3, span, p"));
+    const imtihonTitle = allEls.find(el => el.children.length === 0 && /^Imtihonlar$/i.test((el.textContent || "").trim()));
+    const testlarTitle = allEls.find(el => el.children.length === 0 && /^Testlar$/i.test((el.textContent || "").trim()));
+    if (!imtihonTitle || !testlarTitle) return;
+
+    // "Imtihonlar" va "Testlar" kartalarining umumiy ota konteynerini (grid) topamiz
+    let imtihonCard = imtihonTitle;
+    while (imtihonCard.parentElement && !imtihonCard.parentElement.contains(testlarTitle)) {
+      imtihonCard = imtihonCard.parentElement;
+    }
+    const gridContainer = imtihonCard.parentElement;
+    if (!gridContainer) return;
 
     const card = document.createElement("div");
     card.id = "la-home-card";
     card.className = imtihonCard.className || "";
-    card.style.cssText = "cursor:pointer;padding:16px;border-radius:18px;background:var(--secondary-bg,#1c1d21);border:1px solid var(--border-color,rgba(255,255,255,0.1));display:flex;flex-direction:column;gap:8px;box-sizing:border-box;";
+    card.style.cssText = "grid-column: 1 / -1; cursor: pointer; padding: 16px; border-radius: 18px; background: var(--secondary-bg, #1c1d21); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;";
     card.innerHTML = `
       <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6366f1);display:flex;align-items:center;justify-content:center;font-size:22px;">🧠</div>
       <div style="font-size:16px;font-weight:800;color:var(--text-color,#fff);">Mantiqiy savollar</div>
       <div style="font-size:12px;color:var(--hint-color,#9ca3af);line-height:1.35;">200 ta savol, yumaloq stol va 1 daqiqa ovozli muhokama</div>
     `;
     card.onclick = openLogicArena;
-    imtihonCard.parentElement.appendChild(card);
+    gridContainer.appendChild(card);
   }
 
   setInterval(injectHomeCard, 500);
