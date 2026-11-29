@@ -1,19 +1,13 @@
-(function initOpenAudioBooks() {
-  let playlist = [];
-  let currentTrackIdx = -1;
-  let currentBookId = null;
+const AUDIO_API_URL = "https://script.google.com/macros/s/AKfycbzQTltmDurab-IzwmHp0p2OOnx-UaVsrl3gHQHmTKcXTtugxxjBM892QOzTUtibZIA3/exec";
+
+(function initTelegramAudioBooks() {
+  let allBooks = [];
+  let filteredBooks = [];
+  let currentIdx = -1;
   let currentLang = "uz";
   let isShuffle = false;
   let isRepeat = false;
   const audio = new Audio();
-
-  const LANG_QUERIES = {
-        uz: 'mediatype:audio AND (language:uzb OR language:uzbek OR title:("audio kitob" OR "audiokitob" OR "o\'zbek" OR "ozbek" OR "uzbek" OR "hikoya" OR "ertak" OR "qissa"))',
-
-    ru: 'mediatype:audio AND (language:rus OR language:russian) AND (collection:librivoxaudio OR subject:audiobook OR title:"аудиокнига")',
-    en: 'mediatype:audio AND (language:eng OR language:english) AND collection:librivoxaudio',
-    other: 'mediatype:audio AND collection:librivoxaudio AND NOT language:(eng OR english OR rus OR russian OR uzb OR uzbek)'
-  };
 
   function escapeHtml(s) {
     return String(s || "")
@@ -80,16 +74,11 @@
       text-align: center;
     }
 
-    .ab-search-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
     .ab-search-wrap {
       position: relative;
-      flex: 1;
       display: flex;
       align-items: center;
+      margin-bottom: 10px;
     }
     .ab-search-icon {
       position: absolute;
@@ -101,7 +90,7 @@
     .ab-input {
       width: 100%;
       box-sizing: border-box;
-      padding: 10px 32px 10px 36px;
+      padding: 10px 34px 10px 36px;
       border-radius: 12px;
       border: 1.5px solid var(--border-color, #d1d5db);
       background: var(--secondary-bg, #f4f5f7);
@@ -112,7 +101,7 @@
     .ab-input:focus { border-color: var(--accent-color, #2481cc); }
     .ab-clear {
       position: absolute;
-      right: 8px;
+      right: 10px;
       border: none;
       background: none;
       color: var(--hint-color, #6b7280);
@@ -122,24 +111,11 @@
       display: none;
     }
     .ab-clear.show { display: block; }
-    .ab-search-btn {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent-color, #2481cc);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
 
-    /* TILLAR GURUHI */
     .ab-lang-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
     }
     .ab-lang-btn {
       flex: 1;
@@ -165,21 +141,23 @@
       gap: 8px;
     }
     .ab-card {
-      border-radius: 14px;
-      background: var(--secondary-bg, #f4f5f7);
-      border: 1.5px solid var(--border-color, #e5e7eb);
-      padding: 12px 14px;
-    }
-    .ab-card.playing {
-      border-color: var(--accent-color, #2481cc);
-      background: rgba(36, 129, 204, 0.08);
-    }
-    .ab-card-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--secondary-bg, #f4f5f7);
+      border: 1.5px solid var(--border-color, #e5e7eb);
       cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text-color, #1c1c1e);
+      box-sizing: border-box;
+    }
+    .ab-card.playing {
+      border-color: var(--accent-color, #2481cc);
+      background: rgba(36, 129, 204, 0.1);
     }
     .ab-item-title { font-size: 14px; font-weight: 800; line-height: 1.3; }
     .ab-item-author { font-size: 12px; color: var(--hint-color, #6b7280); margin-top: 2px; }
@@ -200,9 +178,9 @@
       padding: 28px 12px;
       font-size: 14px;
       color: var(--hint-color, #6b7280);
+      line-height: 1.5;
     }
 
-    /* PASTKI QOTIRILGAN AUDIO PLEYER */
     #ab-bottom-player {
       position: fixed;
       left: 0;
@@ -229,9 +207,6 @@
     .ab-bp-sub {
       font-size: 11px;
       color: var(--hint-color, #6b7280);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .ab-prog-row {
       display: flex;
@@ -247,8 +222,6 @@
       height: 4px;
       cursor: pointer;
     }
-
-    /* 5 TA TUGMA: Aralashtirish | Orqaga | Pauza | Oldiga | Takrorlash */
     .ab-controls {
       display: flex;
       align-items: center;
@@ -313,9 +286,10 @@
     const playBtn = document.getElementById("ab-btn-play");
     if (playBtn) playBtn.textContent = audio.paused ? "▶" : "⏸";
 
+    const curBook = filteredBooks[currentIdx];
     overlay.querySelectorAll(".ab-card").forEach((card) => {
-      const isCur = card.getAttribute("data-bid") === currentBookId;
-      card.classList.toggle("playing", isCur);
+      const isCur = curBook && card.getAttribute("data-uid") === curBook.uid;
+      card.classList.toggle("playing", Boolean(isCur));
       const ic = card.querySelector(".ab-play-ic");
       if (ic && ic.textContent !== "⏳") {
         ic.textContent = isCur && !audio.paused ? "⏸" : "▶";
@@ -323,33 +297,57 @@
     });
   }
 
-  function playTrackAt(idx) {
-    if (!playlist.length || idx < 0 || idx >= playlist.length) return;
-    currentTrackIdx = idx;
-    const track = playlist[idx];
+  async function playBookAt(idx) {
+    if (idx < 0 || idx >= filteredBooks.length) return;
+    const book = filteredBooks[idx];
 
-    document.getElementById("ab-bp-title").textContent = track.bookTitle;
-    document.getElementById("ab-bp-sub").textContent = `${idx + 1}/${playlist.length} • ${track.trackName}`;
+    if (idx === currentIdx && audio.src) {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+      updatePlayUI();
+      return;
+    }
 
-    audio.src = track.url;
-    audio.play().catch(() => {});
+    currentIdx = idx;
+    document.getElementById("ab-bp-title").textContent = book.title;
+    document.getElementById("ab-bp-sub").textContent = "⏳ Yuklanmoqda... • " + book.author;
     playerBar.classList.add("show");
-    updatePlayUI();
-  }
 
-  function playNext() {
-    if (!playlist.length) return;
-    if (isShuffle) {
-      playTrackAt(Math.floor(Math.random() * playlist.length));
-    } else {
-      playTrackAt((currentTrackIdx + 1) % playlist.length);
+    const card = overlay.querySelector(`[data-uid="${book.uid}"] .ab-play-ic`);
+    if (card) card.textContent = "⏳";
+
+    try {
+      const res = await fetch(
+        AUDIO_API_URL + "?action=audio_play&file_id=" + encodeURIComponent(book.id) + "&t=" + Date.now(),
+        { redirect: "follow" }
+      );
+      const data = await res.json();
+      if (data && data.ok && data.url) {
+        document.getElementById("ab-bp-sub").textContent = book.author;
+        audio.src = data.url;
+        audio.play().catch(() => {});
+        if (card) card.textContent = "⏸";
+        updatePlayUI();
+      } else {
+        if (card) card.textContent = "▶";
+        document.getElementById("ab-bp-sub").textContent = "⚠️ " + (data.error || "Yuklab bo‘lmadi");
+      }
+    } catch (e) {
+      if (card) card.textContent = "▶";
+      document.getElementById("ab-bp-sub").textContent = "⚠️ Aloqa xatosi";
     }
   }
 
+  function playNext() {
+    if (!filteredBooks.length) return;
+    if (isShuffle) playBookAt(Math.floor(Math.random() * filteredBooks.length));
+    else playBookAt((currentIdx + 1) % filteredBooks.length);
+  }
+
   function playPrev() {
-    if (!playlist.length) return;
-    const prev = currentTrackIdx > 0 ? currentTrackIdx - 1 : playlist.length - 1;
-    playTrackAt(prev);
+    if (!filteredBooks.length) return;
+    const prev = currentIdx > 0 ? currentIdx - 1 : filteredBooks.length - 1;
+    playBookAt(prev);
   }
 
   document.getElementById("ab-btn-shuffle").onclick = (e) => {
@@ -364,7 +362,10 @@
   document.getElementById("ab-btn-prev").onclick = playPrev;
   document.getElementById("ab-btn-next").onclick = playNext;
   document.getElementById("ab-btn-play").onclick = () => {
-    if (!audio.src) return;
+    if (!audio.src) {
+      if (filteredBooks.length) playBookAt(0);
+      return;
+    }
     if (audio.paused) audio.play().catch(() => {});
     else audio.pause();
     updatePlayUI();
@@ -383,101 +384,51 @@
     if (!isRepeat) playNext();
   });
   rangeEl.addEventListener("input", () => {
-    if (audio.duration) {
-      audio.currentTime = (rangeEl.value / 100) * audio.duration;
-    }
+    if (audio.duration) audio.currentTime = (rangeEl.value / 100) * audio.duration;
   });
 
-  async function openAndPlayBook(identifier, bookTitle, iconEl) {
-    if (currentBookId === identifier && playlist.length) {
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-      updatePlayUI();
+  function renderList(searchText = "") {
+    const box = document.getElementById("ab-list-box");
+    if (!box) return;
+    const q = searchText.trim().toLowerCase();
+
+    filteredBooks = allBooks.filter((b) => {
+      const langOk = (b.lang || "uz") === currentLang;
+      const searchOk = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+      return langOk && searchOk;
+    });
+
+    if (!filteredBooks.length) {
+      box.innerHTML = `<div class="ab-status">Bu bo‘limda hozircha audio kitob yo‘q.<br>Audio baza kanalingizga MP3 tashlasangiz shu yerda avtomatik chiqadi!</div>`;
       return;
     }
 
-    iconEl.textContent = "⏳";
-    try {
-      const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(identifier)}`);
-      const data = await res.json();
-      const files = Array.isArray(data.files) ? data.files : [];
+    box.innerHTML = filteredBooks.map((b, i) => `
+      <button type="button" class="ab-card" data-uid="${escapeHtml(b.uid)}" data-idx="${i}">
+        <div style="min-width:0;">
+          <div class="ab-item-title">${escapeHtml(b.title)}</div>
+          <div class="ab-item-author">✍️ ${escapeHtml(b.author)}</div>
+        </div>
+        <div class="ab-play-ic">▶</div>
+      </button>
+    `).join("");
 
-      let mp3s = files.filter((f) => f.name && /\.mp3$/i.test(f.name) && !/_64kb\.mp3$/i.test(f.name));
-      if (!mp3s.length) {
-        mp3s = files.filter((f) => f.name && /\.mp3$/i.test(f.name));
-      }
-
-      if (!mp3s.length) {
-        iconEl.textContent = "▶";
-        alert("Bu kitobda MP3 audio topilmadi. Boshqa kitobni tanlab ko‘ring.");
-        return;
-      }
-
-      currentBookId = identifier;
-      playlist = mp3s.map((f) => ({
-        bookTitle: bookTitle,
-        trackName: (f.title || f.name).replace(/\.mp3$/i, ""),
-        url: `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(f.name)}`
-      }));
-
-      iconEl.textContent = "⏸";
-      playTrackAt(0);
-    } catch (e) {
-      iconEl.textContent = "▶";
-      alert("Audioni yuklashda xatolik. Internetni tekshiring.");
-    }
+    box.querySelectorAll("[data-idx]").forEach((btn) => {
+      btn.onclick = () => playBookAt(Number(btn.getAttribute("data-idx")));
+    });
+    updatePlayUI();
   }
 
-  async function searchBooks(queryText = "") {
+  async function fetchBooks() {
     const box = document.getElementById("ab-list-box");
-    if (!box) return;
-    box.innerHTML = `<div class="ab-status">⏳ Audio kitoblar yuklanmoqda...</div>`;
-
-    const q = queryText.trim();
-    const baseQuery = LANG_QUERIES[currentLang] || LANG_QUERIES.uz;
-    const archiveQ = q ? `${baseQuery} AND (${q})` : baseQuery;
-
+    if (box) box.innerHTML = `<div class="ab-status">⏳ Audio kitoblar yuklanmoqda...</div>`;
     try {
-      const apiUrl =
-        "https://archive.org/advancedsearch.php?q=" +
-        encodeURIComponent(archiveQ) +
-        "&fl[]=identifier&fl[]=title&fl[]=creator&rows=35&page=1&output=json";
-
-      const res = await fetch(apiUrl);
+      const res = await fetch(AUDIO_API_URL + "?action=audio_list&t=" + Date.now(), { redirect: "follow" });
       const data = await res.json();
-      const docs = data?.response?.docs || [];
-
-      if (!docs.length) {
-        box.innerHTML = `<div class="ab-status">😔 Bu tilda hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</div>`;
-        return;
-      }
-
-      box.innerHTML = docs.map((d) => {
-        const isCur = d.identifier === currentBookId;
-        const ic = isCur && !audio.paused ? "⏸" : "▶";
-        return `
-          <div class="ab-card ${isCur ? "playing" : ""}" data-bid="${escapeHtml(d.identifier)}">
-            <div class="ab-card-row" data-play-id="${escapeHtml(d.identifier)}" data-play-title="${escapeHtml(d.title || "Audio kitob")}">
-              <div style="min-width:0;">
-                <div class="ab-item-title">${escapeHtml(d.title || "Nomsiz audio kitob")}</div>
-                <div class="ab-item-author">✍️ ${escapeHtml(d.creator || "Audio kitob")}</div>
-              </div>
-              <div class="ab-play-ic">${ic}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      box.querySelectorAll("[data-play-id]").forEach((row) => {
-        row.onclick = () => {
-          const id = row.getAttribute("data-play-id");
-          const title = row.getAttribute("data-play-title");
-          const ic = row.querySelector(".ab-play-ic");
-          openAndPlayBook(id, title, ic);
-        };
-      });
+      allBooks = (data && data.ok && Array.isArray(data.books)) ? data.books : [];
+      renderList(document.getElementById("ab-search-inp")?.value || "");
     } catch (e) {
-      box.innerHTML = `<div class="ab-status">⚠️ Aloqa xatosi. Qayta urinib ko‘ring.</div>`;
+      if (box) box.innerHTML = `<div class="ab-status">⚠️ Bazaga ulanib bo‘lmadi. Qayta urinib ko‘ring.</div>`;
     }
   }
 
@@ -489,13 +440,10 @@
           <h2 class="ab-title">🎧 Audio kitoblar</h2>
           <div style="width:64px;"></div>
         </div>
-        <div class="ab-search-row">
-          <div class="ab-search-wrap">
-            <span class="ab-search-icon">🔍</span>
-            <input type="text" id="ab-search-inp" class="ab-input" placeholder="Kitob yoki muallif qidirish...">
-            <button type="button" id="ab-clear-btn" class="ab-clear">✕</button>
-          </div>
-          <button type="button" class="ab-search-btn" id="ab-search-btn">Izlash</button>
+        <div class="ab-search-wrap">
+          <span class="ab-search-icon">🔍</span>
+          <input type="text" id="ab-search-inp" class="ab-input" placeholder="Kitob yoki muallif qidirish...">
+          <button type="button" id="ab-clear-btn" class="ab-clear">✕</button>
         </div>
         <div class="ab-lang-tabs">
           <button type="button" class="ab-lang-btn active" data-lang="uz">🇺🇿 O‘zbekcha</button>
@@ -515,19 +463,15 @@
 
     const inp = document.getElementById("ab-search-inp");
     const clearBtn = document.getElementById("ab-clear-btn");
-    const run = () => searchBooks(inp.value);
 
-    document.getElementById("ab-search-btn").onclick = run;
     inp.addEventListener("input", () => {
       clearBtn.classList.toggle("show", inp.value.length > 0);
-    });
-    inp.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") run();
+      renderList(inp.value);
     });
     clearBtn.onclick = () => {
       inp.value = "";
       clearBtn.classList.remove("show");
-      searchBooks("");
+      renderList("");
       inp.focus();
     };
 
@@ -536,17 +480,18 @@
         currentLang = btn.getAttribute("data-lang");
         overlay.querySelectorAll("[data-lang]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        searchBooks(inp.value);
+        renderList(inp.value);
       };
     });
 
-    searchBooks("");
+    fetchBooks();
   }
 
   function openAudioBooks() {
     overlay.classList.add("open");
     if (!overlay.innerHTML.trim()) renderShell();
-    if (playlist.length) playerBar.classList.add("show");
+    else fetchBooks();
+    if (audio.src) playerBar.classList.add("show");
   }
 
   const watcher = setInterval(() => {
