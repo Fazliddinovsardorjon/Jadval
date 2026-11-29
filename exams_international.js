@@ -1,10 +1,18 @@
 (function initInternationalExams() {
   const EXAMS = [
     {
-      id: "ielts", name: "IELTS", fullName: "International English Language Testing System",
-      flag: "🇬🇧", types: "Academic / General Training",
+      id: "ielts",
+      name: "IELTS (Ingliz tili)",
+      shortName: "IELTS",
+      fullName: "International English Language Testing System",
+      flag: "🇬🇧",
+      badgeQuestions: "4 bo‘lim (80+ savol)",
+      badgeTime: "2 soat 45 daqiqa",
+      badgeScore: "Maks: Band 9.0",
+      selectLabel: "Turi",
+      options: ["Academic (Akademik)", "General Training (Umumiy)"],
       format: "Kompyuter (CD-IELTS) yoki Qog‘oz (PB-IELTS)",
-      totalTime: "2 soat 45 daqiqa", scoring: "Band 0.0 – 9.0 (0.5 qadam)",
+      scoring: "Band 0.0 – 9.0 (0.5 qadam)",
       passRule: "O‘tish bali muassasaga bog‘liq (odatda 5.5 – 7.5+)",
       sections: [
         { name: "1. Listening (Tinglab tushunish)", minutes: 30, desc: "4 ta bo‘lim, 40 ta savol (+10 daq qog‘oz / +2 daq kompyuter).",
@@ -22,10 +30,18 @@
       ]
     },
     {
-      id: "tys", name: "TYS", fullName: "Türkçe Yeterlik Sınavı (Yunus Emre)",
-      flag: "🇹🇷", types: "Ko‘p darajali (B2, C1, C2)",
+      id: "tys",
+      name: "TYS (Turk tili)",
+      shortName: "TYS",
+      fullName: "Türkçe Yeterlik Sınavı (Yunus Emre Enstitüsü)",
+      flag: "🇹🇷",
+      badgeQuestions: "4 bo‘lim (3 oturum)",
+      badgeTime: "180 daqiqa (3 soat)",
+      badgeScore: "Maks: 100 ball (B2–C2)",
+      selectLabel: "Maqsad daraja",
+      options: ["B2 (55–70 ball)", "C1 (71–88 ball)", "C2 (89–100 ball)"],
       format: "3 ta sessiya (Oturum) — Qog‘oz yoki Kompyuter",
-      totalTime: "180 daqiqa (3 soat)", scoring: "100 ball: 55–70 (B2), 71–88 (C1), 89–100 (C2)",
+      scoring: "100 ball: 55–70 (B2), 71–88 (C1), 89–100 (C2)",
       passRule: "Har bir ko‘nikmadan kamida 50% olish shart",
       sections: [
         { name: "1-Oturum: Okuma (O‘qish)", minutes: 60, desc: "40 ta test savoli.",
@@ -43,10 +59,18 @@
       ]
     },
     {
-      id: "tomer", name: "TÖMER", fullName: "Ankara Üniversitesi TÖMER Sınavı",
-      flag: "🇹🇷", types: "A1, A2, B1, B2, C1 darajalari",
+      id: "tomer",
+      name: "TÖMER (Ankara Üniversitesi)",
+      shortName: "TÖMER",
+      fullName: "Ankara Üniversitesi TÖMER Sertifika / Diploma Sınavı",
+      flag: "🇹🇷",
+      badgeQuestions: "4 ko‘nikma (25×4)",
+      badgeTime: "150 – 180 daqiqa",
+      badgeScore: "Maks: 100 ball",
+      selectLabel: "Daraja",
+      options: ["A1 – A2 (Boshlang‘ich)", "B1 – B2 (O‘rta)", "C1 (Diploma Sınavı)"],
       format: "4 ko‘nikma — yuzma-yuz yoki onlayn",
-      totalTime: "150 – 180 daqiqa", scoring: "100 ball (har bir ko‘nikma 25 balldan)",
+      scoring: "100 ball (har bir ko‘nikma 25 balldan)",
       passRule: "Umumiy kamida 60–65 ball",
       sections: [
         { name: "1. Okuduğunu Anlama", minutes: 45, desc: "Matnlar va grammatik topshiriqlar.",
@@ -63,11 +87,19 @@
       ]
     },
     {
-      id: "torfl", name: "TORFL (ТРКИ)", fullName: "Тест по русскому языку как иностранному",
-      flag: "🇷🇺", types: "ТЭУ (A1), ТБУ (A2), ТРКИ-1 (B1) – ТРКИ-4 (C2)",
-      format: "5 ta subtest (1 yoki 2 kun)",
-      totalTime: "3 soat 30 daq – 4 soat 30 daq", scoring: "Har bir subtest 100%",
-      passRule: "Kamida 66% (1 ta subtest 60–65% bo‘lishi mumkin)",
+      id: "torfl",
+      name: "TORFL / ТРКИ (Rus tili)",
+      shortName: "TORFL",
+      fullName: "Тест по русскому языку как иностранному",
+      flag: "🇷🇺",
+      badgeQuestions: "5 ta subtest",
+      badgeTime: "210 – 270 daqiqa",
+      badgeScore: "O‘tish: 66%+",
+      selectLabel: "Daraja",
+      options: ["ТЭУ (A1)", "ТБУ (A2)", "ТРКИ-1 (B1)", "ТРКИ-2 (B2)", "ТРКИ-3 (C1)", "ТРКИ-4 (C2)"],
+      format: "5 ta subtest (1 yoki 2 kun davomida)",
+      scoring: "Har bir subtest 100% dan baholanadi",
+      passRule: "Har bir subtest 66%+ (1 ta subtest 60–65% bo‘lishi mumkin)",
       sections: [
         { name: "1. Лексика. Грамматика", minutes: 60, desc: "B1: 60 daq, B2: 90 daq.",
           q: "'Студент успешно сдал экзамен ___ русскому языку.'", opts: ["по", "на", "в", "о"], ans: 0 },
@@ -83,10 +115,18 @@
       ]
     },
     {
-      id: "spbu", name: "SPbU (СПбГУ)", fullName: "СПбГУ — ТРКИ (Davlat sertifikati)",
-      flag: "🇷🇺", types: "A1 (ТЭУ) – C2 (ТРКИ-4)",
-      format: "Onlayn proktoring yoki markazda — 5 ta subtest",
-      totalTime: "3 soat 30 daq – 4 soat 30 daq", scoring: "Har bir subtest 100% (QR-kodli sertifikat)",
+      id: "spbu",
+      name: "SPbU / СПбГУ (Davlat sertifikati)",
+      shortName: "SPbU",
+      fullName: "СПбГУ — ТРКИ (Sankt-Peterburg Davlat Universiteti)",
+      flag: "🇷🇺",
+      badgeQuestions: "5 ta subtest",
+      badgeTime: "210 – 270 daqiqa",
+      badgeScore: "QR-sertifikat (66%+)",
+      selectLabel: "Daraja",
+      options: ["ТЭУ (A1)", "ТБУ (A2)", "ТРКИ-1 (B1)", "ТРКИ-2 (B2)", "ТРКИ-3 (C1)", "ТРКИ-4 (C2)"],
+      format: "Onlayn proktoring yoki imtihon markazida — 5 ta subtest",
+      scoring: "Har bir subtest 100% (muddatsiz davlat sertifikati)",
       passRule: "Kamida 66% (yiqilgan subtestni alohida qayta topshirish mumkin)",
       sections: [
         { name: "1. Лексика и грамматика", minutes: 60, desc: "B1: 60 daq, B2: 90 daq.",
@@ -105,10 +145,18 @@
       ]
     },
     {
-      id: "topik", name: "TOPIK (I & II)", fullName: "Test of Proficiency in Korean (NIIED)",
-      flag: "🇰🇷", types: "TOPIK I (1–2) va TOPIK II (3–6)",
+      id: "topik",
+      name: "TOPIK (Koreys tili)",
+      shortName: "TOPIK",
+      fullName: "Test of Proficiency in Korean (NIIED)",
+      flag: "🇰🇷",
+      badgeQuestions: "70 – 104 savol",
+      badgeTime: "100 / 180 daqiqa",
+      badgeScore: "Maks: 200 / 300 ball",
+      selectLabel: "Turi",
+      options: ["TOPIK I (1–2 daraja • 100 daq)", "TOPIK II (3–6 daraja • 180 daq)"],
       format: "Qog‘oz (PBT) yoki IBT (kompyuter)",
-      totalTime: "TOPIK I: 100 daq | TOPIK II: 180 daq", scoring: "TOPIK I: 200 ball | TOPIK II: 300 ball",
+      scoring: "TOPIK I: 200 ball | TOPIK II: 300 ball",
       passRule: "Jami ball bo‘yicha daraja (amal qilish muddati 2 yil)",
       sections: [
         { name: "1. 듣기 (Listening)", minutes: 60, desc: "TOPIK I: 40 daq (30 savol) | TOPIK II: 60 daq (50 savol).",
@@ -123,10 +171,18 @@
       ]
     },
     {
-      id: "eps-topik", name: "EPS-TOPIK", fullName: "Employment Permit System — TOPIK (HRD Korea)",
-      flag: "🇰🇷", types: "E-9 ishchi vizasi uchun",
+      id: "eps-topik",
+      name: "EPS-TOPIK (Koreya ishchi viza)",
+      shortName: "EPS-TOPIK",
+      fullName: "Employment Permit System — TOPIK (HRD Korea)",
+      flag: "🇰🇷",
+      badgeQuestions: "40 ta savol (2 bo‘lim)",
+      badgeTime: "50 daqiqa",
+      badgeScore: "Maks: 200 ball",
+      selectLabel: "Soha",
+      options: ["Ishlab chiqarish", "Qishloq xo‘jaligi", "Qurilish", "Xizmat ko‘rsatish"],
       format: "UBT (Planshet) / CBT + 2-bosqich Skills Test",
-      totalTime: "50 daqiqa (tanaffussiz)", scoring: "200 ball (40 savol × 5 ball)",
+      scoring: "200 ball (40 savol × 5 ball)",
       passRule: "Minimal 110/200 ball va kvota bo‘yicha tanlov",
       sections: [
         { name: "1. 읽기 (Reading)", minutes: 25, desc: "20 ta savol (xavfsizlik belgilari, ish joyi qoidalari).",
@@ -138,11 +194,19 @@
       ]
     },
     {
-      id: "sejong", name: "Sejong (SKA)", fullName: "Sejong Korean Language Assessment",
-      flag: "🇰🇷", types: "1A – 4B (CEFR A1 – B2)",
+      id: "sejong",
+      name: "Sejong instituti sertifikati (SKA)",
+      shortName: "Sejong (SKA)",
+      fullName: "Sejong Korean Language Assessment",
+      flag: "🇰🇷",
+      badgeQuestions: "4 ko‘nikma",
+      badgeTime: "145 – 150 daqiqa",
+      badgeScore: "Daraja: 1A – 4B",
+      selectLabel: "Daraja",
+      options: ["1A – 1B (CEFR A1)", "2A – 2B (CEFR A2)", "3A – 3B (CEFR B1)", "4A – 4B (CEFR B2)"],
       format: "IBT (Kompyuter) yoki PBT — 4 ko‘nikma",
-      totalTime: "145 – 150 daqiqa", scoring: "4 ko‘nikma bo‘yicha umumiy daraja",
-      passRule: "Amaliy muloqot ko‘nikmalarini baholaydi",
+      scoring: "4 ko‘nikma bo‘yicha umumiy daraja (1A–4B)",
+      passRule: "Amaliy muloqot va gapirish ko‘nikmalarini baholaydi",
       sections: [
         { name: "1. 듣기 (Listening)", minutes: 40, desc: "Kundalik audio topshiriqlar.",
           q: "Sejong (SKA) nechta ko‘nikmani tekshiradi?",
@@ -159,10 +223,18 @@
       ]
     },
     {
-      id: "alpt", name: "ALPT", fullName: "Arabic Language Proficiency Test",
-      flag: "🇸🇦", types: "Modern Standard Arabic (Fusha)",
+      id: "alpt",
+      name: "ALPT (Arab tili)",
+      shortName: "ALPT",
+      fullName: "Arabic Language Proficiency Test (Fusha)",
+      flag: "🇸🇦",
+      badgeQuestions: "5 ta bo‘lim",
+      badgeTime: "165 daqiqa (2s 45d)",
+      badgeScore: "Shkala: ACTFL",
+      selectLabel: "Format",
+      options: ["Kompyuter (CBT — Adabiy arab tili / Fusha)"],
       format: "Kompyuter (CBT) — 5 ta bo‘lim",
-      totalTime: "165 daqiqa (2 soat 45 daq)", scoring: "ACTFL shkalasiga mos daraja",
+      scoring: "ACTFL shkalasiga mos daraja (Novice – Superior)",
       passRule: "Barcha 5 ta bo‘lim bo‘yicha umumiy daraja",
       sections: [
         { name: "1. Listening", minutes: 30, desc: "Fusha tilidagi audio dialoglar.",
@@ -183,10 +255,18 @@
       ]
     },
     {
-      id: "actfl-arabic", name: "ACTFL Arabic", fullName: "ACTFL Arabic Proficiency (OPI, WPT, RPT, LPT)",
-      flag: "🇺🇸", types: "Modulli: OPI/OPIc, WPT, RPT, LPT",
+      id: "actfl-arabic",
+      name: "ACTFL Arabic (Arab tili)",
+      shortName: "ACTFL Arabic",
+      fullName: "ACTFL Arabic Proficiency Tests (OPI, WPT, RPT, LPT)",
+      flag: "🇺🇸",
+      badgeQuestions: "4 ta modul",
+      badgeTime: "20 – 125 daqiqa",
+      badgeScore: "Novice – Distinguished",
+      selectLabel: "Modul",
+      options: ["OPI / OPIc (Gapirish • 20–40 daq)", "WPT (Yozish • 80 daq)", "RPT (O‘qish • 50–125 daq)", "LPT (Tinglash • 50–125 daq)"],
       format: "Har bir ko‘nikma alohida sertifikatlanadi",
-      totalTime: "OPI: 20–40 | WPT: 80 | RPT/LPT: 50–125 daq", scoring: "Novice, Intermediate, Advanced (L/M/H), Superior, Distinguished",
+      scoring: "Novice, Intermediate, Advanced (L/M/H), Superior, Distinguished",
       passRule: "Har bir modul uchun alohida rasmiy daraja",
       sections: [
         { name: "1. OPI / OPIc (Gapirish)", minutes: 30, desc: "20–40 daqiqalik jonli intervyu.",
@@ -204,10 +284,18 @@
       ]
     },
     {
-      id: "cima", name: "CIMA (CGMA)", fullName: "Chartered Institute of Management Accountants",
-      flag: "📊", types: "4 bosqich (16 imtihon): Cert BA, Operational, Management, Strategic",
+      id: "cima",
+      name: "CIMA / CGMA (Moliya)",
+      shortName: "CIMA",
+      fullName: "Chartered Institute of Management Accountants",
+      flag: "📊",
+      badgeQuestions: "4 bosqich (16 imtihon)",
+      badgeTime: "90 / 120 / 180 daq",
+      badgeScore: "Maks: 150 ball",
+      selectLabel: "Bosqich",
+      options: ["Cert BA (BA1–BA4 • 120 daq)", "Operational (E1, P1, F1 + OCS)", "Management (E2, P2, F2 + MCS)", "Strategic (E3, P3, F3 + SCS)"],
       format: "Pearson VUE (Markaz / OnVUE): Objective Tests + Case Study",
-      totalTime: "Cert BA: 120 | OT: 90 | Case Study: 180 daq", scoring: "0 – 150 shkala (OT: 100+, Case Study: 80+)",
+      scoring: "0 – 150 shkala (OT o‘tish: 100+, Case Study: 80+)",
       passRule: "OT istalgan vaqtda; Case Study yiliga 4 marta (Fev, May, Avg, Noy)",
       sections: [
         { name: "1. Cert BA (BA1–BA4)", minutes: 120, desc: "4 ta fan, har biri 120 daq, 60 savol.",
@@ -223,37 +311,111 @@
     }
   ];
 
-  let curExam = null, curSecIdx = 0, score = 0, timerInt = null, secondsLeft = 0;
+  let curExam = null, curSelectedOpt = "", curSecIdx = 0, score = 0, timerInt = null, secondsLeft = 0;
 
   const style = document.createElement("style");
   style.textContent = `
-    #ie-inline-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; width: 100%; }
-    .ie-inline-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 14px; border-radius: 14px; background: var(--secondary-bg, #f4f5f7);
-      border: 1.5px solid var(--border-color, #e5e7eb); cursor: pointer; text-align: left;
-      width: 100%; color: var(--text-color, #1c1c1e); box-sizing: border-box;
+    .ie-exam-card {
+      background: var(--secondary-bg, #1c1d21);
+      border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-sizing: border-box;
+      width: 100%;
+      color: var(--text-color, #ffffff);
     }
-    .ie-inline-name { font-size: 14px; font-weight: 800; }
-    .ie-inline-sub { font-size: 12px; color: var(--hint-color, #6b7280); margin-top: 2px; }
-    .ie-inline-go { font-size: 12px; font-weight: 700; color: var(--accent-color, #2481cc); white-space: nowrap; }
+    .ie-exam-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+    .ie-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ie-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-color, #111215);
+      border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+      color: var(--text-color, #ffffff);
+    }
+    .ie-select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+      background: var(--bg-color, #111215);
+      color: var(--text-color, #ffffff);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .ie-start-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-color, #2b8cee);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     #ie-overlay {
-      position: fixed; inset: 0; z-index: 9995; background: var(--bg-color, #ffffff);
-      color: var(--text-color, #1c1c1e); display: none; flex-direction: column;
-      overflow-y: auto; padding: 0 14px 40px; box-sizing: border-box;
+      position: fixed; inset: 0; z-index: 9995;
+      background: var(--bg-color, #111215); color: var(--text-color, #ffffff);
+      display: none; flex-direction: column; overflow-y: auto;
+      padding: 0 14px 40px; box-sizing: border-box;
     }
     #ie-overlay.open { display: flex; }
-    .ie-sticky { position: sticky; top: 0; z-index: 15; background: var(--bg-color, #ffffff); padding: 12px 0 10px; border-bottom: 1px solid var(--border-color, #e5e7eb); margin-bottom: 12px; }
+    .ie-sticky {
+      position: sticky; top: 0; z-index: 15;
+      background: var(--bg-color, #111215);
+      padding: 12px 0 10px; border-bottom: 1px solid var(--border-color, rgba(255,255,255,0.1));
+      margin-bottom: 12px;
+    }
     .ie-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ie-btn { border: 1px solid var(--border-color, #d1d5db); background: var(--secondary-bg, #f4f5f7); color: var(--text-color, #1c1c1e); padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .ie-btn-primary { background: var(--accent-color, #2481cc); color: #fff; width: 100%; padding: 12px; font-size: 14px; border-radius: 12px; font-weight: 800; cursor: pointer; border: none; }
+    .ie-btn {
+      border: 1px solid var(--border-color, rgba(255,255,255,0.16));
+      background: var(--secondary-bg, #1c1d21); color: var(--text-color, #ffffff);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
     .ie-title { font-size: 16px; font-weight: 800; margin: 0; text-align: center; flex: 1; }
-    .ie-info-box { background: var(--secondary-bg, #f4f5f7); border: 1px solid var(--border-color, #e5e7eb); border-radius: 14px; padding: 13px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
-    .ie-sec-item { padding: 10px 12px; border-radius: 11px; background: var(--bg-color, #ffffff); border: 1px solid var(--border-color, #e5e7eb); margin-bottom: 8px; }
-    .ie-timer { font-size: 14px; font-weight: 800; color: #ef4444; background: rgba(239,68,68,0.12); padding: 5px 10px; border-radius: 8px; font-variant-numeric: tabular-nums; }
-    .ie-opt { width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; border: 1.5px solid var(--border-color, #d1d5db); background: var(--secondary-bg, #f4f5f7); color: var(--text-color, #1c1c1e); font-size: 14px; font-weight: 600; cursor: pointer; }
-    .ie-opt.ok { border-color: #16a34a; background: rgba(22,163,74,0.15); }
-    .ie-opt.no { border-color: #dc2626; background: rgba(220,38,38,0.15); }
+    .ie-info-box {
+      background: var(--secondary-bg, #1c1d21); border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+      border-radius: 14px; padding: 13px; margin-bottom: 12px; font-size: 13px; line-height: 1.55;
+    }
+    .ie-sec-item {
+      padding: 10px 12px; border-radius: 11px; background: var(--secondary-bg, #1c1d21);
+      border: 1px solid var(--border-color, rgba(255,255,255,0.1)); margin-bottom: 8px;
+    }
+    .ie-timer {
+      font-size: 14px; font-weight: 800; color: #ef4444; background: rgba(239,68,68,0.14);
+      padding: 5px 10px; border-radius: 8px; font-variant-numeric: tabular-nums;
+    }
+    .ie-opt {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px;
+      border: 1.5px solid var(--border-color, rgba(255,255,255,0.14));
+      background: var(--secondary-bg, #1c1d21); color: var(--text-color, #ffffff);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .ie-opt.ok { border-color: #16a34a; background: rgba(22,163,74,0.18); }
+    .ie-opt.no { border-color: #dc2626; background: rgba(220,38,38,0.18); }
   `;
   document.head.appendChild(style);
 
@@ -264,34 +426,35 @@
   function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
   function fmtTimer(s) { const m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r); }
 
-  function openExam(exam) {
+  function openExam(exam, selectedOpt) {
     stopTimer();
     curExam = exam;
+    curSelectedOpt = selectedOpt || exam.options[0];
     overlay.classList.add("open");
     overlay.innerHTML = `
       <div class="ie-sticky">
         <div class="ie-top">
           <button class="ie-btn" id="ie-close">← Orqaga</button>
-          <h2 class="ie-title">${exam.flag} ${exam.name}</h2>
+          <h2 class="ie-title">${exam.flag} ${exam.shortName}</h2>
           <div style="width:62px;"></div>
         </div>
       </div>
       <div class="ie-info-box">
         <div><b>📌 To‘liq nomi:</b> ${exam.fullName}</div>
-        <div><b>📂 Turlari:</b> ${exam.types}</div>
+        <div><b>🎯 Tanlangan ${exam.selectLabel.toLowerCase()}:</b> ${curSelectedOpt}</div>
         <div><b>💻 Shakli:</b> ${exam.format}</div>
-        <div><b>⏱ Umumiy vaqt:</b> ${exam.totalTime}</div>
+        <div><b>⏱ Umumiy vaqt:</b> ${exam.badgeTime}</div>
         <div><b>📊 Baholash:</b> ${exam.scoring}</div>
         <div><b>✅ O‘tish tartibi:</b> ${exam.passRule}</div>
       </div>
       <h3 style="margin:4px 0 8px;font-size:14px;">📋 Rasmiy bo‘limlar tartibi va vaqti:</h3>
       ${exam.sections.map(s => `
         <div class="ie-sec-item">
-          <div style="font-weight:800;font-size:13px;">${s.name} <span style="color:var(--accent-color,#2481cc);">(${s.minutes} daq)</span></div>
-          <div style="font-size:12px;color:var(--hint-color,#6b7280);margin-top:3px;">${s.desc}</div>
+          <div style="font-weight:800;font-size:13px;">${s.name} <span style="color:var(--accent-color,#2b8cee);">(${s.minutes} daq)</span></div>
+          <div style="font-size:12px;color:var(--hint-color,#9ca3af);margin-top:3px;">${s.desc}</div>
         </div>
       `).join("")}
-      <button class="ie-btn-primary" id="ie-start-sim" style="margin-top:10px;">🚀 Rasmiy tartibda sinov imtihonini boshlash</button>
+      <button class="ie-start-btn" id="ie-start-sim" style="margin-top:10px;">🚀 Imtihonni boshlash</button>
     `;
     document.getElementById("ie-close").onclick = () => { stopTimer(); overlay.classList.remove("open"); };
     document.getElementById("ie-start-sim").onclick = () => { curSecIdx = 0; score = 0; renderSimSection(); };
@@ -305,17 +468,17 @@
       <div class="ie-sticky">
         <div class="ie-top">
           <button class="ie-btn" id="ie-quit">✕ Chiqish</button>
-          <h2 class="ie-title">${curExam.name} (${curSecIdx + 1}/${curExam.sections.length})</h2>
+          <h2 class="ie-title">${curExam.shortName} (${curSecIdx + 1}/${curExam.sections.length})</h2>
           <span class="ie-timer" id="ie-t">${fmtTimer(secondsLeft)}</span>
         </div>
       </div>
       <div class="ie-info-box">
         <div style="font-weight:800;font-size:14px;">${sec.name}</div>
-        <div style="font-size:12px;color:var(--hint-color,#6b7280);margin-top:4px;">${sec.desc}</div>
+        <div style="font-size:12px;color:var(--hint-color,#9ca3af);margin-top:4px;">${sec.desc}</div>
       </div>
       <div style="font-size:15px;font-weight:700;margin:10px 0 12px;line-height:1.45;">${sec.q}</div>
       <div>${sec.opts.map((o, i) => `<button class="ie-opt" data-i="${i}">${String.fromCharCode(65 + i)}) ${o}</button>`).join("")}</div>
-      <button class="ie-btn-primary" id="ie-next" style="display:none;margin-top:10px;">
+      <button class="ie-start-btn" id="ie-next" style="display:none;margin-top:10px;">
         ${curSecIdx + 1 < curExam.sections.length ? "Keyingi bo‘lim →" : "Natijani ko‘rish 🏁"}
       </button>
     `;
@@ -325,7 +488,7 @@
       if (el) el.textContent = fmtTimer(Math.max(0, secondsLeft));
       if (secondsLeft <= 0) { stopTimer(); nextStep(); }
     }, 1000);
-    document.getElementById("ie-quit").onclick = () => openExam(curExam);
+    document.getElementById("ie-quit").onclick = () => openExam(curExam, curSelectedOpt);
     let answered = false;
     overlay.querySelectorAll(".ie-opt").forEach(btn => {
       btn.onclick = () => {
@@ -353,16 +516,16 @@
         <div class="ie-sticky">
           <div class="ie-top">
             <button class="ie-btn" id="ie-done-back">← Orqaga</button>
-            <h2 class="ie-title">🏁 Natija — ${curExam.name}</h2>
+            <h2 class="ie-title">🏁 Natija — ${curExam.shortName}</h2>
             <div style="width:62px;"></div>
           </div>
         </div>
         <div class="ie-info-box" style="text-align:center;padding:24px 14px;">
           <div style="font-size:40px;margin-bottom:8px;">${pct >= 70 ? "🏆" : "📘"}</div>
           <div style="font-size:20px;font-weight:800;">${score} / ${curExam.sections.length} (${pct}%)</div>
-          <div style="margin-top:8px;font-size:13px;color:var(--hint-color,#6b7280);">Rasmiy baholash: <b>${curExam.scoring}</b></div>
+          <div style="margin-top:8px;font-size:13px;color:var(--hint-color,#9ca3af);">Rasmiy baholash: <b>${curExam.scoring}</b></div>
         </div>
-        <button class="ie-btn-primary" id="ie-retry">🔄 Qayta topshirish</button>
+        <button class="ie-start-btn" id="ie-retry">🔄 Qayta topshirish</button>
       `;
       document.getElementById("ie-done-back").onclick = () => overlay.classList.remove("open");
       document.getElementById("ie-retry").onclick = () => { curSecIdx = 0; score = 0; renderSimSection(); };
@@ -375,53 +538,55 @@
     return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden";
   }
 
-  // Faqat "Imtihonlar" tugmasi bosilib, ichki sahifa ochilgandagina qo'shish
-  function tryInjectInsideOpenedExams() {
-    if (document.getElementById("ie-inline-wrap")) return;
+  // DTM kartasining ichiga emas, aynan uning tashqarisiga (yonma-yon alohida kartalar qilib) qo'shish
+  function injectAsSiblingCards() {
+    if (document.querySelector(".ie-exam-card")) return;
 
-    // Bosh ekrandagi "DTM, Milliy sertifikat va attestatsiya" yozuvi emas,
-    // ichki sahifadagi alohida DTM / Milliy sertifikat / Attestatsiya tugmalarini topamiz
-    const candidates = Array.from(document.querySelectorAll("button, div, a")).filter(el => {
-      if (!isVisible(el) || el.closest("#ie-overlay")) return false;
-      const txt = (el.textContent || "").trim();
-      if (txt.length > 90) return false;
-      if (/DTM,\s*Milliy sertifikat/i.test(txt)) return false; // Bosh ekran kartasini o'tkazib yuborish
-      return /^(📝|🎓|📋|🏛️|📜)?\s*(DTM|Milliy sertifikat|Attestatsiya)/i.test(txt);
-    });
+    // "DTM imtihonini boshlash" tugmasini topamiz
+    const dtmStartBtn = Array.from(document.querySelectorAll("button")).find(btn =>
+      isVisible(btn) && !btn.closest("#ie-overlay") && /DTM\s+imtihonini\s+boshlash/i.test(btn.textContent || "")
+    );
+    if (!dtmStartBtn) return;
 
-    if (candidates.length === 0) return;
+    // DTM tugmasidan tepaga chiqib, aynan DTM kartasining o'zini topamiz
+    let dtmCard = dtmStartBtn.parentElement;
+    while (dtmCard && dtmCard.parentElement && !/DTM\s*\(Oliy/i.test(dtmCard.textContent || "")) {
+      dtmCard = dtmCard.parentElement;
+    }
+    if (!dtmCard || !dtmCard.parentElement) return;
 
-    // O'sha tugmalar turgan umumiy konteynerni olish
-    const listContainer = candidates[0].parentElement;
-    if (!listContainer || listContainer.querySelector("#ie-inline-wrap")) return;
+    // Kartalar turgan umumiy ro'yxat konteyneri (DTM kartasining otasi)
+    const cardsContainer = dtmCard.parentElement;
 
-    const wrap = document.createElement("div");
-    wrap.id = "ie-inline-wrap";
-    wrap.innerHTML = EXAMS.map(e => `
-      <button type="button" class="ie-inline-card" data-exam-id="${e.id}">
-        <div style="min-width:0;">
-          <div class="ie-inline-name">${e.flag} ${e.name}</div>
-          <div class="ie-inline-sub">${e.totalTime} • ${e.sections.length} bo‘lim</div>
+    EXAMS.forEach(exam => {
+      const card = document.createElement("div");
+      card.className = "ie-exam-card";
+      card.innerHTML = `
+        <div class="ie-exam-title">${exam.flag} ${exam.name}</div>
+        <div class="ie-pills">
+          <span class="ie-pill">📝 ${exam.badgeQuestions}</span>
+          <span class="ie-pill">⏱ ${exam.badgeTime}</span>
+          <span class="ie-pill">🎯 ${exam.badgeScore}</span>
         </div>
-        <span class="ie-inline-go">Boshlash →</span>
-      </button>
-    `).join("");
+        <select class="ie-select" id="ie-sel-${exam.id}">
+          ${exam.options.map(opt => `<option value="${opt}">${exam.selectLabel}: ${opt}</option>`).join("")}
+        </select>
+        <button type="button" class="ie-start-btn" data-start="${exam.id}">${exam.shortName} imtihonini boshlash</button>
+      `;
 
-    wrap.querySelectorAll("[data-exam-id]").forEach(btn => {
-      btn.onclick = (ev) => {
-        ev.stopPropagation();
-        openExam(EXAMS.find(x => x.id === btn.getAttribute("data-exam-id")));
+      card.querySelector("[data-start]").onclick = () => {
+        const sel = card.querySelector(`#ie-sel-${exam.id}`);
+        openExam(exam, sel ? sel.value : exam.options[0]);
       };
-    });
 
-    listContainer.appendChild(wrap);
+      cardsContainer.appendChild(card);
+    });
   }
 
-  // Har qanday tugma bosilganda va muntazam tekshirib turish
   document.addEventListener("click", () => {
-    setTimeout(tryInjectInsideOpenedExams, 150);
-    setTimeout(tryInjectInsideOpenedExams, 450);
+    setTimeout(injectAsSiblingCards, 150);
+    setTimeout(injectAsSiblingCards, 450);
   }, true);
 
-  setInterval(tryInjectInsideOpenedExams, 600);
+  setInterval(injectAsSiblingCards, 500);
 })();
