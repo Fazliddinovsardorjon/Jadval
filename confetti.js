@@ -1,6 +1,28 @@
 (function initTestConfetti() {
   let lastBurst = 0;
 
+  // Profil yangilangani sababli updateStatsUI xato berib test yakunlanishini to'xtatmasligi uchun himoya
+  function patchStatsUpdater() {
+    if (typeof window.updateStatsUI === "function" && !window.updateStatsUI._patched) {
+      const orig = window.updateStatsUI;
+      const safeFn = function () {
+        try {
+          orig.apply(this, arguments);
+        } catch (e) {
+          const s = localStorage.getItem("app_score") || "0";
+          const t = localStorage.getItem("app_tests") || "0";
+          const sEl = document.getElementById("stat-score");
+          const tEl = document.getElementById("stat-tests");
+          if (sEl) sEl.textContent = s;
+          if (tEl) tEl.textContent = t;
+        }
+      };
+      safeFn._patched = true;
+      window.updateStatsUI = safeFn;
+    }
+  }
+  patchStatsUpdater();
+
   const style = document.createElement("style");
   style.textContent = `
     #confetti-canvas {
@@ -27,14 +49,12 @@
     if (now - lastBurst < 1500) return;
     lastBurst = now;
 
-    // Telegram vibratsiya (quvnoq signal)
     try {
       if (window.Telegram?.WebApp?.HapticFeedback) {
         window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");
       }
     } catch (e) {}
 
-    // Natija kartasiga jonli effekt
     const card = document.querySelector("#tests-result-view .congrats-card");
     if (card) {
       card.classList.remove("congrats-pop-anim");
@@ -42,7 +62,6 @@
       card.classList.add("congrats-pop-anim");
     }
 
-    // Eski canvas bo'lsa olib tashlash
     const oldCanvas = document.getElementById("confetti-canvas");
     if (oldCanvas) oldCanvas.remove();
 
@@ -62,7 +81,6 @@
     const W = canvas.width;
     const H = canvas.height;
 
-    // 1. Chap va o'ng burchaklardan otiladigan bezaklar (salut)
     for (let i = 0; i < 90; i++) {
       const fromLeft = i % 2 === 0;
       particles.push({
@@ -81,7 +99,6 @@
       });
     }
 
-    // 2. Tepadan yog'iladigan rangli qog'ozchalar
     for (let i = 0; i < 60; i++) {
       particles.push({
         x: Math.random() * W,
@@ -149,10 +166,10 @@
   }
 
   function watchResultView() {
+    patchStatsUpdater();
     const resView = document.getElementById("tests-result-view");
     if (!resView) return;
 
-    // 1. Natija oynasi ichiga HTML yozilganda ishga tushirish
     const obs = new MutationObserver(() => {
       if (resView.querySelector(".congrats-card")) {
         setTimeout(launchConfetti, 80);
@@ -160,7 +177,6 @@
     });
     obs.observe(resView, { childList: true, subtree: true });
 
-    // 2. showTestView funksiyasi chaqirilganda ham ushlab qolish
     if (typeof window.showTestView === "function") {
       const origShow = window.showTestView;
       window.showTestView = function (viewId) {
