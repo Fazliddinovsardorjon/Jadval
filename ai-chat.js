@@ -1,427 +1,219 @@
-// SHU YERGA O'ZINGIZNING /exec HAVOLANGIZNI QO'YING:
-const AI_SERVER_URL = "https://script.google.com/macros/library/d/10p5H8YjxUkCBU2C6TkwB06UVGQvK0TSDHo5KQZX38psDioeLRZ2kRWeU/2";
+(function initEdvixAIChat() {
+  const AI_API_URL = "https://script.google.com/macros/s/AKfycbyCrwiuava7VDgLDq65pHBGEAdZcOZhdY0ueVYbCFCO5OolvTyb6yktwsdYR7ES9MTa/exec";
+  const HISTORY_KEY = "edvix_ai_chat_history_v2";
 
-(function initGeminiAssistant() {
-  const STORAGE_KEY = "gemini_chat_history_v2";
   let chatHistory = [];
-  let isSending = false;
+  try {
+    chatHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    if (!Array.isArray(chatHistory)) chatHistory = [];
+  } catch (e) { chatHistory = []; }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(chatHistory.slice(-12)));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+      .replace(/\n/g, "<br>");
+  }
 
   const style = document.createElement("style");
   style.textContent = `
-    .ai-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+    #edvix-ai-root {
+      display: flex; flex-direction: column; height: calc(100vh - 125px);
+      max-width: 600px; margin: 0 auto; color: #fff; font-family: inherit;
     }
-    .ai-badge-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #2ecc71;
-      background: rgba(46, 204, 113, 0.12);
-      padding: 4px 10px;
-      border-radius: 20px;
+    .eai-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 4px 12px;
     }
-    .ai-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2ecc71;
+    .eai-brand { display: flex; flex-direction: column; gap: 4px; }
+    .eai-title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .eai-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+      color: #4ade80; background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.3);
+      padding: 3px 10px; border-radius: 999px; width: fit-content;
     }
-    .ai-clear-btn {
-      border: 1px solid var(--border-color);
-      background: var(--secondary-bg);
-      color: var(--text-color);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .eai-clear-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: #e5e7eb; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .ai-chat-area {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: calc(100vh - 255px);
-      min-height: 320px;
-      overflow-y: auto;
-      padding: 12px;
-      background-color: var(--secondary-bg);
-      border-radius: var(--radius);
-      border: 1px solid var(--border-color);
-      margin-bottom: 10px;
-      scroll-behavior: smooth;
+    .eai-messages {
+      flex: 1; overflow-y: auto; padding: 12px; border-radius: 18px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .ai-msg-wrap {
-      display: flex;
-      flex-direction: column;
-      max-width: 88%;
+    .eai-msg {
+      max-width: 86%; padding: 12px 14px; border-radius: 16px;
+      font-size: 14px; line-height: 1.48; word-break: break-word;
     }
-    .ai-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
-    .ai-msg-wrap.model { align-self: flex-start; align-items: flex-start; }
-
-    .ai-bubble {
-      padding: 10px 14px;
-      border-radius: 16px;
-      font-size: 14px;
-      line-height: 1.5;
-      word-break: break-word;
+    .eai-msg.bot {
+      align-self: flex-start; background: #1c1f26; border: 1px solid rgba(255,255,255,0.08); color: #f3f4f6;
     }
-    .ai-msg-wrap.user .ai-bubble {
-      background-color: var(--accent-color);
-      color: var(--accent-text);
-      border-bottom-right-radius: 4px;
-      white-space: pre-wrap;
+    .eai-msg.user {
+      align-self: flex-end; background: #2b8cee; color: #fff; font-weight: 600;
     }
-    .ai-msg-wrap.model .ai-bubble {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      border: 1px solid var(--border-color);
-      border-bottom-left-radius: 4px;
+    .eai-copy {
+      margin-top: 8px; display: inline-block; font-size: 11px; color: #9ca3af;
+      background: none; border: none; padding: 0; cursor: pointer;
     }
-    .ai-bubble strong { font-weight: 700; }
-    .ai-bubble h3, .ai-bubble h4 { margin: 8px 0 4px; font-size: 15px; }
-    .ai-bubble ul, .ai-bubble ol { padding-left: 18px; margin: 6px 0; }
-    .ai-bubble li { margin-bottom: 4px; }
-    .ai-bubble code {
-      background: rgba(128, 128, 128, 0.16);
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-family: monospace;
-      font-size: 13px;
-    }
-    .ai-bubble pre {
-      background: #1e1e24;
-      color: #f4f4f6;
-      padding: 10px;
-      border-radius: 10px;
-      overflow-x: auto;
-      margin: 8px 0;
-      font-size: 12px;
-    }
-    .ai-bubble pre code { background: none; padding: 0; color: inherit; }
-    .ai-copy-btn {
-      margin-top: 4px;
-      background: none;
-      border: none;
-      color: var(--hint-color);
-      font-size: 11px;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
-    .ai-quick-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+    .eai-chips {
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 8px;
       scrollbar-width: none;
     }
-    .ai-quick-chips::-webkit-scrollbar { display: none; }
-    .ai-input-bar {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
+    .eai-chip {
+      flex-shrink: 0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      color: #e5e7eb; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .ai-textarea {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      background-color: var(--secondary-bg);
-      color: var(--text-color);
-      font-size: 14px;
-      line-height: 1.4;
-      resize: none;
-      max-height: 110px;
-      outline: none;
-      font-family: inherit;
+    .eai-form { display: flex; gap: 8px; padding-top: 4px; }
+    .eai-input {
+      flex: 1; background: #1c1f26; border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; padding: 12px 14px; border-radius: 14px; font-size: 14px; outline: none;
     }
-    .ai-send-btn {
-      height: 42px;
-      padding: 0 16px;
-      border: none;
-      border-radius: 14px;
-      background-color: var(--accent-color);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+    .eai-send {
+      background: #2b8cee; color: #fff; border: none; padding: 0 18px;
+      border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .typing-dots {
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-      padding: 4px 2px;
-    }
-    .typing-dots span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-color);
-      animation: aiBounce 1.2s infinite ease-in-out;
-    }
-    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes aiBounce {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40% { transform: scale(1); opacity: 1; }
-    }
+    .eai-send:disabled { opacity: 0.5; }
   `;
   document.head.appendChild(style);
 
-  function formatMarkdown(text) {
-    let safe = String(text)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+  function mountChat(container) {
+    if (!container || container.dataset.eaiMounted === "1") return;
+    container.dataset.eaiMounted = "1";
 
-    const codeBlocks = [];
-    safe = safe.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => {
-      codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
-      return `@@CODEBLOCK_${codeBlocks.length - 1}@@`;
-    });
-
-    safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
-    safe = safe.replace(/^###\s+(.+)$/gm, "<h4>$1</h4>");
-    safe = safe.replace(/^##\s+(.+)$/gm, "<h3>$1</h3>");
-    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-    safe = safe.replace(/^\s*[-*]\s+(.+)$/gm, "<li>$1</li>");
-    safe = safe.replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>");
-    safe = safe.replace(/<\/ul>\s*<ul>/g, "");
-    safe = safe.replace(/\n/g, "<br>");
-    safe = safe.replace(/<\/(h3|h4|ul|pre)><br>/g, "</$1>");
-
-    codeBlocks.forEach((html, i) => {
-      safe = safe.replace(`@@CODEBLOCK_${i}@@`, html);
-    });
-
-    return safe;
-  }
-
-  function buildAiPage() {
-    const page = document.getElementById("page-ai");
-    if (!page) return;
-
-    page.innerHTML = `
-      <div class="ai-header-bar">
-        <div>
-          <h1 class="page-title" style="margin-bottom: 4px;">✨ Gemini AI</h1>
-          <span class="ai-badge-live"><span class="ai-badge-dot"></span>Onlayn yordamchi</span>
+    container.innerHTML = `
+      <div id="edvix-ai-root">
+        <div class="eai-header">
+          <div class="eai-brand">
+            <div class="eai-title">✨ Gemini AI</div>
+            <div class="eai-badge">● Onlayn yordamchi</div>
+          </div>
+          <button class="eai-clear-btn" id="eai-clear">🗑 Yangi suhbat</button>
         </div>
-        <button class="ai-clear-btn" id="ai-reset-btn">🗑️ Yangi suhbat</button>
-      </div>
 
-      <div class="ai-chat-area" id="gemini-chat-area"></div>
+        <div class="eai-messages" id="eai-msgs"></div>
 
-      <div class="ai-quick-chips" id="ai-quick-chips">
-        <button class="chip" data-prompt="O‘zbek tilidagi kelishiklarni misollar bilan tushuntirib ber">📖 Ona tili</button>
-        <button class="chip" data-prompt="Kvadrat tenglama yechish formulasini oson tushuntir">📐 Matematika</button>
-        <button class="chip" data-prompt="Ingliz tilini tez o‘rganish uchun 5 ta amaliy maslahat ber">🇬🇧 Ingliz tili</button>
-        <button class="chip" data-prompt="O‘qituvchining asosiy huquqlari haqida qisqacha ma’lumot ber">⚖️ Huquqiy savol</button>
-      </div>
+        <div class="eai-chips">
+          <button class="eai-chip" data-q="Bugun qaysi sana va soat necha?">📅 Bugungi sana</button>
+          <button class="eai-chip" data-q="Ona tilidan asosiy imlo qoidalarini tushuntir">📖 Ona tili</button>
+          <button class="eai-chip" data-q="Kvadrat tenglama yechish formulalarini yozib ber">📐 Matematika</button>
+          <button class="eai-chip" data-q="Ingliz tilida Present Perfect zamonini tushuntir">🇬🇧 Ingliz tili</button>
+        </div>
 
-      <div class="ai-input-bar">
-        <textarea id="gemini-input" class="ai-textarea" rows="1" placeholder="Istalgan savolingizni yozing..."></textarea>
-        <button id="gemini-send-btn" class="ai-send-btn">Yuborish</button>
+        <form class="eai-form" id="eai-form">
+          <input class="eai-input" id="eai-input" type="text" placeholder="Istalgan savolingizni yozing..." autocomplete="off" />
+          <button class="eai-send" id="eai-send" type="submit">Yuborish</button>
+        </form>
       </div>
     `;
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (Array.isArray(saved)) chatHistory = saved;
-    } catch {
-      chatHistory = [];
-    }
+    const msgsEl = container.querySelector("#eai-msgs");
+    const inputEl = container.querySelector("#eai-input");
+    const sendBtn = container.querySelector("#eai-send");
+    const formEl = container.querySelector("#eai-form");
+    const clearBtn = container.querySelector("#eai-clear");
 
-    renderAllMessages();
+    function appendBubble(role, text, isLoading = false) {
+      const div = document.createElement("div");
+      div.className = "eai-msg " + (role === "user" ? "user" : "bot");
+      div.innerHTML = escapeHtml(text);
 
-    const input = document.getElementById("gemini-input");
-    const sendBtn = document.getElementById("gemini-send-btn");
-    const resetBtn = document.getElementById("ai-reset-btn");
-
-    input.addEventListener("input", () => {
-      input.style.height = "auto";
-      input.style.height = Math.min(input.scrollHeight, 110) + "px";
-    });
-
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendGeminiMessage();
+      if (role === "bot" && !isLoading) {
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "eai-copy";
+        copyBtn.textContent = "📋 Nusxalash";
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(text);
+          copyBtn.textContent = "✅ Nusxalandi";
+          setTimeout(() => copyBtn.textContent = "📋 Nusxalash", 1500);
+        };
+        div.appendChild(document.createElement("br"));
+        div.appendChild(copyBtn);
       }
-    });
 
-    sendBtn.addEventListener("click", () => sendGeminiMessage());
-
-    resetBtn.addEventListener("click", () => {
-      if (chatHistory.length === 0 || confirm("Suhbat tarixini tozalab yangi suhbat boshlaysizmi?")) {
-        chatHistory = [];
-        localStorage.removeItem(STORAGE_KEY);
-        renderAllMessages();
-      }
-    });
-
-    document.querySelectorAll("#ai-quick-chips .chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        input.value = btn.getAttribute("data-prompt");
-        sendGeminiMessage();
-      });
-    });
-  }
-
-  function appendMessageBubble(role, text, saveScroll = true) {
-    const area = document.getElementById("gemini-chat-area");
-    if (!area) return;
-
-    const wrap = document.createElement("div");
-    wrap.className = "ai-msg-wrap " + role;
-
-    const bubble = document.createElement("div");
-    bubble.className = "ai-bubble";
-
-    if (role === "user") {
-      bubble.textContent = text;
-    } else {
-      bubble.innerHTML = formatMarkdown(text);
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      return div;
     }
 
-    wrap.appendChild(bubble);
-
-    if (role === "model") {
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "ai-copy-btn";
-      copyBtn.textContent = "📋 Nusxalash";
-      copyBtn.onclick = () => {
-        navigator.clipboard.writeText(text).then(() => {
-          copyBtn.textContent = "✓ Nusxalandi";
-          setTimeout(() => (copyBtn.textContent = "📋 Nusxalash"), 1500);
-        });
-      };
-      wrap.appendChild(copyBtn);
+    function renderAll() {
+      msgsEl.innerHTML = "";
+      appendBubble("bot", "Assalomu alaykum! Men **Gemini AI** yordamchingizman. Real vaqtda ishlayman — fan, imtihon, dasturlash, tarjima yoki bugungi yangiliklar haqida istalgan savol bering.");
+      chatHistory.forEach(item => appendBubble(item.role, item.text));
     }
 
-    area.appendChild(wrap);
-    if (saveScroll) area.scrollTop = area.scrollHeight;
-  }
+    async function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
 
-  function renderAllMessages() {
-    const area = document.getElementById("gemini-chat-area");
-    if (!area) return;
-    area.innerHTML = "";
+      inputEl.value = "";
+      sendBtn.disabled = true;
 
-    appendMessageBubble(
-      "model",
-      "Assalomu alaykum! Men **Gemini AI** yordamchingizman. Fan, imtihon, dasturlash, tarjima yoki istalgan mavzuda savol bering — batafsil javob beraman.",
-      false
-    );
+      appendBubble("user", clean);
+      const loadingBubble = appendBubble("bot", "⏳ Javob yozilmoqda...", true);
 
-    chatHistory.forEach((msg) => appendMessageBubble(msg.role, msg.text, false));
-    area.scrollTop = area.scrollHeight;
-  }
-
-  function showTypingIndicator() {
-    const area = document.getElementById("gemini-chat-area");
-    const wrap = document.createElement("div");
-    wrap.id = "ai-typing-indicator";
-    wrap.className = "ai-msg-wrap model";
-    wrap.innerHTML = `
-      <div class="ai-bubble">
-        <div class="typing-dots"><span></span><span></span><span></span></div>
-      </div>`;
-    area.appendChild(wrap);
-    area.scrollTop = area.scrollHeight;
-  }
-
-  function removeTypingIndicator() {
-    const el = document.getElementById("ai-typing-indicator");
-    if (el) el.remove();
-  }
-
-  async function sendGeminiMessage() {
-    if (isSending) return;
-    const input = document.getElementById("gemini-input");
-    const sendBtn = document.getElementById("gemini-send-btn");
-    const text = input.value.trim();
-    if (!text) return;
-
-    if (AI_SERVER_URL.includes("BU_YERGA")) {
-      appendMessageBubble("user", text);
-      input.value = "";
-      input.style.height = "auto";
-      appendMessageBubble("model", "⚠️ `ai-chat.js` faylining 2-qatoriga Google Apps Script `/exec` havolangizni kiriting.");
-      return;
-    }
-
-    isSending = true;
-    sendBtn.disabled = true;
-    input.value = "";
-    input.style.height = "auto";
-
-    appendMessageBubble("user", text);
-    const requestHistory = [...chatHistory.slice(-15), { role: "user", text }];
-
-    if (window.Telegram?.WebApp?.HapticFeedback) {
-      window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
-    }
-
-    showTypingIndicator();
-
-    try {
-      const response = await fetch(AI_SERVER_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ history: requestHistory }),
-      });
-
-      const rawText = await response.text();
-      removeTypingIndicator();
-
-      let data;
       try {
-        data = JSON.parse(rawText);
-      } catch {
-        appendMessageBubble(
-          "model",
-          "⚠️ Server kutilmagan javob qaytardi. Google Apps Script'da ruxsat **«Все» (Anyone)** qilinganini va havola `/exec` bilan tugashini tekshiring."
-        );
-        return;
-      }
+        const res = await fetch(AI_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            message: clean,
+            history: chatHistory.slice(-8)
+          })
+        });
 
-      if (data.error) {
-        appendMessageBubble("model", "⚠️ " + data.error);
-      } else if (data.reply) {
-        chatHistory.push({ role: "user", text });
-        chatHistory.push({ role: "model", text: data.reply });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-30)));
-        appendMessageBubble("model", data.reply);
-        if (window.Telegram?.WebApp?.HapticFeedback) {
-          window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");
-        }
-      } else {
-        appendMessageBubble("model", "⚠️ Bo‘sh javob keldi. Qayta urinib ko‘ring.");
+        const data = await res.json();
+        const reply = data.reply || "Javob bo‘sh keldi.";
+        loadingBubble.remove();
+        appendBubble("bot", reply);
+
+        chatHistory.push({ role: "user", text: clean });
+        chatHistory.push({ role: "bot", text: reply });
+        saveHistory();
+      } catch (err) {
+        loadingBubble.remove();
+        appendBubble("bot", "⚠️ Ulanish xatosi: " + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
       }
-    } catch (err) {
-      removeTypingIndicator();
-      appendMessageBubble("model", "⚠️ Ulanish xatosi: `" + (err.message || "tarmoq xatosi") + "`");
-    } finally {
-      isSending = false;
-      sendBtn.disabled = false;
     }
+
+    formEl.onsubmit = (e) => {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    };
+
+    clearBtn.onclick = () => {
+      chatHistory = [];
+      saveHistory();
+      renderAll();
+    };
+
+    container.querySelectorAll(".eai-chip").forEach(btn => {
+      btn.onclick = () => sendMessage(btn.getAttribute("data-q"));
+    });
+
+    renderAll();
   }
 
-  window.sendAiMessage = sendGeminiMessage;
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", buildAiPage);
-  } else {
-    buildAiPage();
+  function findAndMount() {
+    const target =
+      document.getElementById("ai-view") ||
+      document.getElementById("ai-section") ||
+      document.getElementById("ai-chat-container") ||
+      document.querySelector("[data-tab='ai']") ||
+      document.querySelector(".ai-chat-wrap");
+    if (target) mountChat(target);
   }
+
+  setInterval(findAndMount, 400);
 })();
