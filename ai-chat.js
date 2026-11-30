@@ -205,14 +205,23 @@
     renderAll();
   }
 
-  function findAndMount() {
-    const target =
-      document.getElementById("ai-view") ||
-      document.getElementById("ai-section") ||
-      document.getElementById("ai-chat-container") ||
-      document.querySelector("[data-tab='ai']") ||
-      document.querySelector(".ai-chat-wrap");
-    if (target) mountChat(target);
+    function findAndMount() {
+    if (document.getElementById("edvix-ai-root")) return;
+
+    const allEls = Array.from(document.querySelectorAll("h1, h2, h3, div, p, span"));
+    const titleEl = allEls.find(el => el.children.length === 0 && /^AI yordami$/i.test((el.textContent || "").trim()));
+    if (!titleEl) return;
+
+    const inputEl = document.querySelector('input[placeholder*="Savolingizni"], textarea[placeholder*="Savolingizni"]');
+    let container = titleEl.parentElement;
+    if (inputEl) {
+      while (container && container !== document.body && !container.contains(inputEl)) {
+        container = container.parentElement;
+      }
+    }
+    if (container && container !== document.body) {
+      mountChat(container);
+    }
   }
 
   setInterval(findAndMount, 400);
