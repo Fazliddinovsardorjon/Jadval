@@ -1,5 +1,5 @@
 (function initEdvixAIChat() {
-  const AI_API_URL = "https://script.google.com/macros/s/AKfycbxQw8zk162K5_Z_uuSUvPUhwPJygoepLGvEha0bx57VVLptbMAFUnwgtHivLFRwQqa4/exec";
+  const AI_API_URL = "https://script.google.com/macros/s/AKfycbx4ChUCLQDNHkbzRuZ9wY0MwzmlpJX4I_136_QSo3usWhHgiH6FCDIBNpj8KTZo_8GF/exec";
   const HISTORY_KEY = "edvix_ai_chat_history_v2";
 
   let chatHistory = [];
