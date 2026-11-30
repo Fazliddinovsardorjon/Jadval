@@ -1,5 +1,5 @@
 // SHU YERGA O'ZINGIZNING /exec HAVOLANGIZNI QO'YING:
-const AI_SERVER_URL = "https://script.google.com/macros/s/AKfycbxvn_azHRO1MP3KJugObkvA114Oqr3Gm2IA4qwVXIH5pUSVvJOz2hlHsg4wLALULnQ7kA/exec";
+const AI_SERVER_URL = "https://script.google.com/macros/library/d/10p5H8YjxUkCBU2C6TkwB06UVGQvK0TSDHo5KQZX38psDioeLRZ2kRWeU/2";
 
 (function initGeminiAssistant() {
   const STORAGE_KEY = "gemini_chat_history_v2";
