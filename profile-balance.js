@@ -2,7 +2,7 @@
   const CARD_NUMBER = "5614 6887 0852 2361";
   const CARD_RAW = "5614688708522361";
   const BOT_USERNAME = "EDVIX_bot"; // Botingiz username (@ belgisisiz)
-  const REF_REWARD = 50000;          // 1 do'st uchun mukofot (so'm)
+  const REF_REWARD = 2500;          // 1 do'st uchun mukofot (so'm)
 
   const tg = window.Telegram && window.Telegram.WebApp;
   const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
