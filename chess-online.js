@@ -1,196 +1,726 @@
-window.EDVIX_SUBJ_DB = window.EDVIX_SUBJ_DB || {};
+(function initEdvixChessPro() {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const user = tg?.initDataUnsafe?.user;
+  const myName = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "O‘yinchi";
 
-// ==========================================
-// GEOGRAFIYA (5-11-sinflar • har biri 25 ta noyob savol)
-// ==========================================
-window.EDVIX_SUBJ_DB.geografiya = {
-  5: [
-    "«Geografiya» so‘zi yunonchadan tarjima qilinganda nimani anglatadi?|Yerni tasvirlash|Yulduzlarni o‘rganish|Tarixni yozish|Tabiatni chizish",
-    "Yerning kichraytirilgan modeli nima deb ataladi?|globus|xarita|atlas|kompas",
-    "Yer yuzasida nechta materik (qit’a) mavjud?|6 ta|4 ta|5 ta|7 ta",
-    "Yer yuzasidagi eng katta materik qaysi?|Yevrosiyo|Afrika|Shimoliy Amerika|Avstraliya",
-    "Yer yuzasidagi eng kichik materik qaysi?|Avstraliya|Antarktida|Janubiy Amerika|Afrika",
-    "Dunyo okeani nechta okeanga bo‘linadi?|4 ta (yoki 5 ta — Janubiy okean bilan)|2 ta|3 ta|6 ta",
-    "Yer yuzasidagi eng katta va eng chuqur okean qaysi?|Tinch okeani|Atlantika okeani|Hind okeani|Shimoliy Muz okeani",
-    "Eng kichik va eng sovuq okean qaysi?|Shimoliy Muz okeani|Hind okeani|Atlantika okeani|Tinch okeani",
-    "Ufq tomonlarini aniqlash uchun qaysi asbobdan foydalaniladi?|kompas|termometr|barometr|tarozi",
-    "Quyosh ertalab ufqning qaysi tomonidan chiqadi?|sharqdan|g‘arbdan|shimoldan|janubdan",
-    "Yerning o‘z o‘qi atrofida bir marta to‘liq aylanish davri qancha?|24 soat (1 sutka)|365 kun|30 kun|12 soat",
-    "Yerning Quyosh atrofida bir marta to‘liq aylanib chiqishi qancha vaqt oladi?|365 kun 6 soat (1 yil)|24 soat|1 oy|100 kun",
-    "Yer yuzasining qancha qismini suv (Dunyo okeani) egallagan?|taxminan 71%|taxminan 29%|taxminan 50%|taxminan 90%",
-    "Quruqlikning har tomondan suv bilan o‘ralgan kichik qismi nima deyiladi?|orol|yarimorol|materik|bo‘g‘oz",
-    "Uch tomondan suv bilan, bir tomondan quruqlik bilan tutashgan yer nima?|yarimorol|orol|ko‘rfaz|daryo",
-    "Xaritalarda suv havzalari (dengiz, okean, daryo) qanday rangda tasvirlanadi?|ko‘k (moviy)|yashil|jigarrang|sariq",
-    "Xaritalarda tekisliklar odatda qanday rangda ko‘rsatiladi?|yashil|ko‘k|to‘q jigarrang|qizil",
-    "Xaritalarda baland tog‘lar qanday rangda tasvirlanadi?|jigarrang|yashil|ko‘k|oq",
-    "O‘zbekiston Respublikasi qaysi materikda joylashgan?|Yevrosiyoda|Afrikada|Amerikada|Avstraliyada",
-    "O‘zbekistonning poytaxti qaysi shahar?|Toshkent|Samarqand|Buxoro|Xiva",
-    "Dunyodagi eng baland cho‘qqi (Everest / Jomolungma) qaysi tog‘ tizmasida joylashgan?|Himolay|Pomir|Alp|And",
-    "Yerning eng issiq va quruq tabiiy zonasi nima deyiladi?|cho‘l|tundra|tayga|muzlik",
-    "O‘zbekistondagi eng katta cho‘l qaysi?|Qizilqum|Sahroi Kabir|Gobi|Qoraqum",
-    "Yerning havo qobig‘i nima deb ataladi?|atmosfera|gidrosfera|litosfera|biosfera",
-    "Yerning suv qobig‘i nima deyiladi?|gidrosfera|atmosfera|litosfera|biosfera"
-  ],
-  6: [
-    "Joy plani yoki xaritadagi masofaning haqiqiy masofaga nisbati nima deyiladi?|masshtab|azimut|koordinata|gorizontal",
-    "1 : 100 000 sonli masshtab so‘zli masshtabda nimani bildiradi?|1 sm da 1 km|1 sm da 100 km|1 sm da 10 m|1 sm da 10 km",
-    "Shimoliy yo‘nalishdan soat strelkasi bo‘yicha predmetgacha bo‘lgan burchak nima deyiladi?|azimut|masshtab|kenglik|uzunlik",
-    "Sharq tomonning azimuti necha gradusga teng?|90°|180°|270°|0°",
-    "Yerni Shimoliy va Janubiy yarimsharlarga ajratib turuvchi eng uzun parallel chiziq nima?|ekvator|bosh meridian|tropik|qutb doirasi",
-    "Geografik kenglik qaysi chiziqdan boshlab hisoblanadi?|ekvatordan (0° dan 90° gacha)|Grinvich meridianidan|qutbdan|tropikdan",
-    "Geografik uzunlik qaysi chiziqdan boshlab hisoblanadi?|bosh (Grinvich) meridiandan (0° dan 180° gacha)|ekvatordan|shimoliy qutbdan|janubiy qutbdan",
-    "Yerning ichki tuzilishi qaysi uchta asosiy qatlamdan iborat?|yer po‘sti, mantiya, yadro|atmosfera, gidrosfera, biosfera|tog‘, tekislik, vodiy|qum, loy, tosh",
-    "Yerning qattiq tosh qobig‘i nima deb ataladi?|litosfera|atmosfera|gidrosfera|troposfera",
-    "Zilzila kuchini o‘lchaydigan asbob nima deyiladi?|seysmograf|barometr|termometr|flyuger",
-    "Yer ichkarisida zilzila sodir bo‘lgan nuqta (o‘choq) nima deb ataladi?|giposentr|episentr|krater|jerlo",
-    "Vulkan otilganda yer yuzasiga chiqib oqadigan qizigan suyuq massa nima deyiladi?|lava|magma|kul|bazalt",
-    "Dengiz sathidan 200 metrgacha balandlikda joylashgan tekisliklar nima deyiladi?|pasttekisliklar|qirlar|yassitog‘liklar|tizmalar",
-    "Daryoning boshlanish joyi nima deb ataladi?|manba (boshlanish)|quyilish (mansab)|o‘zan|irmoq",
-    "Daryoning dengiz, ko‘l yoki boshqa daryoga quyiladigan joyi nima?|mansab (quyilish)|manba|voha|sharshara",
-    "Dunyodagi eng chuqur ko‘l qaysi?|Baykal ko‘li (1642 m)|Kaspiy dengizi|Orol dengizi|Viktoriya ko‘li",
-    "Atmosferaning Yer yuzasiga eng yaqin, ob-havo hodisalari sodir bo‘ladigan quyi qatlami nima?|troposfera|stratosfera|mezosfera|ekzosfera",
-    "Har 1000 metr (1 km) balandlikka ko‘tarilganda havo harorati o‘rtacha necha gradusga pasayadi?|6 °C|1 °C|15 °C|20 °C",
-    "Shamolning yo‘nalishi va tezligini o‘lchaydigan asbob nima?|flyuger va anemometr|barometr|gigrometr|seysmograf",
-    "Kunduzi dengizdan quruqlikka, kechasi quruqlikdan dengizga esadigan mahalliy shamol nima?|briz|musson|passat|garmsel",
-    "Yil fasllari bo‘yicha yo‘nalishini ikki marta o‘zgartiradigan shamollar nima deyiladi?|mussonlar|brizlar|passatlar|siklonlar",
-    "Ma’lum bir joyning ko‘p yillik o‘rtacha ob-havo rejimi nima deb ataladi?|iqlim|ob-havo|harorat|namlik",
-    "Yer yuzasida 22-iyun kuni Shimoliy yarimsharda qaysi astronomik hodisa sodir bo‘ladi?|yozgi quyosh turishi (eng uzun kun)|qishki quyosh turishi|bahorgi tengkunlik|kuzgi tengkunlik",
-    "Qaysi oqim dunyodagi eng qudratli iliq okean oqimlaridan biri hisoblanadi?|Golfstrim|Peru oqimi|Bengela oqimi|Labrador oqimi",
-    "Okean suvining o‘rtacha sho‘rligi taxminan necha promille (‰) ga teng?|35 ‰|5 ‰|100 ‰|1 ‰"
-  ],
-  7: [
-    "Afrikani Yevropadan ajratib turuvchi bo‘g‘oz qaysi?|Gibraltar bo‘g‘ozi|Bering bo‘g‘ozi|Magellan bo‘g‘ozi|Bosfor bo‘g‘ozi",
-    "Afrikadagi va dunyodagi eng uzun daryolardan biri qaysi?|Nil daryosi|Kongo|Zambezi|Niger",
-    "Dunyodagi eng katta issiq cho‘l — Sahroi Kabir qaysi materikda joylashgan?|Afrikada|Osiyoda|Avstraliyada|Janubiy Amerikada",
-    "Afrikaning eng baland cho‘qqisi (vulkani) qaysi?|Kilimanjaro (5895 m)|Keniya|Atlas|Elbrus",
-    "Dunyodagi eng katta orol (Grenlandiya) qaysi materik tarkibiga kiradi?|Shimoliy Amerika|Yevrosiyo|Afrika|Avstraliya",
-    "Janubiy Amerikada joylashgan va dunyodagi eng sersuv daryo qaysi?|Amazonka|Parana|Orinoko|Missisipi",
-    "Dunyodagi eng uzun quruqlikdagi tog‘ tizmasi (And tog‘lari) qaysi materikda?|Janubiy Amerikada|Shimoliy Amerikada|Yevrosiyoda|Afrikada",
-    "Dunyodagi eng baland sharshara (Anxel — 979 m) qaysi materikda joylashgan?|Janubiy Amerikada (Venesuela)|Afrikada|Shimoliy Amerikada|Osiyoda",
-    "Avstraliya materigining o‘ziga xos endemik hayvonlari qaysilar?|kenguru, koala, o‘rdakburun|sher, jirafa, fil|ayiq, bo‘ri, bug‘u|pingvin, tyulen",
-    "Avstraliyaning shimoli-sharqiy qirg‘og‘i bo‘ylab cho‘zilgan dunyodagi eng yirik marjon riflari tizimi nima?|Katta To‘siq rifi|Mariana cho‘kmasi|Bermud uchburchagi|Sargasso dengizi",
-    "Antarktida materigi qachon va kimlar tomonidan kashf etilgan?|1820-yilda F. Bellinsgauzen va M. Lazarev|1492-yilda X. Kolumb|1770-yilda J. Kuk|1911-yilda R. Amundsen",
-    "Janubiy qutbga 1911-yilda birinchi bo‘lib yetib borgan norvegiyalik sayyoh kim?|Rual Amundsen|Robert Skott|Fernan Magellan|Vasko da Gama",
-    "Shimoliy Amerika va Yevrosiyoni ajratib turuvchi bo‘g‘oz qaysi?|Bering bo‘g‘ozi|Gibraltar bo‘g‘ozi|Drake bo‘g‘ozi|Panama kanali",
-    "Shimoliy Amerikadagi eng baland cho‘qqi (Denali / Mak-Kinli) qaysi tog‘ tizmasida?|Kordilyera (Alyaska tizmasi)|Appalachi|And|Ural",
-    "Shimoliy Amerikadagi Buyuk ko‘llar tizimida joylashgan mashhur sharshara qaysi?|Niagara sharsharasi|Viktoriya sharsharasi|Anxel sharsharasi|Iguasu sharsharasi",
-    "Yevropa va Osiyo qit’alari o‘rtasidagi shartli chegara qaysi tog‘lar bo‘ylab o‘tadi?|Ural tog‘lari|Alp tog‘lari|Karpat tog‘lari|Himolay tog‘lari",
-    "Dunyodagi eng katta ko‘l (maydoni bo‘yicha) qaysi?|Kaspiy dengizi|Baykal|Viktoriya|Yuqori ko‘l",
-    "Yer yuzasidagi eng chuqur okean cho‘kmasi (Mariana botig‘i — 11 022 m) qaysi okeanda?|Tinch okeanida|Atlantika okeanida|Hind okeanida|Shimoliy Muz okeanida",
-    "Afrikadagi eng katta ko‘l qaysi?|Viktoriya ko‘li|Tanganika|Chad|Nyasa",
-    "Janubiy Amerikadagi eng qurg‘oqchil cho‘l qaysi?|Atakama cho‘li|Sahroi Kabir|Kalahari|Gobi",
-    "Yevropaning eng uzun daryosi qaysi?|Volga|Dunay|Reyn|Dnepr",
-    "Osiyoning eng uzun daryosi qaysi?|Yanszi|Xuanxe|Ob|Gang",
-    "Dunyodagi eng katta yarimorol qaysi?|Arabiston yarimoroli|Hindiston yarimoroli|Skandinaviya yarimoroli|Labrador yarimoroli",
-    "Afrikada ekvator chizig‘ini ikki marta kesib o‘tadigan sersuv daryo qaysi?|Kongo daryosi|Nil daryosi|Niger daryosi|Limpopo",
-    "Qaysi materikda doimiy aholi yashamaydi va u xalqaro ilmiy tadqiqotlar hududi hisoblanadi?|Antarktida|Avstraliya|Janubiy Amerika|Afrika"
-  ],
-  8: [
-    "O‘zbekiston Respublikasining umumiy maydoni qancha?|448,9 ming km²|300 ming km²|650 ming km²|200 ming km²",
-    "O‘zbekiston nechta davlat bilan quruqlik orqali chegaradosh?|5 ta (Qozog‘iston, Qirg‘iziston, Tojikiston, Afg‘oniston, Turkmaniston)|4 ta|6 ta|3 ta",
-    "O‘zbekistonning eng uzun davlat chegarasi qaysi mamlakat bilan?|Qozog‘iston bilan|Turkmaniston bilan|Tojikiston bilan|Qirg‘iziston bilan",
-    "O‘zbekistonning eng qisqa davlat chegarasi qaysi davlat bilan?|Afg‘oniston bilan|Qirg‘iziston bilan|Tojikiston bilan|Turkmaniston bilan",
-    "O‘zbekistonning eng baland cho‘qqisi (Hazrati Sulton — 4643 m) qaysi tog‘ tizmasida?|Hisor tog‘ tizmasida (Surxondaryo)|Chotqol tizmasida|Nurota tizmasida|Zarafshon tizmasida",
-    "O‘zbekistonning eng past nuqtasi (Mingbuloq botig‘i — -12,8 m) qayerda joylashgan?|Qizilqum cho‘lida (Navoiy viloyati)|Farg‘ona vodiysida|Ustyurt platosida|Mirzacho‘lda",
-    "O‘rta Osiyodagi eng sersuv daryo qaysi?|Amudaryo|Sirdaryo|Zarafshon|Chirchiq",
-    "O‘rta Osiyodagi eng uzun daryo qaysi?|Sirdaryo|Amudaryo|Qashqadaryo|Surxondaryo",
-    "Sirdaryo qaysi ikki daryoning qo‘shilishidan hosil bo‘ladi?|Norin va Qoradaryo|Panj va Vaxsh|Chotqol va Piskom|Oqbura va So‘x",
-    "Amudaryo qaysi ikki daryoning qo‘shilishidan hosil bo‘ladi?|Panj va Vaxsh|Norin va Qoradaryo|Zarafshon va Fan|Chirchiq va Ohangaron",
-    "O‘zbekiston iqlimi qanday iqlim tipiga kiradi?|keskin kontinental|ekvatorial|mussonli|dengiz iqlimi",
-    "O‘zbekistonning eng issiq nuqtasi (+50 °C gacha qayd etilgan) qaysi hududda?|Termiz (Surxondaryo)|Toshkent|Nukus|Farg‘ona",
-    "O‘zbekistondagi eng yirik suv omborlaridan biri — Chorvoq suv ombori qaysi daryoda qurilgan?|Chirchiq daryosida|Amudaryoda|Zarafshonda|Qashqadaryoda",
-    "Aydar-Arnasoy ko‘llar tizimi qaysi viloyatlar hududida joylashgan?|Jizzax va Navoiy viloyatlarida|Farg‘ona va Andijonda|Buxoro va Xorazmda|Surxondaryoda",
-    "Orol dengizining qurishi natijasida uning tubida paydo bo‘lgan yangi cho‘l nima deb ataladi?|Orolqum|Qizilqum|Qoraqum|Mirzacho‘l",
-    "Toshkent shahrini Farg‘ona vodiysi bilan bog‘lovchi asosiy tog‘ dovoni qaysi?|Qamchiq dovoni|Taxtaqoracha dovoni|Shohimardon dovoni|Chotqol dovoni",
-    "Samarqand va Qashqadaryo viloyatlarini bog‘lovchi dovon qaysi?|Taxtaqoracha dovoni|Qamchiq dovoni|Dovud dovoni|G‘uzor dovoni",
-    "O‘zbekistonning eng yirik oltin koni (Muruntov) qaysi viloyatda joylashgan?|Navoiy viloyatida|Andijon viloyatida|Xorazm viloyatida|Sirdaryo viloyatida",
-    "O‘zbekiston hududining qancha qismini tekisliklar egallagan?|taxminan 78–80%|taxminan 20%|taxminan 50%|taxminan 30%",
-    "Qizilqum cho‘lida keng tarqalgan va qumlarni mustahkamlovchi asosiy o‘simlik qaysi?|saksovul|eman|qarag‘ay|qayin",
-    "O‘zbekistonning qaysi qo‘riqxonasida Buxoro bug‘usi (xongul) muhofaza qilinadi?|Baday-To‘qay (Quyi Amudaryo biosfera rezervati) va Zarafshon|Hisor qo‘riqxonasi|Zomin qo‘riqxonasi|Nurota qo‘riqxonasi",
-    "Ustyurt platosi O‘zbekistonning qaysi qismida joylashgan?|shimoli-g‘arbida (Qoraqalpog‘iston)|janubida|sharqida|markazida",
-    "Farg‘ona vodiysida O‘zbekistonning nechta viloyati joylashgan?|3 ta (Andijon, Farg‘ona, Namangan)|2 ta|4 ta|1 ta",
-    "O‘zbekistonning dengizga chiqish imkoniyati qanday?|dengizga bevosita chiqa olmaydigan (ikkita davlat hududidan o‘tib chiqiladigan) mamlakat|Tinch okeaniga tutash|O‘rta yer dengiziga tutash|Kaspiy dengiziga tutash",
-    "O‘zbekistonda eng ko‘p yog‘in tushadigan hudud qayer?|G‘arbiy Tyan-Shan va Hisor tog‘larining g‘arbiy yonbag‘irlari|Qizilqum cho‘li|Ustyurt platosi|Orolbo‘yi"
-  ],
-  9: [
-    "O‘zbekiston Respublikasi ma’muriy-hududiy jihatdan nechta hududdan iborat?|12 ta viloyat, Qoraqalpog‘iston Respublikasi va Toshkent shahri|10 ta viloyat|14 ta viloyat|8 ta viloyat",
-    "Maydoni bo‘yicha O‘zbekistondagi eng katta ma’muriy hudud qaysi?|Qoraqalpog‘iston Respublikasi (166,6 ming km²)|Navoiy viloyati|Buxoro viloyati|Toshkent viloyati",
-    "Maydoni bo‘yicha O‘zbekistondagi eng kichik viloyat qaysi?|Andijon viloyati (4,3 ming km²)|Sirdaryo viloyati|Xorazm viloyati|Namangan viloyati",
-    "Aholi soni bo‘yicha O‘zbekistondagi eng yirik viloyat qaysi?|Samarqand viloyati|Navoiy viloyati|Sirdaryo viloyati|Jizzax viloyati",
-    "Aholi zichligi eng yuqori bo‘lgan viloyat qaysi?|Andijon viloyati|Navoiy viloyati|Qoraqalpog‘iston|Buxoro viloyati",
-    "Aholi zichligi eng past bo‘lgan viloyat qaysi?|Navoiy viloyati|Farg‘ona viloyati|Namangan viloyati|Toshkent viloyati",
-    "O‘zbekistonda eng yirik gaz konlari (Sho‘rtan, Muborak, Gazli) qaysi viloyatlarda joylashgan?|Qashqadaryo va Buxoro viloyatlarida|Andijon va Namanganda|Xorazm va Sirdaryoda|Jizzaxda",
-    "O‘zbekistondagi eng yirik ko‘mir koni (Angren qo‘ng‘ir ko‘mir koni) qaysi viloyatda?|Toshkent viloyatida|Buxoro viloyatida|Xorazm viloyatida|Sirdaryo viloyatida",
-    "O‘zbekistondagi yagona qora metallurgiya (po‘lat eritish) kombinati qaysi shaharda joylashgan?|Bekobodda («O‘zmetkombinat»)|Olmaliqda|Navoiyda|Chirchiqda",
-    "Rangli metallurgiya (mis, rux, oltin) markazi — Olmaliq kon-metallurgiya kombinati qaysi viloyatda?|Toshkent viloyatida|Farg‘ona viloyatida|Buxoro viloyatida|Samarqand viloyatida",
-    "O‘zbekistonda yengil avtomobillar ishlab chiqaruvchi asosiy zavod (UzAuto Motors) qaysi shaharda?|Asakada (Andijon viloyati)|Navoiyda|Termizda|Nukusda",
-    "Samarqand shahrida qaysi turdagi transport vositalari ishlab chiqariladi?|avtobus va yuk avtomobillari (SamAuto, MAN)|samolyotlar|kemalar|poyezdlar",
-    "O‘zbekiston elektr energiyasining asosiy qismi qaysi turdagi stansiyalarda ishlab chiqariladi?|Issiqlik elektr stansiyalarida (IES)|Atom elektr stansiyalarida|Shamol stansiyalarida|Geotermal stansiyalarda",
-    "O‘zbekistondagi eng yirik issiqlik elektr stansiyasi (Sirdaryo IES) qaysi shaharda joylashgan?|Shirin shahrida|Termizda|Urganchda|Jizzaxda",
-    "Muborak gazni qayta ishlash zavodi qaysi viloyatda joylashgan?|Qashqadaryo viloyatida|Namangan viloyatida|Xorazm viloyatida|Andijon viloyatida",
-    "O‘zbekiston qishloq xo‘jaligining asosiy tarmog‘i nima?|sug‘orma dehqonchilik (paxtachilik, g‘allachilik, bog‘dorchilik)|baliqchilik|bug‘uchilik|o‘rmonchilik",
-    "O‘zbekistonda qorako‘lchilik (qo‘ychilik) asosan qaysi hududlarda rivojlangan?|cho‘l va yarimcho‘l hududlarida (Buxoro, Navoiy, Qashqadaryo)|baland tog‘ cho‘qqilarida|faqat Toshkent shahrida|daryo ichida",
-    "O‘zbekistonning asosiy xalqaro turizm markazlari bo‘lgan tarixiy shaharlar qaysilar?|Samarqand, Buxoro, Xiva, Shahrisabz|Angren, Olmaliq, Chirchiq|Zarafshon, Uchquduq|Shirin, Yangiyer",
-    "O‘zbekistonda yuqori tezlikdagi «Afrosiyob» elektropoyezdlari qaysi shaharlarni bog‘laydi?|Toshkent – Samarqand – Buxoro – Qarshi|faqat Nukus – Mo‘ynoq|faqat Termiz – Denov|faqat Xiva – Urganch",
-    "Aholining shaharlarga ko‘chib o‘tishi va shahar aholisi ulushining ortish jarayoni nima deyiladi?|urbanizatsiya|migratsiya|emigratsiya|integratsiya",
-    "O‘zbekistondagi eng yirik neftni qayta ishlash zavodlari qaysi viloyatlarda joylashgan?|Buxoro va Farg‘ona viloyatlarida|Jizzax va Sirdaryoda|Xorazm va Qoraqalpog‘istonda|Namanganda",
-    "O‘zbekistonning qaysi viloyati respublikamizning eng janubiy qismida joylashgan?|Surxondaryo viloyati|Xorazm viloyati|Toshkent viloyati|Namangan viloyati",
-    "Aholining bir hududdan boshqa hududga doimiy yoki vaqtincha ko‘chib o‘tishi nima?|migratsiya|urbanizatsiya|demografiya|ekologiya",
-    "Mamlakatda bir yil davomida ishlab chiqarilgan barcha tovar va xizmatlarning umumiy qiymati nima deyiladi?|Yalpi ichki mahsulot (YaIM)|davlat budjeti|eksport|inflyatsiya",
-    "O‘zbekistondagi eng yirik kimyo sanoati markazlari qaysi shaharlarda joylashgan?|Navoiy, Chirchiq, Farg‘ona, Olmaliq|Xiva, Mo‘ynoq|Boysun, Sherobod|Zomin, Baxmal"
-  ],
-  10: [
-    "Hozirgi vaqtda dunyo aholisi soni taxminan qanchadan oshdi?|8 milliarddan|5 milliarddan|12 milliarddan|3 milliarddan",
-    "Aholi soni bo‘yicha dunyoda yetakchi ikki davlat qaysilar?|Hindiston va Xitoy|AQSH va Rossiya|Braziliya va Indoneziya|Yaponiya va Germaniya",
-    "Maydoni bo‘yicha dunyodagi eng katta davlat qaysi?|Rossiya|Kanada|Xitoy|AQSH",
-    "Maydoni bo‘yicha dunyodagi eng kichik mustaqil davlat qaysi?|Vatikan|Monako|San-Marino|Nauru",
-    "«Katta yettilik» (G7) rivojlangan davlatlar guruhiga qaysi Osiyo davlati kiradi?|Yaponiya|Xitoy|Hindiston|Janubiy Koreya",
-    "Davlat boshqaruvi shakliga ko‘ra prezident yoki parlament saylanadigan davlat nima deyiladi?|respublika|monarxiya|imperiya|amirlilik",
-    "Buyuk Britaniya, Yaponiya va Ispaniya davlat boshqaruvi shakliga ko‘ra qanday davlatlar?|konstitutsiyaviy monarxiya|mutlaq monarxiya|prezidentlik respublikasi|federativ respublika",
-    "Dunyodagi eng yirik neft zaxiralariga ega mintaqa qaysi?|Fors ko‘rfazi (Yaqin Sharq — Saudiya Arabistoni, Eron, Iroq)|G‘arbiy Yevropa|Avstraliya|Skandinaviya",
-    "Neft eksport qiluvchi mamlakatlar tashkiloti qisqacha qanday ataladi?|OPEC|NATO|BMT|JSST",
-    "Dunyoda avtomobil, elektronika va robototexnika ishlab chiqarish bo‘yicha yetakchi orol-davlat qaysi?|Yaponiya|Islandiya|Kuba|Madagaskar",
-    "Dunyodagi eng yirik iqtisodiyot (YaIM hajmi bo‘yicha birinchi o‘rin) qaysi davlatga tegishli?|AQSH|Germaniya|Fransiya|Braziliya",
-    "Xalqaro yuk tashishda eng arzon va eng katta hajmga ega transport turi qaysi?|dengiz transporti|havo transporti|avtomobil transporti|quvur transporti",
-    "Dunyoda kofe yetishtirish va eksport qilish bo‘yicha yetakchi Janubiy Amerika davlati qaysi?|Braziliya|Argentina|Chili|Peru",
-    "Dunyodagi eng yirik aglomeratsiya (aholisi 37 milliondan ortiq) qaysi shahar atrofida shakllangan?|Tokio (Yaponiya)|Parij|London|Rim",
-    "Yevropaning eng yirik iqtisodiyotiga ega davlat qaysi?|Germaniya|Ispaniya|Polsha|Shvetsiya",
-    "AQSHning «Silikon vodiysi» (Kremniy vodiysi) qaysi soha markazi sifatida mashhur?|axborot texnologiyalari va yuqori texnologiyalar|ko‘mir qazib olish|paxtachilik|kemasozlik",
-    "Jahon bozorida tabiiy kauchuk va palma yog‘i ishlab chiqarish bo‘yicha qaysi mintaqa yetakchi?|Janubi-Sharqiy Osiyo (Indoneziya, Malayziya)|Shimoliy Yevropa|Markaziy Osiyo|Kanada",
-    "Dunyoda aholining eng tez o‘sishi (yuqori tug‘ilish darajasi) qaysi qit’ada kuzatilmoqda?|Afrikada|Yevropada|Shimoliy Amerikada|Avstraliyada",
-    "Qaysi qit’ada aholining qarish jarayoni (depopulyatsiya) eng kuchli kechmoqda?|Yevropada|Afrikada|Janubiy Amerikada|Janubiy Osiyoda",
-    "Dunyoda mis qazib olish bo‘yicha yetakchi davlat qaysi?|Chili|Misr|Norvegiya|Shveysariya",
-    "Dunyodagi eng yirik sholi (guruch) yetishtiruvchi mintaqa qaysi?|Sharqiy va Janubiy Osiyo (Xitoy, Hindiston)|G‘arbiy Yevropa|Shimoliy Afrika|Avstraliya",
-    "Qaysi davlat «Ikki qit’ada (Yevropa va Osiyoda) joylashgan» va Bosfor bo‘g‘ozini nazorat qiladi?|Turkiya|Gretsiya|Italiya|Misr",
-    "Dunyoda eng ko‘p xalqaro turistlar tashrif buyuradigan davlatlar qaysilar?|Fransiya, Ispaniya, AQSH, Italiya|Kanada, Avstraliya|Qozog‘iston, Mongoliya|Norvegiya, Islandiya",
-    "Dunyodagi eng yirik quruqlikdagi transport arteriyalaridan biri — Transsibir magistrali qaysi davlatda?|Rossiyada|Xitoyda|AQSHda|Braziliyada",
-    "Xalqaro geografik mehnat taqsimoti nimani anglatadi?|har bir mamlakatning o‘ziga qulay bo‘lgan ma’lum mahsulot ishlab chiqarishga ixtisoslashuvi|barcha davlatlarning bir xil mahsulot chiqarishi|savdoni to‘xtatish|chegaralarni yopish"
-  ],
-  11: [
-    "Butun insoniyat taqdiriga daxldor va barcha davlatlarning hamkorligini talab qiluvchi muammolar nima deyiladi?|global muammolar|mahalliy muammolar|shaxsiy muammolar|tarmoq muammolari",
-    "Qaysi muammo global ekologik muammolar qatoriga kiradi?|global iqlim o‘zgarishi, cho‘llanish va biologik xilma-xillikning kamayishi|shahar transporti narxi|maktab dars jadvali|sport musobaqalari",
-    "Qayta tiklanuvchi (muqobil) energiya manbalariga qaysilar kiradi?|quyosh, shamol, gidro va geotermal energiya|neft, gaz va ko‘mir|torf va slanets|faqat benzin",
-    "Atmosferaga chiqarilayotgan issiqxona gazlarini kamaytirishga qaratilgan 2015-yilgi xalqaro hujjat qaysi?|Parij iqlim bitimi|Versal shartnomasi|Brest bitimi|Potsdam kelishuvi",
-    "«Yashil iqtisodiyot» tushunchasi nimani anglatadi?|ekologik xavfsiz, kam uglerodli va resurslarni tejovchi barqaror iqtisodiy rivojlanish|faqat qishloq xo‘jaligi|faqat o‘rmon kesish|neft qazib olishni oshirish",
-    "Geografik axborot tizimlari qisqacha qanday ataladi?|GAT (GIS)|GPS|YaIM|BMT",
-    "Sun’iy yo‘ldoshlar orqali Yer yuzasidagi ob’ektning aniq koordinatalarini aniqlash tizimi nima?|GPS (va GLONASS, Galileo)|GIS|Wi-Fi|Bluetooth",
-    "Markaziy Osiyoda eng dolzarb ekologik-geografik muammo qaysi?|Orol dengizining qurishi va suv resurslaridan oqilona foydalanish|vulqonlar otilishi|sunami xavfi|tayfunlar",
-    "Geosiyosat (geopolitika) fani nimani o‘rganadi?|geografik omillarning davlatlararo munosabatlar va xalqaro siyosatga ta’sirini|faqat tog‘larning balandligini|faqat ob-havoni|faqat foydali qazilmalarni",
-    "Dunyodagi eng yirik erkin savdo va iqtisodiy integratsiya birlashmasi qaysi?|Yevropa Ittifoqi (YI)|OPEC|NATO|Qizil Xoch",
-    "Xalqaro savdoni tartibga soluvchi eng yirik global tashkilot qaysi?|Jahon savdo tashkiloti (JST / WTO)|YUNESKO|YUNISEF|FIFA",
-    "Aholining turmush darajasi, ta’limi va uzoq umr ko‘rishini baholovchi xalqaro ko‘rsatkich nima?|Inson taraqqiyoti indeksi (ITI / HDI)|YaIM|Inflyatsiya darajasi|Tug‘ilish koeffitsiyenti",
-    "Qaysi davlatlar «Yangi industrial mamlakatlar» (Osiyo yo‘lbarslari) qatoriga kiradi?|Janubiy Koreya, Singapur, Tayvan, Gonkong|Misr, Marokash|Peru, Boliviya|Polsha, Vengriya",
-    "Global demografik muammoning ikki qarama-qarshi tomoni nimadan iborat?|rivojlanayotgan davlatlarda aholining haddan tashqari tez o‘sishi, rivojlangan davlatlarda esa qarishi|hamma joyda aholi kamayishi|hamma joyda bir xil o‘sish|faqat shaharlar yo‘qolishi",
-    "Jahon oziq-ovqat muammosini hal qilishda «Yashil inqilob» nimani anglatadi?|yuqori hosildor navlar, zamonaviy agrotexnika va sug‘orish usullarini joriy etish|o‘rmonlarni kesish|faqat go‘sht iste’molini oshirish|yerlarni bo‘sh qoldirish",
-    "Dunyodagi eng muhim dengiz savdo yo‘llaridan biri bo‘lgan Malakka bo‘g‘ozi qaysi okeanlarni bog‘laydi?|Hind va Tinch okeanlarini|Atlantika va Shimoliy Muz okeanlarini|Atlantika va Hind okeanlarini|faqat ichki dengizlarni",
-    "Panama kanali qaysi ikki okean o‘rtasidagi dengiz yo‘lini keskin qisqartiradi?|Atlantika va Tinch okeanlari|Hind va Tinch okeanlari|Atlantika va Hind okeanlari|Shimoliy Muz va Tinch okeanlari",
-    "Transmilliy korporatsiyalar (TMK) nima?|bir nechta davlat hududida ishlab chiqarish va savdo filiallariga ega yirik xalqaro kompaniyalar|faqat bitta qishloqda ishlovchi firma|davlat maktablari|mahalliy bozorlar",
-    "Postindustrial (axborot) jamiyatda iqtisodiyotning qaysi sektori eng katta ulushga ega bo‘ladi?|xizmat ko‘rsatish, IT, fan va ta’lim sektori|faqat qishloq xo‘jaligi|faqat konchilik|faqat og‘ir sanoat",
-    "«Barqaror rivojlanish» (Sustainable Development) konsepsiyasining asosiy ma’nosi nima?|hozirgi avlod ehtiyojlarini kelajak avlodlar imkoniyatiga zarar yetkazmasdan qondirish|barcha tabiiy resurslarni tezda tugatish|sanoatni to‘liq yopish|aholi sonini cheklash",
-    "Chuchuk suv tanqisligi muammosi ayniqsa qaysi mintaqalarda o‘tkir sezilmoqda?|Shimoliy Afrika, Yaqin Sharq va Markaziy Osiyo|Amazonka havzasi|Skandinaviya|Kanada",
-    "O‘zbekistonda so‘nggi yillarda yashil energetika doirasida qaysi turdagi yirik elektr stansiyalari faol qurilmoqda?|quyosh (fotoelektr) va shamol elektr stansiyalari|faqat ko‘mir stansiyalari|faqat mazut stansiyalari|torf stansiyalari",
-    "Dunyodagi eng yirik moliyaviy markazlar (fond birjalari) qaysi shaharlarda joylashgan?|Nyu-York, London, Tokio, Gonkong|Ulan-Bator, Bishkek|Reykyavik, Oslo|Kito, Lima",
-    "Masofadan zondlash (aerokosmik suratga olish) geografiyada qanday imkoniyat beradi?|Yer yuzasidagi o‘zgarishlarni (o‘rmonlar, muzliklar, shaharlar) kosmosdan tezkor kuzatish|faqat yer ostini qazish|faqat ob-havoni o‘zgartirish|faqat tarixni yozish",
-    "O‘zbekistonning Markaziy Osiyodagi geosiyosiy o‘rni qanday afzallikka ega?|mintaqaning markazida joylashib, barcha qo‘shnilar bilan chegaradosh va muhim tranzit chorrahasi|okean o‘rtasidagi orol|qutb mintaqasida joylashgan|hech qaysi davlat bilan chegaradosh emas"
-  ]
-};
+  const LOBBY_PREFIX = "edvix-chess-auto-slot-";
+  const MAX_SLOTS = 8;
+
+  const PIECES = {
+    wp: "♙", wr: "♖", wn: "♘", wb: "♗", wq: "♕", wk: "♔",
+    bp: "♟", br: "♜", bn: "♞", bb: "♝", bq: "♛", bk: "♚"
+  };
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  // Stillar
+  const style = document.createElement("style");
+  style.textContent = `
+    #edvix-chess-modal {
+      position: fixed; inset: 0; background: #0f1218; z-index: 2147483647;
+      display: none; flex-direction: column; color: #fff; font-family: inherit;
+    }
+    #edvix-chess-modal.open { display: flex; }
+    .ec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: #171b24; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ec-title { font-size: 16px; font-weight: 800; }
+    .ec-close {
+      background: rgba(255,255,255,0.1); border: none; color: #fff;
+      border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer;
+    }
+    .ec-body {
+      flex: 1; overflow-y: auto; padding: 14px; max-width: 480px; width: 100%; margin: 0 auto;
+    }
+    .ec-card {
+      background: #171b24; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .ec-btn {
+      width: 100%; border: none; border-radius: 12px; padding: 13px;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+    .ec-btn-primary { background: #2b8cee; color: #fff; }
+    .ec-btn-green { background: #16a34a; color: #fff; }
+    .ec-btn-sec { background: rgba(255,255,255,0.1); color: #fff; }
+    .ec-btn-danger { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+    .ec-status {
+      text-align: center; font-size: 14px; font-weight: 700;
+      padding: 10px; border-radius: 12px; background: #1c212c; margin-bottom: 8px;
+    }
+    .ec-player-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #171b24; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 8px 12px; margin: 6px 0;
+    }
+    .ec-clock {
+      font-family: monospace; font-size: 18px; font-weight: 900;
+      padding: 4px 10px; border-radius: 8px; background: #0f1218; color: #9ca3af;
+    }
+    .ec-clock.active { background: #2b8cee; color: #fff; }
+    .ec-clock.low { background: #dc2626; color: #fff; }
+    .ec-time-opts { display: flex; gap: 8px; margin-top: 8px; }
+    .ec-time-opt {
+      flex: 1; padding: 10px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: #0f1218; color: #cbd5e1; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .ec-time-opt.active { background: #2b8cee; color: #fff; border-color: #2b8cee; }
+    .ec-board {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.15); user-select: none;
+    }
+    .ec-sq {
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(24px, 8vw, 38px); cursor: pointer; position: relative;
+    }
+    .ec-light { background: #e2e8f0; color: #111827; }
+    .ec-dark { background: #64748b; color: #111827; }
+    .ec-sq.selected { background: #facc15 !important; }
+    .ec-sq.last-move { box-shadow: inset 0 0 0 3px rgba(59,130,246,0.75); }
+    .ec-sq.hint::after {
+      content: ""; width: 28%; height: 28%; border-radius: 50%;
+      background: rgba(34,197,94,0.85); position: absolute;
+    }
+    .ec-row { display: flex; gap: 8px; }
+    .ec-row > button { flex: 1; }
+    .ec-spinner {
+      width: 38px; height: 38px; border: 4px solid rgba(255,255,255,0.15);
+      border-top-color: #2b8cee; border-radius: 50%; margin: 14px auto;
+      animation: ecSpin 0.9s linear infinite;
+    }
+    @keyframes ecSpin { to { transform: rotate(360deg); } }
+  `;
+  document.head.appendChild(style);
+
+  // Modal oyna
+  const modal = document.createElement("div");
+  modal.id = "edvix-chess-modal";
+  modal.innerHTML = `
+    <div class="ec-head">
+      <div class="ec-title">♟️ Shaxmat</div>
+      <button class="ec-close" id="ec-close">✕ Yopish</button>
+    </div>
+    <div class="ec-body" id="ec-body"></div>
+  `;
+  document.body.appendChild(modal);
+
+  // Asosiy oynada "Mantiqiy savollar" yoniga "Shaxmat" tugmasini joylash
+  function injectHomeButton() {
+    if (document.getElementById("edvix-chess-home-btn")) return;
+    const candidates = document.querySelectorAll("button, a, div[role='button'], .card, div");
+    for (const el of candidates) {
+      if (!el.offsetParent) continue;
+      if (el.closest("#edvix-chess-modal")) continue;
+      const txt = (el.textContent || "").trim().toLowerCase();
+      if (txt.includes("mantiqiy savol") && txt.length < 120 && el.children.length <= 5) {
+        const targetCard = el.closest("button, a, .card") || el;
+        if (!targetCard.parentElement) continue;
+
+        const chessBtn = targetCard.cloneNode(true);
+        chessBtn.id = "edvix-chess-home-btn";
+        chessBtn.removeAttribute("onclick");
+
+        let replacedTitle = false;
+        chessBtn.querySelectorAll("h1,h2,h3,h4,div,span,p,b,strong").forEach(node => {
+          if (node.children.length === 0) {
+            const t = (node.textContent || "").trim();
+            if (/mantiqiy/i.test(t)) {
+              node.textContent = t.replace(/mantiqiy\s*savol(lar)?/i, "Shaxmat");
+              replacedTitle = true;
+            } else if (t.length > 10 && !/[♟️🧩🎮]/.test(t)) {
+              node.textContent = "Online 1 vs 1 va Kuchli Bot";
+            } else if (/🧩|🧠|❓|💡/.test(t)) {
+              node.textContent = "♟️";
+            }
+          }
+        });
+        if (!replacedTitle) {
+          chessBtn.innerHTML = `<div style="font-weight:800;font-size:15px;">♟️ Shaxmat</div><div style="font-size:12px;opacity:0.75;margin-top:2px;">Online 1 vs 1 va Kuchli Bot</div>`;
+        }
+
+        chessBtn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openChessModal();
+        };
+
+        targetCard.parentElement.insertBefore(chessBtn, targetCard.nextSibling);
+        break;
+      }
+    }
+  }
+  setInterval(injectHomeButton, 500);
+  injectHomeButton();
+
+  // ==========================================
+  // KUCHLI SHAXMAT BOTI (Minimax + Alpha-Beta + PST)
+  // ==========================================
+  const PIECE_VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+  const PST = {
+    p: [[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,27,27,10,5,5],[0,0,0,24,24,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
+    n: [[-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],[-30,5,15,20,20,15,5,-30],[-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]],
+    b: [[-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,10,10,5,0,-10],[-10,5,5,10,10,5,5,-10],[-10,0,10,10,10,10,0,-10],[-10,10,10,10,10,10,10,-10],[-10,5,0,0,0,0,5,-10],[-20,-10,-10,-10,-10,-10,-10,-20]],
+    r: [[0,0,0,0,0,0,0,0],[5,10,10,10,10,10,10,5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[0,0,0,5,5,0,0,0]],
+    q: [[-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],[-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],[-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]],
+    k: [[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],[20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]]
+  };
+
+  function evaluateBoard(g) {
+    if (g.in_checkmate()) return g.turn() === "w" ? -99999 : 99999;
+    if (g.in_draw() || g.in_stalemate()) return 0;
+    const board = g.board();
+    let total = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = board[r][c];
+        if (!p) continue;
+        const base = PIECE_VAL[p.type];
+        const pos = p.color === "w" ? PST[p.type][r][c] : PST[p.type][7 - r][c];
+        total += p.color === "w" ? (base + pos) : -(base + pos);
+      }
+    }
+    return total;
+  }
+
+  function orderMoves(moves) {
+    return moves.sort((a, b) => {
+      const scoreA = (a.captured ? PIECE_VAL[a.captured] * 10 - PIECE_VAL[a.piece] : 0) + (a.promotion ? 800 : 0);
+      const scoreB = (b.captured ? PIECE_VAL[b.captured] * 10 - PIECE_VAL[b.piece] : 0) + (b.promotion ? 800 : 0);
+      return scoreB - scoreA;
+    });
+  }
+
+  function minimax(g, depth, alpha, beta, isMax) {
+    if (depth === 0 || g.game_over()) return evaluateBoard(g);
+    const moves = orderMoves(g.moves({ verbose: true }));
+    if (isMax) {
+      let best = -Infinity;
+      for (const m of moves) {
+        g.move(m);
+        const val = minimax(g, depth - 1, alpha, beta, false);
+        g.undo();
+        if (val > best) best = val;
+        if (best > alpha) alpha = best;
+        if (beta <= alpha) break;
+      }
+      return best;
+    } else {
+      let best = Infinity;
+      for (const m of moves) {
+        g.move(m);
+        const val = minimax(g, depth - 1, alpha, beta, true);
+        g.undo();
+        if (val < best) best = val;
+        if (best < beta) beta = best;
+        if (beta <= alpha) break;
+      }
+      return best;
+    }
+  }
+
+  function getBestBotMove(g) {
+    const moves = orderMoves(g.moves({ verbose: true }));
+    if (!moves.length) return null;
+    let bestVal = Infinity;
+    let bestMove = moves[0];
+    const depth = moves.length > 35 ? 2 : 3;
+    for (const m of moves) {
+      g.move(m);
+      const val = minimax(g, depth - 1, -Infinity, Infinity, true);
+      g.undo();
+      if (val < bestVal) {
+        bestVal = val;
+        bestMove = m;
+      }
+    }
+    return bestMove;
+  }
+
+  // ==========================================
+  // O'YIN HOLATI, TAYMER VA TARMOQ
+  // ==========================================
+  let mode = ""; // "bot" | "online"
+  let peer = null;
+  let conn = null;
+  let game = null;
+  let myColor = "w";
+  let oppName = "Raqib";
+  let selectedSq = null;
+  let lastMove = null;
+  let gameOverText = "";
+  let inActiveMatch = false;
+  let searchingCancelled = false;
+
+  let selectedTimeSec = 300; // standart 5 daqiqa
+  let whiteTime = 300;
+  let blackTime = 300;
+  let clockInterval = null;
+
+  function stopClock() {
+    if (clockInterval) {
+      clearInterval(clockInterval);
+      clockInterval = null;
+    }
+  }
+
+  function startClock() {
+    stopClock();
+    clockInterval = setInterval(() => {
+      if (!game || gameOverText || !modal.classList.contains("open")) {
+        stopClock();
+        return;
+      }
+      if (game.turn() === "w") {
+        whiteTime = Math.max(0, whiteTime - 1);
+        if (whiteTime === 0) {
+          gameOverText = "⏱️ Oqlarning vaqti tugadi! Qoralar g‘olib!";
+          stopClock();
+          renderGame();
+          return;
+        }
+      } else {
+        blackTime = Math.max(0, blackTime - 1);
+        if (blackTime === 0) {
+          gameOverText = "⏱️ Qoralarning vaqti tugadi! Oqlar g‘olib!";
+          stopClock();
+          renderGame();
+          return;
+        }
+      }
+      updateClockUI();
+    }, 1000);
+  }
+
+  function updateClockUI() {
+    const oppClock = document.getElementById("ec-opp-clock");
+    const myClock = document.getElementById("ec-my-clock");
+    if (!oppClock || !myClock || !game) return;
+    const mySec = myColor === "w" ? whiteTime : blackTime;
+    const oppSec = myColor === "w" ? blackTime : whiteTime;
+    myClock.textContent = fmtTime(mySec);
+    oppClock.textContent = fmtTime(oppSec);
+
+    const isMyTurn = game.turn() === myColor && !gameOverText;
+    myClock.className = "ec-clock" + (mySec <= 30 ? " low" : isMyTurn ? " active" : "");
+    oppClock.className = "ec-clock" + (oppSec <= 30 ? " low" : !isMyTurn && !gameOverText ? " active" : "");
+  }
+
+  function resetClocks(sec) {
+    whiteTime = sec;
+    blackTime = sec;
+    startClock();
+  }
+
+  function cleanupNetwork() {
+    stopClock();
+    searchingCancelled = true;
+    inActiveMatch = false;
+    try { conn?.close(); } catch (_) {}
+    try { peer?.destroy(); } catch (_) {}
+    conn = null;
+    peer = null;
+    selectedSq = null;
+    lastMove = null;
+    gameOverText = "";
+  }
+
+  modal.querySelector("#ec-close").onclick = () => {
+    cleanupNetwork();
+    modal.classList.remove("open");
+  };
+
+  async function openChessModal() {
+    modal.classList.add("open");
+    const body = document.getElementById("ec-body");
+    body.innerHTML = `<div class="ec-card" style="text-align:center;"><div class="ec-spinner"></div>Shaxmat yuklanmoqda...</div>`;
+    try {
+      await Promise.all([
+        loadScript("https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"),
+        loadScript("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js")
+      ]);
+      renderMenu();
+    } catch (_) {
+      body.innerHTML = `<div class="ec-card">Internet aloqasini tekshiring va qayta urinib ko‘ring.</div>`;
+    }
+  }
+
+  function renderMenu() {
+    cleanupNetwork();
+    const body = document.getElementById("ec-body");
+    body.innerHTML = `
+      <div class="ec-card">
+        <div style="font-size:15px;font-weight:800;">⏱️ O‘yin vaqtini tanlang</div>
+        <div class="ec-time-opts">
+          <button class="ec-time-opt ${selectedTimeSec === 180 ? "active" : ""}" data-sec="180">3 daq</button>
+          <button class="ec-time-opt ${selectedTimeSec === 300 ? "active" : ""}" data-sec="300">5 daq</button>
+          <button class="ec-time-opt ${selectedTimeSec === 600 ? "active" : ""}" data-sec="600">10 daq</button>
+        </div>
+      </div>
+      <div class="ec-card">
+        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">🌐 Online o‘ynash</div>
+        <div style="font-size:13px;color:#9ca3af;">Hozir online turgan boshqa foydalanuvchi bilan avtomatik ulanasiz va jonli o‘yin boshlanadi.</div>
+        <button class="ec-btn ec-btn-green" id="ec-play-online">⚡ Online o‘ynash</button>
+      </div>
+      <div class="ec-card">
+        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">🤖 Bot bilan o‘ynash</div>
+        <div style="font-size:13px;color:#9ca3af;">Eng kuchli sun’iy intellekt (Grossmeyster darajasidagi taktika) ga qarshi kuch sinashing.</div>
+        <button class="ec-btn ec-btn-primary" id="ec-play-bot">🤖 Bot bilan o‘ynash</button>
+      </div>
+    `;
+
+    body.querySelectorAll(".ec-time-opt").forEach(btn => {
+      btn.onclick = () => {
+        selectedTimeSec = Number(btn.dataset.sec);
+        body.querySelectorAll(".ec-time-opt").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+    });
+
+    body.querySelector("#ec-play-online").onclick = startAutoMatchmaking;
+    body.querySelector("#ec-play-bot").onclick = startBotGame;
+  }
+
+  function startBotGame() {
+    cleanupNetwork();
+    mode = "bot";
+    myColor = "w";
+    oppName = "EDVIX AI Bot (Kuchli)";
+    game = new Chess();
+    resetClocks(selectedTimeSec);
+    renderGame();
+  }
+
+  function startAutoMatchmaking() {
+    cleanupNetwork();
+    searchingCancelled = false;
+    mode = "online";
+    const body = document.getElementById("ec-body");
+    body.innerHTML = `
+      <div class="ec-card" style="text-align:center;">
+        <div class="ec-spinner"></div>
+        <div style="font-size:16px;font-weight:800;">Raqib qidirilmoqda...</div>
+        <div style="font-size:13px;color:#9ca3af;margin-top:6px;">Boshqa foydalanuvchi «Online o‘ynash» ni bosishi bilan o‘yin darhol boshlanadi.</div>
+        <button class="ec-btn ec-btn-danger" id="ec-cancel-search" style="margin-top:16px;">Bekor qilish</button>
+      </div>
+    `;
+    body.querySelector("#ec-cancel-search").onclick = renderMenu;
+    trySlot(1);
+  }
+
+  function trySlot(slotNum) {
+    if (searchingCancelled) return;
+    if (slotNum > MAX_SLOTS) {
+      setTimeout(() => trySlot(1), 1500);
+      return;
+    }
+
+    const slotId = LOBBY_PREFIX + slotNum;
+    const hostPeer = new Peer(slotId);
+
+    hostPeer.on("open", () => {
+      if (searchingCancelled) { hostPeer.destroy(); return; }
+      peer = hostPeer;
+      myColor = "w";
+
+      peer.on("connection", (incoming) => {
+        if (inActiveMatch) {
+          incoming.on("open", () => {
+            incoming.send({ type: "busy" });
+            setTimeout(() => incoming.close(), 200);
+          });
+          return;
+        }
+        inActiveMatch = true;
+        conn = incoming;
+        setupOnlineConn(true);
+      });
+    });
+
+    hostPeer.on("error", (err) => {
+      hostPeer.destroy();
+      if (searchingCancelled) return;
+      if (err.type === "unavailable-id") {
+        connectAsGuest(slotId, slotNum);
+      } else {
+        setTimeout(() => trySlot(slotNum + 1), 600);
+      }
+    });
+  }
+
+  function connectAsGuest(slotId, slotNum) {
+    if (searchingCancelled) return;
+    const guestPeer = new Peer();
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (!settled && !searchingCancelled) {
+        settled = true;
+        guestPeer.destroy();
+        trySlot(slotNum + 1);
+      }
+    }, 3500);
+
+    guestPeer.on("open", () => {
+      if (searchingCancelled) { guestPeer.destroy(); return; }
+      const c = guestPeer.connect(slotId, { reliable: true });
+      c.on("data", (data) => {
+        if (data.type === "busy" && !settled) {
+          settled = true;
+          clearTimeout(timer);
+          c.close();
+          guestPeer.destroy();
+          trySlot(slotNum + 1);
+        } else if (data.type === "start" && !settled) {
+          settled = true;
+          clearTimeout(timer);
+          peer = guestPeer;
+          conn = c;
+          myColor = "b";
+          oppName = data.name || "Raqib";
+          selectedTimeSec = data.timeSec || 300;
+          inActiveMatch = true;
+          game = new Chess();
+          selectedSq = null;
+          lastMove = null;
+          gameOverText = "";
+          resetClocks(selectedTimeSec);
+          conn.send({ type: "hello", name: myName });
+          bindOnlineEvents();
+          renderGame();
+        }
+      });
+      c.on("error", () => {
+        if (!settled && !searchingCancelled) {
+          settled = true;
+          clearTimeout(timer);
+          guestPeer.destroy();
+          trySlot(slotNum + 1);
+        }
+      });
+    });
+
+    guestPeer.on("error", () => {
+      if (!settled && !searchingCancelled) {
+        settled = true;
+        clearTimeout(timer);
+        guestPeer.destroy();
+        trySlot(slotNum + 1);
+      }
+    });
+  }
+
+  function setupOnlineConn(isHost) {
+    conn.on("open", () => {
+      game = new Chess();
+      selectedSq = null;
+      lastMove = null;
+      gameOverText = "";
+      resetClocks(selectedTimeSec);
+      if (isHost) conn.send({ type: "start", name: myName, timeSec: selectedTimeSec });
+      bindOnlineEvents();
+      renderGame();
+    });
+  }
+
+  function bindOnlineEvents() {
+    conn.on("data", (data) => {
+      if (data.type === "hello") {
+        oppName = data.name || "Raqib";
+        renderGame();
+      } else if (data.type === "move") {
+        const mv = game.move({ from: data.from, to: data.to, promotion: "q" });
+        if (mv) {
+          if (typeof data.wTime === "number") whiteTime = data.wTime;
+          if (typeof data.bTime === "number") blackTime = data.bTime;
+          lastMove = { from: data.from, to: data.to };
+          selectedSq = null;
+          checkGameEnd();
+          renderGame();
+        }
+      } else if (data.type === "resign") {
+        gameOverText = `🏆 ${oppName} taslim bo‘ldi! Siz g‘olibsiz!`;
+        stopClock();
+        renderGame();
+      } else if (data.type === "rematch") {
+        game = new Chess();
+        selectedSq = null;
+        lastMove = null;
+        gameOverText = "";
+        resetClocks(selectedTimeSec);
+        renderGame();
+      }
+    });
+
+    conn.on("close", () => {
+      if (!gameOverText) {
+        gameOverText = "⚠️ Raqib o‘yindan chiqib ketdi.";
+        stopClock();
+        renderGame();
+      }
+    });
+  }
+
+  function checkGameEnd() {
+    if (game.in_checkmate()) {
+      const winner = game.turn() === "w" ? "Qoralar" : "Oqlar";
+      gameOverText = `👑 Shoh va Mot! ${winner} g‘alaba qozondi!`;
+      stopClock();
+    } else if (game.in_stalemate() || game.in_draw()) {
+      gameOverText = "🤝 Durang! O‘yin yakunlandi.";
+      stopClock();
+    }
+  }
+
+  function renderGame() {
+    const body = document.getElementById("ec-body");
+    const isMyTurn = game.turn() === myColor && !gameOverText;
+    let statusText = gameOverText;
+    if (!statusText) {
+      const checkWarn = game.in_check() ? " • ⚠️ SHOH!" : "";
+      if (mode === "bot") {
+        statusText = isMyTurn ? `🟢 Sizning navbatingiz (Oq)${checkWarn}` : `🤖 Bot o‘ylamoqda...${checkWarn}`;
+      } else {
+        statusText = isMyTurn
+          ? `🟢 Sizning navbatingiz (${myColor === "w" ? "Oq" : "Qora"})${checkWarn}`
+          : `⏳ ${oppName} yurishi kutilmoqda...${checkWarn}`;
+      }
+    }
+
+    const legalTargets = selectedSq
+      ? game.moves({ square: selectedSq, verbose: true }).map(m => m.to)
+      : [];
+
+    const files = myColor === "w" ? ["a","b","c","d","e","f","g","h"] : ["h","g","f","e","d","c","b","a"];
+    const ranks = myColor === "w" ? [8,7,6,5,4,3,2,1] : [1,2,3,4,5,6,7,8];
+
+    let boardHtml = `<div class="ec-board">`;
+    for (let rIdx = 0; rIdx < 8; rIdx++) {
+      for (let fIdx = 0; fIdx < 8; fIdx++) {
+        const sq = files[fIdx] + ranks[rIdx];
+        const isLight = (rIdx + fIdx) % 2 === 0;
+        const p = game.get(sq);
+        const symbol = p ? PIECES[p.color + p.type] : "";
+        const cls = [
+          "ec-sq",
+          isLight ? "ec-light" : "ec-dark",
+          selectedSq === sq ? "selected" : "",
+          lastMove && (lastMove.from === sq || lastMove.to === sq) ? "last-move" : "",
+          legalTargets.includes(sq) ? "hint" : ""
+        ].join(" ");
+        boardHtml += `<div class="${cls}" data-sq="${sq}">${symbol}</div>`;
+      }
+    }
+    boardHtml += `</div>`;
+
+    const mySec = myColor === "w" ? whiteTime : blackTime;
+    const oppSec = myColor === "w" ? blackTime : whiteTime;
+
+    body.innerHTML = `
+      <div class="ec-status">${statusText}</div>
+      <div class="ec-player-bar">
+        <span style="font-size:13px;font-weight:700;">${mode === "bot" ? "🤖" : "👤"} ${oppName}</span>
+        <span id="ec-opp-clock" class="ec-clock">${fmtTime(oppSec)}</span>
+      </div>
+      ${boardHtml}
+      <div class="ec-player-bar">
+        <span style="font-size:13px;font-weight:700;color:#60a5fa;">Siz (${myColor === "w" ? "Oq" : "Qora"})</span>
+        <span id="ec-my-clock" class="ec-clock">${fmtTime(mySec)}</span>
+      </div>
+      <div class="ec-row" style="margin-top:8px;">
+        ${gameOverText
+          ? `<button class="ec-btn ec-btn-primary" id="ec-rematch">🔄 Qayta o‘ynash</button>`
+          : `<button class="ec-btn ec-btn-danger" id="ec-resign">🏳️ Taslim bo‘lish</button>`}
+        <button class="ec-btn ec-btn-sec" id="ec-leave">🚪 Menyuga</button>
+      </div>
+    `;
+    updateClockUI();
+
+    body.querySelectorAll(".ec-sq").forEach(el => {
+      el.onclick = () => {
+        if (!isMyTurn) return;
+        const sq = el.dataset.sq;
+        const piece = game.get(sq);
+
+        if (selectedSq && legalTargets.includes(sq)) {
+          const mv = game.move({ from: selectedSq, to: sq, promotion: "q" });
+          if (mv) {
+            lastMove = { from: selectedSq, to: sq };
+            selectedSq = null;
+            checkGameEnd();
+            if (mode === "online") {
+              conn?.send({ type: "move", from: mv.from, to: mv.to, wTime: whiteTime, bTime: blackTime });
+              renderGame();
+            } else {
+              renderGame();
+              if (!gameOverText) {
+                setTimeout(() => {
+                  const botMv = getBestBotMove(game);
+                  if (botMv) {
+                    game.move(botMv);
+                    lastMove = { from: botMv.from, to: botMv.to };
+                    checkGameEnd();
+                  }
+                  renderGame();
+                }, 120);
+              }
+            }
+          }
+          return;
+        }
+
+        if (piece && piece.color === myColor) {
+          selectedSq = selectedSq === sq ? null : sq;
+          renderGame();
+        } else {
+          selectedSq = null;
+          renderGame();
+        }
+      };
+    });
+
+    const resignBtn = body.querySelector("#ec-resign");
+    if (resignBtn) {
+      resignBtn.onclick = () => {
+        if (confirm("Rostdan ham taslim bo‘lasizmi?")) {
+          if (mode === "online") conn?.send({ type: "resign" });
+          gameOverText = "🏳️ Siz taslim bo‘ldingiz.";
+          stopClock();
+          renderGame();
+        }
+      };
+    }
+
+    const rematchBtn = body.querySelector("#ec-rematch");
+    if (rematchBtn) {
+      rematchBtn.onclick = () => {
+        game = new Chess();
+        selectedSq = null;
+        lastMove = null;
+        gameOverText = "";
+        resetClocks(selectedTimeSec);
+        if (mode === "online") conn?.send({ type: "rematch" });
+        renderGame();
+      };
+    }
+
+    body.querySelector("#ec-leave").onclick = renderMenu;
+  }
+})();
