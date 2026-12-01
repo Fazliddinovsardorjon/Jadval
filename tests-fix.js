@@ -145,7 +145,6 @@
 
   function startQuiz(title, rawQuestions) {
     const parsed = parseCompactList(rawQuestions);
-    // Takrorlanmas 25 ta savolni aralashtirib olish
     const uniqueMap = new Map();
     for (const item of parsed) {
       if (!uniqueMap.has(item.q)) uniqueMap.set(item.q, item);
@@ -205,42 +204,56 @@
   }
 
   const LANG_MAP = [
-    { key: "ingliz", label: "Ingliz tili", match: ["ingliz"] },
-    { key: "rus", label: "Rus tili", match: ["rus"] },
-    { key: "turk", label: "Turk tili", match: ["turk"] },
-    { key: "koreys", label: "Koreys tili", match: ["koreys"] },
-    { key: "arab", label: "Arab tili", match: ["arab"] },
-    { key: "nemis", label: "Nemis tili", match: ["nemis"] },
-    { key: "fransuz", label: "Fransuz tili", match: ["fransuz"] },
-    { key: "xitoy", label: "Xitoy tili", match: ["xitoy"] },
-    { key: "yapon", label: "Yapon tili", match: ["yapon"] },
-    { key: "ispan", label: "Ispan tili", match: ["ispan"] }
+    { key: "ingliz", label: "Ingliz tili", match: "ingliz tili" },
+    { key: "rus", label: "Rus tili", match: "rus tili" },
+    { key: "turk", label: "Turk tili", match: "turk tili" },
+    { key: "koreys", label: "Koreys tili", match: "koreys tili" },
+    { key: "arab", label: "Arab tili", match: "arab tili" },
+    { key: "nemis", label: "Nemis tili", match: "nemis tili" },
+    { key: "fransuz", label: "Fransuz tili", match: "fransuz tili" },
+    { key: "xitoy", label: "Xitoy tili", match: "xitoy tili" },
+    { key: "yapon", label: "Yapon tili", match: "yapon tili" },
+    { key: "ispan", label: "Ispan tili", match: "ispan tili" }
   ];
 
-  let activeMode = ""; // "lang" yoki "subj"
+  const SUBJ_MAP = [
+    { key: "onatili", label: "Ona tili", match: "ona tili" },
+    { key: "adabiyot", label: "Adabiyot", match: "adabiyot" },
+    { key: "matematika", label: "Matematika", match: "matematika" },
+    { key: "fizika", label: "Fizika", match: "fizika" },
+    { key: "kimyo", label: "Kimyo", match: "kimyo" },
+    { key: "biologiya", label: "Biologiya", match: "biologiya" },
+    { key: "tarix", label: "Tarix", match: "tarix" },
+    { key: "geografiya", label: "Geografiya", match: "geografiya" },
+    { key: "informatika", label: "Informatika", match: "informatika" },
+    { key: "huquq", label: "Davlat va huquq asoslari", match: "davlat va huquq" }
+  ];
+
+  let activeMode = "";
   let activeKey = "";
   let activeLabel = "";
+
+  function matchContextText(low) {
+    for (const l of LANG_MAP) {
+      if (low.includes(l.match)) {
+        activeMode = "lang"; activeKey = l.key; activeLabel = l.label; return true;
+      }
+    }
+    for (const s of SUBJ_MAP) {
+      if (low.includes(s.match)) {
+        activeMode = "subj"; activeKey = s.key; activeLabel = s.label; return true;
+      }
+    }
+    return false;
+  }
 
   function detectContextFromScreen() {
     const headers = document.querySelectorAll("h1, h2, h3, .modal-title, .header-title, div, span");
     for (const h of headers) {
       if (!h.offsetParent || h.children.length > 1) continue;
       const t = (h.textContent || "").trim().toLowerCase();
-      if (t.length > 35) continue;
-      for (const l of LANG_MAP) {
-        if (t.includes(l.label.toLowerCase())) {
-          activeMode = "lang";
-          activeKey = l.key;
-          activeLabel = l.label;
-          return;
-        }
-      }
-      if (t.includes("matematika")) {
-        activeMode = "subj";
-        activeKey = "matematika";
-        activeLabel = "Matematika";
-        return;
-      }
+      if (t.length > 40) continue;
+      if (matchContextText(t)) return;
     }
   }
 
@@ -251,21 +264,7 @@
     const txt = (btn.textContent || "").trim();
     const low = txt.toLowerCase();
 
-    if (txt.length <= 80) {
-      for (const l of LANG_MAP) {
-        if (low.includes(l.label.toLowerCase())) {
-          activeMode = "lang";
-          activeKey = l.key;
-          activeLabel = l.label;
-          break;
-        }
-      }
-      if (low.includes("matematika")) {
-        activeMode = "subj";
-        activeKey = "matematika";
-        activeLabel = "Matematika";
-      }
-    }
+    if (txt.length <= 100) matchContextText(low);
 
     // Daraja tugmasi: A, A+, B, B+, C, C+
     if (txt.length <= 20) {
