@@ -144,6 +144,16 @@
         btn.style.display = "none";
       }
     });
+
+    // 7. Reyting bo'limida foydalanuvchilarning @username qismini yashirish (xavfsizlik uchun)
+    document.querySelectorAll("div, p, span").forEach(el => {
+      if (el.children.length > 0) return;
+      const raw = (el.textContent || "").trim();
+      if (raw.includes("@") && /ta\s*test/i.test(raw)) {
+        const cleaned = raw.replace(/@[A-Za-z0-9_]+\s*[•·|-]?\s*/g, "").trim();
+        if (cleaned !== raw) el.textContent = cleaned;
+      }
+    });
   }
 
   applyCleanup();
