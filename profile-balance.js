@@ -9,7 +9,7 @@
   const style = document.createElement("style");
   style.textContent = `
     #edvix-share-row {
-      display: flex; gap: 8px; width: 100%; margin-top: 6px;
+      display: flex; gap: 8px; width: 100%; margin-top: 4px;
     }
     .esr-btn {
       flex: 1; border: none; border-radius: 12px; padding: 12px 10px;
@@ -20,13 +20,17 @@
   `;
   document.head.appendChild(style);
 
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/[\u2018\u2019\u02BB\u02BC'`´]/g, "'").trim();
+  }
+
   function applyCleanup() {
     // 1. "Balans" blokini yashirish
     document.querySelectorAll("div, section").forEach(el => {
-      const txt = (el.textContent || "").toLowerCase();
+      const txt = norm(el.textContent);
       if (
         txt.includes("balans") &&
-        (txt.includes("joriy holati") || txt.includes("to‘ldirish") || txt.includes("to'ldirish")) &&
+        (txt.includes("joriy holati") || txt.includes("to'ldirish")) &&
         !txt.includes("bildirishnomalar") &&
         !txt.includes("mavzu")
       ) {
@@ -34,31 +38,37 @@
       }
     });
 
-    // 2. "0 ta" va do'stlar soni / mukofot yozuvlarini olib tashlash
+    // 2. "0 ta" va do'stlar soni / 2 000 so'm yozuvlarini butunlay yashirish
     document.querySelectorAll("span, p, div").forEach(el => {
-      if (el.children.length > 2) return;
+      if (el.closest("#edvix-share-row")) return;
       const raw = (el.textContent || "").trim();
-      const low = raw.toLowerCase().replace(/[‘’`']/g, "'");
+      const low = norm(raw);
 
-      if (/^\d+\s*ta(\s*[▾▼])?$/i.test(raw)) {
+      if (el.children.length <= 2 && /^\d+\s*ta(\s*[▾▼])?$/i.test(raw)) {
         el.textContent = raw.replace(/\d+\s*ta/gi, "").trim();
       }
 
       if (
-        (low.includes("taklif qilgan do'stlaringiz") || low.includes("har bir taklif qilingan")) &&
-        !el.querySelector("button")
+        raw.length < 250 &&
+        !el.querySelector("button") &&
+        !el.querySelector("#edvix-share-row") &&
+        (
+          low.includes("taklif qilgan") ||
+          low.includes("har bir taklif") ||
+          low.includes("2 000 so'm") ||
+          low.includes("2000 so'm")
+        )
       ) {
         el.style.display = "none";
       }
     });
 
-    // 3. Faqat ICHKI ko'k tugmani "Ulashish" va "Nusxalash" ga almashtirish (sarlavhaga tegmaslik!)
+    // 3. Faqat ICHKI ko'k tugmani "Ulashish" va "Nusxalash" ga almashtirish
     document.querySelectorAll("button").forEach(btn => {
       if (btn.closest("#edvix-share-row") || btn.dataset.edvixShareReplaced === "1") return;
       const raw = (btn.textContent || "").trim();
-      const low = raw.toLowerCase().replace(/[‘’`']/g, "'");
+      const low = norm(raw);
 
-      // Agar bu sarlavha (👥 yoki ▾ belgisi bor) bo'lsa, tegmaymiz
       if (raw.includes("👥") || raw.includes("▾") || raw.includes("▼")) return;
 
       if (low.includes("do'stlarni taklif qilish")) {
@@ -103,7 +113,7 @@
     // 5. Karta yonidagi "Nusxalash" tugmasini yangi kartaga ulash
     document.querySelectorAll("button").forEach(btn => {
       if (btn.closest("#edvix-share-row") || btn.dataset.edvixCardFixed === "1") return;
-      const t = (btn.textContent || "").trim().toLowerCase();
+      const t = norm(btn.textContent);
       if (t === "nusxalash") {
         const parentText = (btn.parentElement && btn.parentElement.textContent) || "";
         if (parentText.includes("5614") || parentText.includes("8600") || parentText.includes("Fazliddinov")) {
@@ -123,15 +133,14 @@
 
     // 6. "Qo'llab-quvvatlash summasi (so'm)" maydoni va "To'lash" tugmasini yashirish
     document.querySelectorAll("input").forEach(inp => {
-      const ph = (inp.placeholder || "").toLowerCase().replace(/[‘’`']/g, "'");
+      const ph = norm(inp.placeholder);
       if (ph.includes("summa") || ph.includes("qo'llab-quvvatlash")) {
         inp.style.display = "none";
       }
     });
 
     document.querySelectorAll("button").forEach(btn => {
-      const t = (btn.textContent || "").toLowerCase().replace(/[‘’`']/g, "'").trim();
-      if (t === "to'lash") {
+      if (norm(btn.textContent) === "to'lash") {
         btn.style.display = "none";
       }
     });
