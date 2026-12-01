@@ -40,22 +40,28 @@
       const raw = (el.textContent || "").trim();
       const low = raw.toLowerCase().replace(/[‘’`']/g, "'");
 
-      // Headerdagi "0 ta ▾" yozuvidan "0 ta" ni olib tashlash
       if (/^\d+\s*ta(\s*[▾▼])?$/i.test(raw)) {
         el.textContent = raw.replace(/\d+\s*ta/gi, "").trim();
       }
 
-      // Ichidagi "Taklif qilgan do'stlaringiz soni" va "Har bir taklif..." qatorlarini yashirish
-      if (low.includes("taklif qilgan do'stlaringiz") || low.includes("har bir taklif qilingan")) {
+      if (
+        (low.includes("taklif qilgan do'stlaringiz") || low.includes("har bir taklif qilingan")) &&
+        !el.querySelector("button")
+      ) {
         el.style.display = "none";
       }
     });
 
-    // 3. "Do'stlarni taklif qilish" ichidagi eski tugmani "Ulashish" va "Nusxalash" ga almashtirish
+    // 3. Faqat ICHKI ko'k tugmani "Ulashish" va "Nusxalash" ga almashtirish (sarlavhaga tegmaslik!)
     document.querySelectorAll("button").forEach(btn => {
       if (btn.closest("#edvix-share-row") || btn.dataset.edvixShareReplaced === "1") return;
-      const t = (btn.textContent || "").toLowerCase().replace(/[‘’`']/g, "'").trim();
-      if (t.includes("do'stlarni taklif qilish")) {
+      const raw = (btn.textContent || "").trim();
+      const low = raw.toLowerCase().replace(/[‘’`']/g, "'");
+
+      // Agar bu sarlavha (👥 yoki ▾ belgisi bor) bo'lsa, tegmaymiz
+      if (raw.includes("👥") || raw.includes("▾") || raw.includes("▼")) return;
+
+      if (low.includes("do'stlarni taklif qilish")) {
         btn.dataset.edvixShareReplaced = "1";
         btn.style.display = "none";
 
