@@ -1,13 +1,13 @@
-(function initEdvixNewYearGift() {
+(function initEdvixNewYearGiftFresh() {
   const BOT_USERNAME = "EDVIX_bot"; // Botingiz username (@ belgisisiz)
   const tg = window.Telegram && window.Telegram.WebApp;
   const tgUser = tg?.initDataUnsafe?.user;
 
   const myId = tgUser?.id
     ? String(tgUser.id)
-    : (localStorage.getItem("edvix_guest_id") || (() => {
+    : (localStorage.getItem("edvix_ny_guest_id_v2") || (() => {
         const id = "u" + Math.floor(100000 + Math.random() * 900000);
-        localStorage.setItem("edvix_guest_id", id);
+        localStorage.setItem("edvix_ny_guest_id_v2", id);
         return id;
       })());
 
@@ -15,8 +15,9 @@
     ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
     : "Siz (Foydalanuvchi)";
 
-  const STORAGE_KEY = "edvix_ny_state_v1_" + myId;
-  const INTRO_SEEN_KEY = "edvix_ny_intro_seen_" + myId;
+  // Yangi yil reytingi uchun alohida (0 dan boshlanadigan) saqlash kalitlari
+  const STORAGE_KEY = "edvix_ny_fresh_v2_" + myId;
+  const INTRO_SEEN_KEY = "edvix_ny_intro_seen_v2_" + myId;
 
   function loadState() {
     try {
@@ -54,10 +55,15 @@
         st.points += 50;
         saveState(st);
 
-        const inviterKey = "edvix_ny_state_v1_" + inviterId;
+        const inviterKey = "edvix_ny_fresh_v2_" + inviterId;
         try {
-          const invData = JSON.parse(localStorage.getItem(inviterKey));
-          if (invData && !invData.refs.includes(myId)) {
+          const invData = JSON.parse(localStorage.getItem(inviterKey)) || {
+            points: 0,
+            tests: 0,
+            refs: [],
+            referredBy: null
+          };
+          if (!invData.refs.includes(myId)) {
             invData.refs.push(myId);
             invData.points += 100;
             localStorage.setItem(inviterKey, JSON.stringify(invData));
@@ -68,6 +74,7 @@
   }
   checkIncomingReferral();
 
+  // Shu paytdan boshlab ishlangan testlarni alohida hisoblash (eski natijalarni aralashtirmasdan)
   let lastCapturedResult = "";
   setInterval(() => {
     const resEl = document.querySelector("#edvix-quiz-modal .eq-score");
@@ -88,27 +95,12 @@
     }
   }, 600);
 
-  function getSyncedStats() {
+  function getFreshStats() {
     const st = loadState();
-    let domPoints = 0;
-    let domTests = 0;
-
-    document.querySelectorAll("div, span, b, strong").forEach(el => {
-      if (el.closest("#edvix-ny-modal") || el.closest("#edvix-ny-banner")) return;
-      const t = (el.textContent || "").trim();
-      if (t.includes("Sizning natijangiz")) {
-        const nums = t.match(/\d+/g);
-        if (nums && nums.length >= 3) {
-          domPoints = Math.max(domPoints, parseInt(nums[1], 10) || 0);
-          domTests = Math.max(domTests, parseInt(nums[2], 10) || 0);
-        }
-      }
-    });
-
     return {
-      points: Math.max(st.points, domPoints),
-      tests: Math.max(st.tests, domTests),
-      refCount: st.refs.length
+      points: st.points || 0,
+      tests: st.tests || 0,
+      refCount: Array.isArray(st.refs) ? st.refs.length : 0
     };
   }
 
@@ -265,6 +257,16 @@
     }
     .eny-btn-blue { background: #2b8cee; color: #fff; }
     .eny-btn-dark { background: rgba(255,255,255,0.1); color: #fff; }
+    .eny-reset-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .eny-rank-1 {
       position: relative; overflow: hidden;
@@ -365,7 +367,6 @@
     return banner;
   }
 
-  // Asosiy oynaga ("Shaxmat" / "Mantiqiy savollar" ostiga yoki asosiy konteynerga) joylash
   function injectIntoMainScreen() {
     if (document.getElementById("edvix-ny-banner")) return;
 
@@ -456,44 +457,33 @@
     };
   }
 
+  // Faqat ushbu Yangi yil reytingi ichidagi ishtirokchilar (boshidan, 0 dan boshlanadi)
   function renderLeaderboardScreen() {
     modal.classList.remove("winter-bg");
     snowBox.style.display = "none";
 
-    const stats = getSyncedStats();
+    const stats = getFreshStats();
     const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${myId}`;
     const needMore = Math.max(0, 1000 - stats.points);
 
-    const map = new Map();
-    map.set(myName, {
-      name: myName,
-      points: stats.points,
-      tests: stats.tests,
-      refs: stats.refCount,
-      isMe: true
-    });
-
-    document.querySelectorAll("div").forEach(card => {
-      if (card.closest("#edvix-ny-modal")) return;
-      const t = (card.textContent || "").trim();
-      const m = t.match(/([A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ'\s]{3,32})\s*(?:Siz)?\s*(?:@[A-Za-z0-9_]+\s*[•·]?\s*)?(\d+)\s*ta\s*test\s*(\d+)\s*ball/i);
-      if (m) {
-        const pName = m[1].trim();
-        const pTests = parseInt(m[2], 10) || 0;
-        const pPts = parseInt(m[3], 10) || 0;
-        if (pName && !map.has(pName)) {
-          map.set(pName, { name: pName, points: pPts, tests: pTests, refs: 0, isMe: false });
-        }
+    const list = [
+      {
+        name: myName,
+        points: stats.points,
+        tests: stats.tests,
+        refs: stats.refCount,
+        isMe: true
       }
-    });
+    ].sort((a, b) => b.points - a.points || b.tests - a.tests);
 
-    const list = Array.from(map.values()).sort((a, b) => b.points - a.points || b.tests - a.tests);
     const myRank = list.findIndex(u => u.isMe) + 1;
 
     let rankingHtml = "";
     list.forEach((u, idx) => {
       const rank = idx + 1;
-      const meTag = u.isMe ? ` <span style="background:#2b8cee;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;">Siz</span>` : "";
+      const meTag = u.isMe
+        ? ` <span style="background:#2b8cee;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;">Siz</span>`
+        : "";
 
       if (rank === 1) {
         rankingHtml += `
@@ -562,11 +552,12 @@
     const body = document.getElementById("eny-body");
     body.innerHTML = `
       <div class="eny-stats-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span style="font-size:15px;font-weight:800;">📊 Sizning natijangiz</span>
-          <span style="font-size:12px;color:${needMore === 0 ? "#4ade80" : "#facc15"};font-weight:700;">
-            ${needMore === 0 ? "✅ 1000 ballik shart bajarildi!" : `1000 ballga yana ${needMore} ball qoldi`}
-          </span>
+          <button class="eny-reset-btn" id="eny-reset-btn">↻ 0 dan boshlash</button>
+        </div>
+        <div style="font-size:12px;color:${needMore === 0 ? "#4ade80" : "#facc15"};font-weight:700;margin-top:4px;">
+          ${needMore === 0 ? "✅ 1000 ballik shart bajarildi!" : `1000 ballga yana ${needMore} ball qoldi`}
         </div>
         <div class="eny-stats-grid">
           <div class="eny-stat-item">
@@ -599,6 +590,13 @@
       <div style="font-size:15px;font-weight:800;margin-bottom:8px;">🏆 Yangi yil reytingi (31-dekabrgacha)</div>
       ${rankingHtml}
     `;
+
+    body.querySelector("#eny-reset-btn").onclick = () => {
+      if (confirm("Yangi yil reytingidagi ball, test va takliflarni 0 dan boshlamoqchimisiz?")) {
+        saveState({ points: 0, tests: 0, refs: [], referredBy: null });
+        renderLeaderboardScreen();
+      }
+    };
 
     body.querySelector("#eny-ref-share").onclick = () => {
       const shareText = `🎁 EDVIX Yangi yil tanlovida qatnashing va 100 000 so‘mgacha yutib oling!\nMening havolam orqali kiring:`;
