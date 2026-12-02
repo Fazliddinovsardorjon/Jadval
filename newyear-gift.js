@@ -3,11 +3,13 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   const tgUser = tg?.initDataUnsafe?.user;
 
-  const myId = tgUser?.id ? String(tgUser.id) : (localStorage.getItem("edvix_guest_id") || (() => {
-    const id = "u" + Math.floor(100000 + Math.random() * 900000);
-    localStorage.setItem("edvix_guest_id", id);
-    return id;
-  })());
+  const myId = tgUser?.id
+    ? String(tgUser.id)
+    : (localStorage.getItem("edvix_guest_id") || (() => {
+        const id = "u" + Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem("edvix_guest_id", id);
+        return id;
+      })());
 
   const myName = tgUser
     ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
@@ -115,11 +117,11 @@
     #edvix-ny-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #0b2948 0%, #164e63 45%, #1e3a8a 100%);
-      border: 1px solid rgba(147, 197, 253, 0.42);
+      background: linear-gradient(135deg, #0b2948 0%, #164e63 48%, #1e3a8a 100%);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
       border-radius: 18px;
       padding: 14px 16px;
-      margin-bottom: 12px;
+      margin: 0 0 12px 0;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(14, 116, 144, 0.35);
       display: flex;
@@ -129,14 +131,15 @@
       user-select: none;
       width: 100%;
       box-sizing: border-box;
+      z-index: 20;
     }
     #edvix-ny-banner::before {
-      content: "❄️ ✨ ❄️ 🎄 ❄️ ✨";
+      content: "❄️ ✨ 🎄 ❄️ ✨";
       position: absolute;
-      top: 3px;
+      top: 4px;
       right: 12px;
       font-size: 11px;
-      opacity: 0.75;
+      opacity: 0.85;
       letter-spacing: 3px;
       pointer-events: none;
     }
@@ -152,13 +155,13 @@
     }
     .eny-ban-title {
       font-size: 16px; font-weight: 900; color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
     }
     .eny-ban-sub {
       font-size: 12px; color: #bae6fd; margin-top: 2px; font-weight: 600;
     }
     .eny-ban-arrow {
-      background: rgba(255,255,255,0.16); color: #fff;
+      background: rgba(255,255,255,0.18); color: #fff;
       padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; z-index: 1;
     }
 
@@ -363,37 +366,38 @@
     return banner;
   }
 
-  // Soat va ob-havo blokini aniq topib, uning SHUNDOQ TEPASIGA qo'shish
   function injectTopBanner() {
     if (document.getElementById("edvix-ny-banner")) return;
 
-    const allEls = document.querySelectorAll("div, section, header");
-    let bestTarget = null;
-    let bestTextLen = Infinity;
+    const allEls = Array.from(document.querySelectorAll("div, section, header"));
+    let targetCard = null;
+    let smallestLen = Infinity;
 
     for (const el of allEls) {
       if (el.closest("#edvix-ny-modal") || el.closest("#edvix-ny-banner")) continue;
       if (el === document.body || el === document.documentElement) continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 180 || rect.height < 50 || rect.height > 260) continue;
-
       const txt = (el.textContent || "").toLowerCase();
-      const hasTime = /\d{1,2}:\d{2}/.test(txt);
-      const hasWeather = txt.includes("°c") || txt.includes("bulutli") || txt.includes("farg'ona") || txt.includes("toshkent");
-
-      if (hasTime && hasWeather && txt.length < bestTextLen && el.parentElement) {
-        bestTextLen = txt.length;
-        bestTarget = el;
+      if (txt.includes("°c") && /\d{1,2}:\d{2}/.test(txt) && txt.length < smallestLen && el.parentElement) {
+        smallestLen = txt.length;
+        targetCard = el;
       }
     }
 
-    if (bestTarget && bestTarget.parentElement) {
-      bestTarget.parentElement.insertBefore(createBannerElement(), bestTarget);
+    if (targetCard && targetCard.parentElement) {
+      targetCard.parentElement.insertBefore(createBannerElement(), targetCard);
     }
   }
 
-  setInterval(injectTopBanner, 400);
-  injectTopBanner();
+  function startBannerLoop() {
+    injectTopBanner();
+    setInterval(injectTopBanner, 500);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startBannerLoop);
+  } else {
+    startBannerLoop();
+  }
 
   function openNewYearModal() {
     modal.classList.add("open");
