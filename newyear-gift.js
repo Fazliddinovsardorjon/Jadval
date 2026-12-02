@@ -121,9 +121,9 @@
       border: 1.5px solid rgba(125, 211, 252, 0.55);
       border-radius: 18px;
       padding: 14px 16px;
-      margin: 0 0 12px 0;
+      margin: 12px 0 18px 0;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.35);
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.32);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -131,7 +131,6 @@
       user-select: none;
       width: 100%;
       box-sizing: border-box;
-      z-index: 20;
     }
     #edvix-ny-banner::before {
       content: "❄️ ✨ 🎄 ❄️ ✨";
@@ -366,31 +365,30 @@
     return banner;
   }
 
-  function injectTopBanner() {
+  // Asosiy oynaga ("Shaxmat" / "Mantiqiy savollar" ostiga yoki asosiy konteynerga) joylash
+  function injectIntoMainScreen() {
     if (document.getElementById("edvix-ny-banner")) return;
 
-    const allEls = Array.from(document.querySelectorAll("div, section, header"));
-    let targetCard = null;
-    let smallestLen = Infinity;
-
-    for (const el of allEls) {
-      if (el.closest("#edvix-ny-modal") || el.closest("#edvix-ny-banner")) continue;
-      if (el === document.body || el === document.documentElement) continue;
-      const txt = (el.textContent || "").toLowerCase();
-      if (txt.includes("°c") && /\d{1,2}:\d{2}/.test(txt) && txt.length < smallestLen && el.parentElement) {
-        smallestLen = txt.length;
-        targetCard = el;
-      }
+    const chessCard = document.getElementById("edvix-chess-home-card");
+    if (chessCard && chessCard.parentElement) {
+      chessCard.parentElement.insertBefore(createBannerElement(), chessCard.nextSibling);
+      return;
     }
 
-    if (targetCard && targetCard.parentElement) {
-      targetCard.parentElement.insertBefore(createBannerElement(), targetCard);
+    const allEls = Array.from(document.querySelectorAll("div, section, main"));
+    for (const el of allEls) {
+      if (el.closest("#edvix-ny-modal") || el.closest("#edvix-ny-banner")) continue;
+      const t = (el.textContent || "").toLowerCase();
+      if (t.includes("mantiqiy savollar") && t.includes("testlar") && t.length < 700) {
+        el.appendChild(createBannerElement());
+        return;
+      }
     }
   }
 
   function startBannerLoop() {
-    injectTopBanner();
-    setInterval(injectTopBanner, 500);
+    injectIntoMainScreen();
+    setInterval(injectIntoMainScreen, 500);
   }
 
   if (document.readyState === "loading") {
