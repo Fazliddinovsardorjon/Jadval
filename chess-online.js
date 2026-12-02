@@ -29,9 +29,34 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
-  // Stillar
   const style = document.createElement("style");
   style.textContent = `
+    #edvix-chess-home-card {
+      background: #171b24;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    #edvix-chess-home-card:active {
+      transform: scale(0.99);
+      background: #1c212c;
+    }
+    .ech-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .ech-title { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .ech-sub { font-size: 13px; color: #9ca3af; margin-top: 3px; line-height: 1.35; }
+
     #edvix-chess-modal {
       position: fixed; inset: 0; background: #0f1218; z-index: 2147483647;
       display: none; flex-direction: column; color: #fff; font-family: inherit;
@@ -48,6 +73,7 @@
     }
     .ec-body {
       flex: 1; overflow-y: auto; padding: 14px; max-width: 480px; width: 100%; margin: 0 auto;
+      box-sizing: border-box;
     }
     .ec-card {
       background: #171b24; border: 1px solid rgba(255,255,255,0.08);
@@ -82,22 +108,57 @@
       background: #0f1218; color: #cbd5e1; font-weight: 800; font-size: 13px; cursor: pointer;
     }
     .ec-time-opt.active { background: #2b8cee; color: #fff; border-color: #2b8cee; }
+
     .ec-board {
-      display: grid; grid-template-columns: repeat(8, 1fr);
-      width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.15); user-select: none;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.18);
+      user-select: none;
+      box-sizing: border-box;
     }
     .ec-sq {
-      display: flex; align-items: center; justify-content: center;
-      font-size: clamp(24px, 8vw, 38px); cursor: pointer; position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      line-height: 1;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      box-sizing: border-box;
     }
-    .ec-light { background: #e2e8f0; color: #111827; }
-    .ec-dark { background: #64748b; color: #111827; }
+    .ec-light { background: #e2e8f0; }
+    .ec-dark { background: #64748b; }
+
+    .ec-piece {
+      font-size: clamp(24px, 7.8vw, 38px);
+      line-height: 1;
+      display: inline-block;
+      pointer-events: none;
+    }
+    .ec-piece-w {
+      color: #ffffff;
+      -webkit-text-stroke: 1.25px #0f172a;
+      text-shadow: 0 2px 4px rgba(15, 23, 42, 0.7);
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    }
+    .ec-piece-b {
+      color: #0f172a;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
     .ec-sq.selected { background: #facc15 !important; }
-    .ec-sq.last-move { box-shadow: inset 0 0 0 3px rgba(59,130,246,0.75); }
+    .ec-sq.last-move { box-shadow: inset 0 0 0 3px rgba(37, 99, 235, 0.85); }
     .ec-sq.hint::after {
       content: ""; width: 28%; height: 28%; border-radius: 50%;
-      background: rgba(34,197,94,0.85); position: absolute;
+      background: rgba(22, 163, 74, 0.88); position: absolute;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.6);
     }
     .ec-row { display: flex; gap: 8px; }
     .ec-row > button { flex: 1; }
@@ -110,7 +171,6 @@
   `;
   document.head.appendChild(style);
 
-  // Modal oyna
   const modal = document.createElement("div");
   modal.id = "edvix-chess-modal";
   modal.innerHTML = `
@@ -122,57 +182,47 @@
   `;
   document.body.appendChild(modal);
 
-  // Asosiy oynada "Mantiqiy savollar" yoniga "Shaxmat" tugmasini joylash
-  function injectHomeButton() {
-    if (document.getElementById("edvix-chess-home-btn")) return;
-    const candidates = document.querySelectorAll("button, a, div[role='button'], .card, div");
-    for (const el of candidates) {
+  function injectHomeCard() {
+    if (document.getElementById("edvix-chess-home-card")) return;
+
+    const allEls = document.querySelectorAll("div, button, a, section, article");
+    for (const el of allEls) {
       if (!el.offsetParent) continue;
-      if (el.closest("#edvix-chess-modal")) continue;
-      const txt = (el.textContent || "").trim().toLowerCase();
-      if (txt.includes("mantiqiy savol") && txt.length < 120 && el.children.length <= 5) {
-        const targetCard = el.closest("button, a, .card") || el;
-        if (!targetCard.parentElement) continue;
-
-        const chessBtn = targetCard.cloneNode(true);
-        chessBtn.id = "edvix-chess-home-btn";
-        chessBtn.removeAttribute("onclick");
-
-        let replacedTitle = false;
-        chessBtn.querySelectorAll("h1,h2,h3,h4,div,span,p,b,strong").forEach(node => {
-          if (node.children.length === 0) {
-            const t = (node.textContent || "").trim();
-            if (/mantiqiy/i.test(t)) {
-              node.textContent = t.replace(/mantiqiy\s*savol(lar)?/i, "Shaxmat");
-              replacedTitle = true;
-            } else if (t.length > 10 && !/[♟️🧩🎮]/.test(t)) {
-              node.textContent = "Online 1 vs 1 va Kuchli Bot";
-            } else if (/🧩|🧠|❓|💡/.test(t)) {
-              node.textContent = "♟️";
-            }
-          }
-        });
-        if (!replacedTitle) {
-          chessBtn.innerHTML = `<div style="font-weight:800;font-size:15px;">♟️ Shaxmat</div><div style="font-size:12px;opacity:0.75;margin-top:2px;">Online 1 vs 1 va Kuchli Bot</div>`;
+      if (el.closest("#edvix-chess-modal") || el.closest("#edvix-chess-home-card")) continue;
+      const t = (el.textContent || "").toLowerCase();
+      if (t.includes("mantiqiy savollar") && t.includes("200 ta savol") && t.length < 260) {
+        let card = el;
+        while (card.parentElement && card.parentElement !== document.body) {
+          const pText = (card.parentElement.textContent || "").toLowerCase();
+          if (pText.includes("testlar") && pText.includes("imtihonlar")) break;
+          if ((card.parentElement.textContent || "").length > 320) break;
+          card = card.parentElement;
         }
+        if (!card || !card.parentElement) continue;
 
-        chessBtn.onclick = (e) => {
+        const chessCard = document.createElement("div");
+        chessCard.id = "edvix-chess-home-card";
+        chessCard.innerHTML = `
+          <div class="ech-icon">♟️</div>
+          <div>
+            <div class="ech-title">Shaxmat</div>
+            <div class="ech-sub">Online 1 vs 1, vaqtli o‘yin va eng kuchli AI bot</div>
+          </div>
+        `;
+        chessCard.onclick = (e) => {
           e.preventDefault();
           e.stopPropagation();
           openChessModal();
         };
 
-        targetCard.parentElement.insertBefore(chessBtn, targetCard.nextSibling);
+        card.parentElement.insertBefore(chessCard, card.nextSibling);
         break;
       }
     }
   }
-  setInterval(injectHomeButton, 500);
-  injectHomeButton();
+  setInterval(injectHomeCard, 500);
+  injectHomeCard();
 
-  // ==========================================
-  // KUCHLI SHAXMAT BOTI (Minimax + Alpha-Beta + PST)
-  // ==========================================
   const PIECE_VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
   const PST = {
     p: [[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,27,27,10,5,5],[0,0,0,24,24,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
@@ -254,10 +304,7 @@
     return bestMove;
   }
 
-  // ==========================================
-  // O'YIN HOLATI, TAYMER VA TARMOQ
-  // ==========================================
-  let mode = ""; // "bot" | "online"
+  let mode = "";
   let peer = null;
   let conn = null;
   let game = null;
@@ -269,7 +316,7 @@
   let inActiveMatch = false;
   let searchingCancelled = false;
 
-  let selectedTimeSec = 300; // standart 5 daqiqa
+  let selectedTimeSec = 300;
   let whiteTime = 300;
   let blackTime = 300;
   let clockInterval = null;
@@ -617,7 +664,8 @@
         const sq = files[fIdx] + ranks[rIdx];
         const isLight = (rIdx + fIdx) % 2 === 0;
         const p = game.get(sq);
-        const symbol = p ? PIECES[p.color + p.type] : "";
+        const char = p ? PIECES[p.color + p.type] : "";
+        const pieceClass = p ? (p.color === "w" ? "ec-piece ec-piece-w" : "ec-piece ec-piece-b") : "";
         const cls = [
           "ec-sq",
           isLight ? "ec-light" : "ec-dark",
@@ -625,7 +673,7 @@
           lastMove && (lastMove.from === sq || lastMove.to === sq) ? "last-move" : "",
           legalTargets.includes(sq) ? "hint" : ""
         ].join(" ");
-        boardHtml += `<div class="${cls}" data-sq="${sq}">${symbol}</div>`;
+        boardHtml += `<div class="${cls}" data-sq="${sq}">${p ? `<span class="${pieceClass}">${char}</span>` : ""}</div>`;
       }
     }
     boardHtml += `</div>`;
