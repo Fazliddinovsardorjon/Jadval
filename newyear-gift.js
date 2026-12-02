@@ -35,7 +35,6 @@
     } catch (_) {}
   }
 
-  // Referal parametrini aniqlash (?start=ref_12345 yoki startapp=ref_12345)
   function checkIncomingReferral() {
     const st = loadState();
     if (st.referredBy) return;
@@ -50,10 +49,9 @@
       const inviterId = startParam.replace("ref_", "").trim();
       if (inviterId && inviterId !== myId) {
         st.referredBy = inviterId;
-        st.points += 50; // Yangi foydalanuvchiga start bonusi
+        st.points += 50;
         saveState(st);
 
-        // Shu qurilmada test qilinsa ham taklif qiluvchi hisobiga yozish
         const inviterKey = "edvix_ny_state_v1_" + inviterId;
         try {
           const invData = JSON.parse(localStorage.getItem(inviterKey));
@@ -68,17 +66,16 @@
   }
   checkIncomingReferral();
 
-  // Ilovadagi testlar natijasini real vaqtda ushlash va ball qo'shish
   let lastCapturedResult = "";
   setInterval(() => {
     const resEl = document.querySelector("#edvix-quiz-modal .eq-score");
-    if (resEl && resEl.offsetParent) {
-      const raw = resEl.textContent.trim(); // masalan: "22 / 25"
+    if (resEl && resEl.offsetParent !== null) {
+      const raw = resEl.textContent.trim();
       if (raw && raw !== lastCapturedResult) {
         lastCapturedResult = raw;
         const parts = raw.split("/");
         const correct = parseInt(parts[0], 10) || 0;
-        const earned = correct * 5; // Har bir to'g'ri javob uchun 5 ball
+        const earned = correct * 5;
         const st = loadState();
         st.tests += 1;
         st.points += earned;
@@ -89,7 +86,6 @@
     }
   }, 600);
 
-  // Asosiy ekrandagi yoki reytingdagi mavjud ball/testlarni o'qib sinxronlash
   function getSyncedStats() {
     const st = loadState();
     let domPoints = 0;
@@ -107,33 +103,32 @@
       }
     });
 
-    const totalPoints = Math.max(st.points, domPoints);
-    const totalTests = Math.max(st.tests, domTests);
     return {
-      points: totalPoints,
-      tests: totalTests,
+      points: Math.max(st.points, domPoints),
+      tests: Math.max(st.tests, domTests),
       refCount: st.refs.length
     };
   }
 
-  // Stillar
   const style = document.createElement("style");
   style.textContent = `
     #edvix-ny-banner {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #0b2948 0%, #164e63 45%, #1e3a8a 100%);
-      border: 1px solid rgba(147, 197, 253, 0.38);
+      border: 1px solid rgba(147, 197, 253, 0.42);
       border-radius: 18px;
       padding: 14px 16px;
       margin-bottom: 12px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.32);
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.35);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       user-select: none;
+      width: 100%;
+      box-sizing: border-box;
     }
     #edvix-ny-banner::before {
       content: "❄️ ✨ ❄️ 🎄 ❄️ ✨";
@@ -141,7 +136,7 @@
       top: 3px;
       right: 12px;
       font-size: 11px;
-      opacity: 0.7;
+      opacity: 0.75;
       letter-spacing: 3px;
       pointer-events: none;
     }
@@ -167,7 +162,6 @@
       padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; z-index: 1;
     }
 
-    /* MODAL OYNA */
     #edvix-ny-modal {
       position: fixed; inset: 0; z-index: 2147483647;
       background: #0b1120;
@@ -175,7 +169,6 @@
     }
     #edvix-ny-modal.open { display: flex; }
 
-    /* Qishki va Yangi yil shukuhi foni (Intro uchun) */
     #edvix-ny-modal.winter-bg {
       background:
         radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.25), transparent 45%),
@@ -183,7 +176,7 @@
         linear-gradient(180deg, #071930 0%, #0f294a 55%, #091526 100%);
     }
     .eny-snow-layer {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
     }
     .eny-flake {
       position: absolute; top: -20px; color: rgba(255,255,255,0.75);
@@ -209,12 +202,10 @@
     .eny-body {
       position: relative; z-index: 2;
       flex: 1; overflow-y: auto; padding: 16px; max-width: 520px; width: 100%; margin: 0 auto;
+      box-sizing: border-box;
     }
 
-    /* INTRO OYNASI */
-    .eny-intro-hero {
-      text-align: center; padding: 14px 10px 6px;
-    }
+    .eny-intro-hero { text-align: center; padding: 14px 10px 6px; }
     .eny-intro-icons { font-size: 32px; letter-spacing: 6px; margin-bottom: 6px; }
     .eny-intro-big {
       font-size: 26px; font-weight: 900; line-height: 1.2;
@@ -242,7 +233,6 @@
       cursor: pointer;
     }
 
-    /* REYTING VA PODIUM (1, 2, 3-O'RINLAR) */
     .eny-stats-card {
       background: #171b24; border: 1px solid rgba(255,255,255,0.1);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
@@ -274,7 +264,6 @@
     .eny-btn-blue { background: #2b8cee; color: #fff; }
     .eny-btn-dark { background: rgba(255,255,255,0.1); color: #fff; }
 
-    /* 1-O'RIN MAXSUS QISHKI-OLTIN DIZAYN */
     .eny-rank-1 {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #422006 0%, #854d0e 48%, #064e3b 100%);
@@ -286,8 +275,6 @@
       content: "🎄 ❄️ 👑 ❄️ ✨";
       position: absolute; top: 6px; right: 10px; font-size: 13px; opacity: 0.9;
     }
-
-    /* 2-O'RIN MAXSUS KUMUSH-MUZLI DIZAYN */
     .eny-rank-2 {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #0c4a6e 0%, #1e3a8a 55%, #334155 100%);
@@ -299,8 +286,6 @@
       content: "❄️ ⛄ 🥈 ❄️";
       position: absolute; top: 6px; right: 10px; font-size: 13px; opacity: 0.9;
     }
-
-    /* 3-O'RIN MAXSUS BRONZA-QISHKI DIZAYN */
     .eny-rank-3 {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #3b0764 0%, #581c87 50%, #7c2d12 100%);
@@ -312,8 +297,6 @@
       content: "🎁 ❄️ 🥉 ❄️";
       position: absolute; top: 6px; right: 10px; font-size: 13px; opacity: 0.9;
     }
-
-    /* 4+ ODDIY O'RINLAR */
     .eny-rank-normal {
       background: #171b24;
       border: 1px solid rgba(255,255,255,0.07);
@@ -330,7 +313,6 @@
   `;
   document.head.appendChild(style);
 
-  // Modal yaratish
   const modal = document.createElement("div");
   modal.id = "edvix-ny-modal";
   modal.innerHTML = `
@@ -343,7 +325,6 @@
   `;
   document.body.appendChild(modal);
 
-  // Qor parchalari generatsiyasi
   const snowBox = modal.querySelector("#eny-snow");
   const flakes = ["❄", "❅", "❆", "✨"];
   for (let i = 0; i < 22; i++) {
@@ -361,50 +342,57 @@
     modal.classList.remove("open");
   };
 
-  // Asosiy ekranda ob-havo va soat blokining SHUNDOQ TEPASIGA banner joylash
+  function createBannerElement() {
+    const banner = document.createElement("div");
+    banner.id = "edvix-ny-banner";
+    banner.innerHTML = `
+      <div class="eny-ban-left">
+        <div class="eny-ban-ico">🎁</div>
+        <div>
+          <div class="eny-ban-title">Yangi yil sovg‘asi</div>
+          <div class="eny-ban-sub">31-dekabrgacha ball to‘plang va pul yuting!</div>
+        </div>
+      </div>
+      <div class="eny-ban-arrow">Ochish →</div>
+    `;
+    banner.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openNewYearModal();
+    };
+    return banner;
+  }
+
+  // Soat va ob-havo blokini aniq topib, uning SHUNDOQ TEPASIGA qo'shish
   function injectTopBanner() {
     if (document.getElementById("edvix-ny-banner")) return;
 
-    const allDivs = document.querySelectorAll("div, section, header");
-    for (const el of allDivs) {
-      if (!el.offsetParent) continue;
+    const allEls = document.querySelectorAll("div, section, header");
+    let bestTarget = null;
+    let bestTextLen = Infinity;
+
+    for (const el of allEls) {
       if (el.closest("#edvix-ny-modal") || el.closest("#edvix-ny-banner")) continue;
+      if (el === document.body || el === document.documentElement) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 180 || rect.height < 50 || rect.height > 260) continue;
+
       const txt = (el.textContent || "").toLowerCase();
-      // Soat va ob-havo kartasini aniqlash (masalan: "°c" va "dekabr" yoki soat ":" bor blok)
-      if ((txt.includes("°c") || txt.includes("bulutli") || txt.includes("ochiq")) && txt.includes(":") && txt.length < 220) {
-        let weatherCard = el;
-        while (weatherCard.parentElement && weatherCard.parentElement !== document.body) {
-          const pTxt = (weatherCard.parentElement.textContent || "").toLowerCase();
-          if (pTxt.includes("imtihonlar") || pTxt.includes("testlar")) break;
-          if ((weatherCard.parentElement.textContent || "").length > 260) break;
-          weatherCard = weatherCard.parentElement;
-        }
-        if (!weatherCard || !weatherCard.parentElement) continue;
+      const hasTime = /\d{1,2}:\d{2}/.test(txt);
+      const hasWeather = txt.includes("°c") || txt.includes("bulutli") || txt.includes("farg'ona") || txt.includes("toshkent");
 
-        const banner = document.createElement("div");
-        banner.id = "edvix-ny-banner";
-        banner.innerHTML = `
-          <div class="eny-ban-left">
-            <div class="eny-ban-ico">🎁</div>
-            <div>
-              <div class="eny-ban-title">Yangi yil sovg‘asi</div>
-              <div class="eny-ban-sub">31-dekabrgacha ball to‘plang va pul yuting!</div>
-            </div>
-          </div>
-          <div class="eny-ban-arrow">Ochish →</div>
-        `;
-        banner.onclick = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          openNewYearModal();
-        };
-
-        weatherCard.parentElement.insertBefore(banner, weatherCard);
-        break;
+      if (hasTime && hasWeather && txt.length < bestTextLen && el.parentElement) {
+        bestTextLen = txt.length;
+        bestTarget = el;
       }
     }
+
+    if (bestTarget && bestTarget.parentElement) {
+      bestTarget.parentElement.insertBefore(createBannerElement(), bestTarget);
+    }
   }
-  setInterval(injectTopBanner, 450);
+
+  setInterval(injectTopBanner, 400);
   injectTopBanner();
 
   function openNewYearModal() {
@@ -417,7 +405,6 @@
     }
   }
 
-  // 1-OYNA: FAQAT ILK MARTA KIRGANDA CHIQADIGAN TUSHUNTIRISH OYNASI
   function renderIntroScreen() {
     modal.classList.add("winter-bg");
     snowBox.style.display = "block";
@@ -467,7 +454,6 @@
     };
   }
 
-  // 2-OYNA: ASOSIY REYTING (1-2-3 QISHKI BEZAKLI, QOLGANLAR ODDIY) + REFERAL + BALLAR
   function renderLeaderboardScreen() {
     modal.classList.remove("winter-bg");
     snowBox.style.display = "none";
@@ -476,7 +462,6 @@
     const refLink = `https://t.me/${BOT_USERNAME}?start=ref_${myId}`;
     const needMore = Math.max(0, 1000 - stats.points);
 
-    // Mavjud reyting ishtirokchilarini DOMdan o'qish va o'zingiz bilan birlashtirish
     const map = new Map();
     map.set(myName, {
       name: myName,
